@@ -1,0 +1,94 @@
+//! `featuresmith` with no subcommand: set up if needed, bring the rendered files up to date and
+//! start the lead agent.
+
+use std::os::unix::process::CommandExt;
+use std::path::Path;
+use std::process::Command;
+
+use serde_json::Value;
+
+use crate::config::{self, Config};
+use crate::error::{Error, Result};
+use crate::render::{self, Options, VERSION};
+use crate::sessions::Store;
+use crate::setup::{self, Outcome};
+use crate::{bail, exec, fsx};
+
+fn say(text: &str) {
+    eprintln!("featuresmith: {text}");
+}
+
+fn numbers(version: &str) -> Vec<u64> {
+    version
+        .split(['-', '+'])
+        .next()
+        .unwrap_or_default()
+        .split('.')
+        .map(|n| n.parse().unwrap_or(0))
+        .collect()
+}
+
+/// Why the rendered files must be rendered again, or `None`.
+fn outdated(config: &Config) -> Option<String> {
+    let stamp: Value = std::fs::read(config.paths().render_stamp())
+        .ok()
+        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+        .unwrap_or_default();
+    let Some(version) = stamp["version"].as_str() else {
+        return Some("an earlier version".to_string());
+    };
+    if numbers(VERSION) > numbers(version) {
+        return Some(format!("version {version}"));
+    }
+    let program = stamp["program"].as_str().unwrap_or_default();
+    (!Path::new(program).is_file()).then(|| format!("a program that is gone ({program})"))
+}
+
+fn update_rendered(config: &Config) -> Result<()> {
+    let Some(from) = outdated(config) else {
+        return Ok(());
+    };
+    if Store::new(config).any_running() {
+        say(&format!(
+            "the agent files are from {from}, but a spec or build session is running; starting without updating them."
+        ));
+        return Ok(());
+    }
+    render::render_project(config, &Options::default())
+        .map_err(|e| Error::new(format!("could not update the agent files: {e}")))?;
+    say(&format!(
+        "updated the agent files from {from} to version {VERSION}."
+    ));
+    Ok(())
+}
+
+/// Start claude in the lead agent's folder, replacing this process.
+fn launch(config: &Config, claude_args: &[String]) -> Result<i32> {
+    let folder = config.paths().agent_root("lead");
+    let claude = exec::resolve_executable(&config.claude_executable);
+    let error = Command::new(&claude)
+        .args(claude_args)
+        .current_dir(&folder)
+        .exec();
+    bail!(
+        "Cannot start Claude Code: {}",
+        fsx::os_error(&error, Path::new(&claude))
+    );
+}
+
+pub fn run(cwd: &Path, yes: bool, claude_args: &[String]) -> Result<i32> {
+    let project = setup::find_project(cwd)?;
+    let paths = crate::paths::Paths::for_project(&project);
+    let set_up =
+        paths.config_path().is_file() && paths.agent_root("lead").join("CLAUDE.md").is_file();
+    if !set_up {
+        match setup::interactive(&project, yes)? {
+            Outcome::Done => {}
+            Outcome::Stopped(code) => return Ok(code),
+        }
+        println!("\nStarting the agent.");
+    }
+    let config = config::load(&project)?;
+    update_rendered(&config)?;
+    launch(&config, claude_args)
+}

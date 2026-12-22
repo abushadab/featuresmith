@@ -1,0 +1,32 @@
+//! Featuresmith: one agent that takes a feature from idea to tested code, built on Claude Code.
+
+pub mod cli;
+pub mod config;
+pub mod context;
+pub mod detect;
+pub mod doctor;
+pub mod error;
+pub mod exec;
+pub mod fsx;
+pub mod hook;
+pub mod http;
+pub mod mcp;
+pub mod paths;
+pub mod process;
+pub mod pyfmt;
+pub mod registry;
+pub mod render;
+pub mod secrets;
+pub mod sessions;
+pub mod setup;
+pub mod stall;
+pub mod start;
+pub mod templates;
+pub mod tools;
+pub mod trust;
+pub mod turn;
+pub mod update;
+pub mod usage;
+pub mod wait;
+pub mod workflow;
+pub mod yaml;
