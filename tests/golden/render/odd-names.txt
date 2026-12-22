@@ -2146,7 +2146,7 @@ Read `<ROOT>/pro ject's "dir" é/my code é/AGENTS.md`, `<ROOT>/pro ject's "dir"
         "hooks": [
           {
             "type": "command",
-            "command": "<FEATURESMITH> hook register-subagent --agent build --project \"<ROOT>/pro ject's \"dir\" \u00e9\""
+            "command": "<FEATURESMITH> hook register-subagent --agent build --project '<ROOT>/pro ject'\"'\"'s \"dir\" \u00e9'"
           }
         ]
       }
@@ -6872,7 +6872,7 @@ Read `<ROOT>/pro ject's "dir" é/my code é/docs/the product "v2".md` completely
         "hooks": [
           {
             "type": "command",
-            "command": "<FEATURESMITH> hook register-subagent --agent spec --project \"<ROOT>/pro ject's \"dir\" \u00e9\""
+            "command": "<FEATURESMITH> hook register-subagent --agent spec --project '<ROOT>/pro ject'\"'\"'s \"dir\" \u00e9'"
           }
         ]
       }

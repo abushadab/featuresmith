@@ -32,6 +32,16 @@ pub struct Context<'a> {
     pub program: PathBuf,
 }
 
+/// A path as one shell argument. In double quotes, as before, unless the shell would still read
+/// something inside them.
+fn shell_argument(text: &str) -> String {
+    if text.contains(['"', '$', '`', '\\']) {
+        pyfmt::shell_quote(text)
+    } else {
+        format!("\"{text}\"")
+    }
+}
+
 impl Context<'_> {
     fn path_value(&self, name: &str) -> std::result::Result<String, String> {
         let paths = self.config.paths();
@@ -41,6 +51,9 @@ impl Context<'_> {
                 return Ok(pyfmt::shell_quote(&self.program.display().to_string()));
             }
             "project_dir" => paths.project_dir.clone(),
+            "project_dir_arg" => {
+                return Ok(shell_argument(&paths.project_dir.display().to_string()));
+            }
             "featuresmith_dir" => paths.featuresmith_dir(),
             "state_dir" => paths.state_dir(),
             "specflows_root" => paths.specflows_root(),

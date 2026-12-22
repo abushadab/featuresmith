@@ -73,7 +73,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "{{path:featuresmith_cmd}} hook register-subagent --agent build --project \"{{path:project_dir}}\""
+            "command": "{{path:featuresmith_cmd}} hook register-subagent --agent build --project {{path:project_dir_arg}}"
           }
         ]
       }

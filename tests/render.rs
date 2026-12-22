@@ -9,7 +9,7 @@ use featuresmith::config;
 use featuresmith::render::{self, Context, Escape, Options, Report, syntax};
 use featuresmith::templates::Templates;
 use serde_json::{Value, json};
-use support::{Sandbox, write};
+use support::{Sandbox, finish, text, write};
 
 const FLAGS: [&str; 9] = [
     "serena",
@@ -633,5 +633,35 @@ fn the_shipped_templates_render_cleanly_with_everything_on_and_off() {
         let planner =
             std::fs::read_to_string(build.join(".claude/agents/planner.md")).expect("planner");
         assert_eq!(planner.contains("mcp__serena__"), docs);
+    }
+}
+
+#[test]
+fn a_folder_name_cannot_run_anything_through_the_hook() {
+    let sandbox = Sandbox::with_project("hook-quoting", "a$(touch pwned)`touch pwned2`\"b'c\\d");
+    sandbox.git_init(&sandbox.project);
+    sandbox.write_config("");
+    let done = finish(
+        sandbox
+            .command(support::PROGRAM)
+            .args(["render", "--project"])
+            .arg(&sandbox.project),
+        "",
+    );
+    assert!(done.status.success(), "{}", text(&done.stderr));
+    let settings = std::fs::read_to_string(
+        sandbox
+            .project
+            .join(".featuresmith/agents/spec/.claude/settings.json"),
+    )
+    .expect("settings");
+    let settings: serde_json::Value = serde_json::from_str(&settings).expect("JSON");
+    let command = settings["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
+        .as_str()
+        .expect("command");
+    let ran = finish(sandbox.command("sh").args(["-c", command]), "{}");
+    assert!(ran.status.success(), "{command}: {}", text(&ran.stderr));
+    for file in ["pwned", "pwned2"] {
+        assert!(!sandbox.root.join(file).exists(), "{command}");
     }
 }
