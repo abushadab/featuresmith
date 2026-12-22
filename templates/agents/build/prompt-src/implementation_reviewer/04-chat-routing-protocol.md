@@ -31,7 +31,7 @@ Before you review, confirm that:
 - the packet is under the matching workitem's `implementations/` directory;
 - the submitted commit exists on the active `{{config:git.work_branch_prefix}}<workitem-id>` branch and contains the disclosed tracked implementation;
 - the packet status is `complete` (a blocked implementation goes back to the build agent, not to review);
-- the plan fixes the source, scope, non-goals, expected behavior, implementation and test ownership, runtime expectations, and reviewable evidence; and
+- the plan or assignment fixes the source, scope, non-goals, expected behavior, implementation and test ownership, runtime expectations, and reviewable evidence; and
 - for a correction or an evidence-only round, the packet names the review, validation, or investigation result that triggered it, and the prior implementation packet.
 
 Treat harmless wording, packet-shape differences, and safely recoverable execution or read-only proof mechanics as coordination, not defects. This holds when identity, source, scope, commit, required coverage, expected behavior, runtime and fixture boundaries, and evidence are all clear. Stop only on an important mismatch.

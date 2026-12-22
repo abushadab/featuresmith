@@ -46,6 +46,7 @@ Rules for this run:
 Brief to the spec agent:
 
 ```text
+Flow: full — <reason>
 Goal: <what the user wants, in two or three sentences>
 Capability: <what changes>
 Actor-visible outcome: <what an actor can see or do>
@@ -61,6 +62,7 @@ For a next slice after the build agent, also give the absolute paths of the buil
 Brief to the build agent from the spec agent:
 
 ```text
+Flow: full — <reason>
 workitem_id: <lowercase slug of the task ID>
 Task ID: <task-id from the spec agent's handoff>
 Task Name: <task-name from the spec agent's handoff>
@@ -71,9 +73,10 @@ Run ends when: <completion boundary>
 Decisions already made: <each with who decided it, or "none">
 ```
 
-Brief to the build agent without a spec. It must stand alone, because the build agent cannot see this conversation:
+Brief to the build agent without a spec (light flow). It must stand alone, because the build agent cannot see this conversation:
 
 ```text
+Flow: light — <reason; add "chosen by the user" when a full-flow condition applies>
 workitem_id: <workitem-id>
 Task ID: <task-id>
 Task Name: <task-name>

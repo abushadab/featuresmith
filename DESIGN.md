@@ -185,6 +185,8 @@ Defaults: `subagentPromptCacheTtl: "1h"`, `disableBundledSkills: true`, the irre
 
 The lead agent is the interactive session, started with `.featuresmith/start` from the project root (it runs `claude` in `.featuresmith/agents/lead`, passing arguments on). The lead agent drives the spec agent and the build agent through these `featuresmith` MCP tools (the lead agent toolset only):
 
+Work runs in a `light` or a `full` flow. `templates/shared/flows.md` is the one definition; it is rendered into the lead and build guidance folders, and the lead states `Flow:` in every brief.
+
 | Tool | Does |
 | --- | --- |
 | `start_session(agent, prompt, label, priority=50)` | `agent` is `spec` or `build`. Starts `claude -p <prompt> --session-id <uuid> --output-format stream-json --verbose --permission-mode bypassPermissions` in the background from `{{path:agent_root:<agent>}}`, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` and stdin `/dev/null`. Records `state/lead/sessions/<session_id>.json` (agent, label, priority, pid, status, log path, created). Returns `session_id`. Higher priority = more important. |

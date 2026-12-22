@@ -18,10 +18,16 @@ pieces to subagents:
 
 - **Spec**: scouts the code, researches, gets advice on hard choices, writes the spec and has it reviewed.
 - **Build**: plans, has the plan reviewed, investigates, implements and tests. Code review and an
-  independent runtime check are done by subagents that did not write the code, when the risk of the change
-  calls for them.
+  independent runtime check are done by subagents that did not write the code, when the flow or the risk of
+  the change calls for them.
 
-Small, clear changes go straight to build without a spec.
+Each change runs in one of two flows. The agent picks one, tells you which and why in one line, and you can
+always override it. A light change goes straight to build.
+
+| Flow | For | What happens |
+| --- | --- | --- |
+| Light | Fully specified changes: the expected result is clear, there is no open design choice, and one reviewer can check it. A visible change counts when you have said exactly what you want. | One engineer subagent builds it and one reviewer checks it. No spec and no plan. A runtime check only if the reviewer asks. |
+| Full | New features with open choices, and always security, permissions, data or migrations, and public contracts. | Spec, plan, plan review, build, code review, and a runtime check if the reviewer asks. |
 
 ```text
 you <-> agent --intent--> spec --reviewed spec--> build --validated work--> branch for you to review

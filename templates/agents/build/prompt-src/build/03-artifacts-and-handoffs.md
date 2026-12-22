@@ -17,7 +17,7 @@ If an accepted artifact already gives the role its authority, use it directly. C
 | Initial planner | `Type: planner_assignment` | Required |
 | Plan reviewer | `Plan ready:` or `Plan revised:` and the plan's direct references | None |
 | Planned Implementation Engineer | Ready `Plan ready:` when review is not required, or passing plan `Review ready:` | None |
-| Focused-repair Implementation Engineer outside a ready plan | `Type: implementation_engineer_assignment` naming source, triggering result, allowed changes, affected reruns, and review ownership | Required |
+| Light-flow or focused-repair Implementation Engineer, outside a ready plan | `Type: implementation_engineer_assignment` naming source, brief or triggering result, allowed changes, affected reruns, and review ownership | Required |
 | Implementation Reviewer | Complete `Implementation packet:` | None |
 | Independent Final Validator | Implementation `Review ready:` with `Status: challenge_required` and the complete adversarial challenge contract | None |
 | Artifact-driven investigator | Current `Implementation packet:`, `Review ready:`, or `Validation packet:` defining the diagnostic question | None |

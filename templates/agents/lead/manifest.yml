@@ -19,7 +19,9 @@ pointers:
   product_doc: []
   runtime_guide: []
 
-shared_guidance: []
+shared_guidance:
+  - source: ../../shared/flows.md
+    dest: flows.md
 
 # Rendered settings template (the renderer fills {{path:...}} and {{config:...}} in it).
 settings: ../../settings/lead.json

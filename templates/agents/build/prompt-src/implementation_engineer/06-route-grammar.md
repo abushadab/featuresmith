@@ -20,9 +20,9 @@ Read the target, the ready plan, the authoritative source, the passing plan revi
 
 The detailed active slice gives you authority to implement. A rolling roadmap gives wider context only. This route needs no separate Implementation Engineer assignment. The first implementation packet is round `1`.
 
-### Focused Repair
+### Assignment: Light Flow or Focused Repair
 
-Use this route for a new, bounded correction that is outside the ready plan. The build agent gives you the work item, the task, and the active branch. The latest target is:
+Use this route for light-flow work, and for a new, bounded correction outside the ready plan. The build agent gives you the work item, the task, and the active branch. The latest target is:
 
 ```md
 Type: implementation_engineer_assignment
@@ -35,8 +35,7 @@ Assignment: `{{path:workitems_root}}/<workitem-id>/assignments/<task-id>/impleme
 Open the assignment at that absolute path. Read these:
 
 - its authoritative source;
-- the review, validation, or investigation packet that triggered it;
-- the prior implementation packet; and
+- for a repair, the review, validation, or investigation packet that triggered it, and the prior implementation packet; and
 - every changed-file, failure, log, test, and runtime path those artifacts name.
 
 This route needs no separate plan.
@@ -45,7 +44,7 @@ The assignment must pass `Validate the Target`. It must also name:
 
 - the production and test changes you may make;
 - the static and live reruns that are affected; and
-- who owns review of the correction.
+- who owns review of the change.
 
 ### Revision or Returned Finding
 

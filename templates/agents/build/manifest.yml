@@ -51,6 +51,8 @@ pointers:
 # relative to the rendered guidance directory, so prompts reach them at
 # {{path:guidance:build}}/testing/<name>.md. A `flag` skips the file when that flag is off.
 shared_guidance:
+  - source: ../../shared/flows.md
+    dest: flows.md
   - source: ../../shared/dev-test-guide.md
     dest: testing/dev-test-guide.md
   - source: ../../shared/browser-guide.md

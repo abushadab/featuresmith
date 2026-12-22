@@ -6,11 +6,12 @@ Move each slice through the sections below, in order. Every tracked correction g
 
 - Establish the authoritative source, the intended outcome, the scope, and the non-goals.
 - For work from the spec agent, execute only the active single spec, unless the spec agent or the user widens the scope.
-- For a direct brief from the lead agent (it says there is no spec from the spec agent), the brief is the authoritative source. Keep to its scope, run the same plan, review and validation gates the change needs, and finish with `Status: done` without calling `handoff_build_to_spec`. If the brief turns out to need actor-visible behavior or a product decision it does not settle, stop with `Status: needs_decision` instead of inventing it.
+- Read `{{path:guidance:build}}/flows.md` completely and follow the brief's `Flow:` line.
+- For a direct brief from the lead agent (`Flow: light`, no spec from the spec agent), the brief is the authoritative source. Create the engineer assignment from it, keep to its scope, and finish with `Status: done` without calling `handoff_build_to_spec`. Never invent behavior or a product decision it does not settle.
 
 ## Planning
 
-Use `planner` for a new feature, a new roadmap slice, or a repair that still needs an implementation or authority decision.
+Planning and plan review belong to the full flow. Use `planner` for a new feature, a new roadmap slice, or a repair that still needs an implementation or authority decision.
 
 | Mode | Use when | Output |
 | --- | --- | --- |
@@ -39,7 +40,7 @@ Send every plan to `plan_reviewer` unless it is simple and records implementatio
 
 A slice that touches no material risk (see `Material Risk`) and no security, permission, or data-safety criterion gets one plan-review round. When that review returns `needs_changes`, do not route a revision round. Launch the Implementation Engineer on the plan with that review as the latest target, and say in the launch that its findings are part of the work. Replan only when a finding shows new scope, a changed dependency, or an unresolved authority decision. Slices that touch material risk or such a criterion keep the full review loop, within the `Plan review limit`.
 
-When a plan or focused repair skips plan review, read `{{path:guidance:build}}/planner/independent-evidence-gates.md` completely and check its classification yourself. Treat its implementation-review triggers as a minimum assurance floor. Send it to plan review anyway when, by your check, the implementation-review decision is `required`, a candidate adversarial runtime risk is material, or either classification remains uncertain.
+When a plan or focused repair of the full flow skips plan review, read `{{path:guidance:build}}/planner/independent-evidence-gates.md` completely and check its classification yourself. Treat its implementation-review triggers as a minimum assurance floor. Send it to plan review anyway when, by your check, the implementation-review decision is `required`, a candidate adversarial runtime risk is material, or either classification remains uncertain.
 
 ### Confirmed Corrections
 
@@ -52,12 +53,12 @@ A confirmed correction does not automatically need another plan.
 
 Do not write a mini-plan that only repeats a correction contract that is already settled.
 
-For a focused repair without a new plan, reuse the earlier passing plan review only when the repair cannot affect the implementation-review classification or materially change a recorded candidate runtime risk. Record that reason in the focused assignment or routing result. If the repair activates a new review trigger or materially changes the validation risk, send an updated focused plan through Plan Reviewer, or replan, before implementation.
+In the full flow, for a focused repair without a new plan, reuse the earlier passing plan review only when the repair cannot affect the implementation-review classification or materially change a recorded candidate runtime risk. Record that reason in the focused assignment or routing result. If the repair activates a new review trigger or materially changes the validation risk, send an updated focused plan through Plan Reviewer, or replan, before implementation.
 
 ## Execute the Active Slice
 
 1. **Implementation Engineer**
-   - Launch planned work directly from the ready plan and, when required, the passing plan review.
+   - Launch planned work directly from the ready plan and, when required, the passing plan review. Launch light-flow work from its assignment.
    - Treat a rolling roadmap as context. Only the detailed active slice grants authority to implement.
    - Do not make the engineer keep a runtime running for a later agent, except under the persistent runtime handoff conditions in `Planning`.
 
