@@ -1505,10 +1505,10 @@
     "text": "{\"ok\":true,\"session_id\":\"<UUID7>\",\"agent\":\"spec\",\"label\":\"seventh\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID7>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
   },
   {
-    "cli": "wait --project <PROJECT> --session <UUID9> --interval 0.05",
-    "exit": 2,
-    "stderr": "featuresmith wait: session_id must be a session ID returned by start_session\n",
-    "stdout": ""
+    "cli": "wait --project <PROJECT> --session <UUID7> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID7> Status: none (session failed)\n"
   },
   {
     "cli": "wait --project <PROJECT>",

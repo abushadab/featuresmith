@@ -874,6 +874,11 @@ class Run:
         self.project.mkdir()
         for sub in ("bin", "home", "claude", "fake"):
             (self.root / sub).mkdir()
+        # uv and uvx are present, so that doctor's exit code is about the other checks only.
+        for name in ("uv", "uvx"):
+            stub = self.root / "bin" / name
+            stub.write_text("#!/bin/sh\n")
+            stub.chmod(0o755)
         fake = self.root / "bin" / "claude"
         fake.write_text(FAKE_CLAUDE)
         fake.chmod(0o755)
@@ -906,7 +911,7 @@ class Run:
     def intended(self, text):
         """The intended differences: how the program is named and started."""
         server = str(REPO / "server")
-        for uv in ("/home/abu/.local/bin/uv", "uv"):
+        for uv in (str(self.root / "bin" / "uv"), "/home/abu/.local/bin/uv", "uv"):
             text = text.replace(f"{uv} run --quiet --project {shlex.quote(server)} featuresmith", "<FEATURESMITH>")
         text = re.sub(
             r'"command": "[^"]*uv",\n(\s*)"args": \[\n\s*"run",\n\s*"--quiet",\n\s*"--project",\n\s*"[^"]*",\n\s*"featuresmith",\n',
@@ -952,9 +957,13 @@ class Run:
 
     def render_filter(self, out):
         """start and start.py are gone, and commands named by one word change prompt word counts."""
-        out = out.replace("Wrote <PROJECT>/.featuresmith/start\n", "")
-        out = re.sub(r"Wrote [^\n]*/\.featuresmith/start(\.py)?\n", "", out)
-        out = re.sub(r"^(\d+) written, (\d+) unchanged", lambda m: self.drop_two(m), out, flags=re.M)
+        out, written_scripts = re.subn(r"Wrote [^\n]*/\.featuresmith/start(\.py)?\n", "", out)
+
+        def counts(m):
+            # the two files belong to the lead agent; each was either written or unchanged
+            return f"{int(m[1]) - written_scripts} written, {int(m[2]) - (2 - written_scripts)} unchanged"
+
+        out = re.sub(r"^(\d+) written, (\d+) unchanged", counts, out, flags=re.M)
         out = re.sub(r"^OK (\d+) file", lambda m: f"OK {int(m[1]) - 2} file", out, flags=re.M)
 
         def words(match):
@@ -964,12 +973,6 @@ class Run:
             return f"{match[1]}: {match[2]} parts, {int(match[3]) - 10} words"
 
         return re.sub(r"^(\S+): (\d+) parts, (\d+) words$", words, out, flags=re.M)
-
-    def drop_two(self, m):
-        written, unchanged = int(m[1]), int(m[2])
-        # both files belong to the lead agent; they are counted as written or as unchanged
-        take = min(written, 2) if written else 0
-        return f"{written - take} written, {unchanged - (2 - take)} unchanged"
 
     def mode(self, path):
         return oct(stat.S_IMODE(path.lstat().st_mode))

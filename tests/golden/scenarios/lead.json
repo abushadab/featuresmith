@@ -614,7 +614,7 @@
     "--project",
     "<PROJECT>",
     "--session",
-    "<UUID9>",
+    "<UUID7>",
     "--interval",
     "0.05"
    ]
