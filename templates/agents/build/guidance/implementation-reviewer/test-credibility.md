@@ -14,6 +14,7 @@ Apply only the checks that fit the changed risk. Do not ask for a broad test mat
 
 ## False-Pass Resistance
 
+- For a bug fix, the evidence shows a test that fails without the fix and passes with it, or the packet says why that is not possible.
 - A required failure cannot turn into a warning, skip, accepted alternative, swallowed pipeline failure, fallback success, loose matcher, or success counter.
 - Conditional tests demonstrably run in the recorded run.
 - When useful, check that the evidence for a new or substantially changed high-risk assertion includes a focused mutation, bypass probe, temporary fake, or deterministic counterexample showing that it fails on wrong behavior.
