@@ -5,7 +5,7 @@
 Read:
 
 - the target implementation packet;
-- its ready detailed plan or focused repair assignment;
+- its ready detailed plan or engineer assignment;
 - the authoritative source spec, brief, and explicit decisions by the user or the spec agent the packet names;
 - the submitted commit and every changed file;
 - for a correction, the prior implementation and the review, validation, or investigation result that triggered it; and

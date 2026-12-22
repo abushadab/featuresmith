@@ -30,7 +30,7 @@ always override it. A light change goes straight to build.
 | Full | New features with open choices, and always security, permissions, data or migrations, and public contracts. | Spec, plan, plan review, build, code review, and a runtime check if the reviewer asks. |
 
 ```text
-you <-> agent --intent--> spec --reviewed spec--> build --validated work--> branch for you to review
+you <-> agent --intent--> spec --reviewed spec--> build --checked work--> branch for you to review
           ^                 |                       |
           +--- questions ---+-----------------------+
 ```

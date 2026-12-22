@@ -83,7 +83,7 @@ For the squash itself, the claim row names the durable final squash commit in `C
 
 Route an incomplete row to the owner of its gap, as under `Slice Gate`: missing work or engineer evidence to the Implementation Engineer, needed independent review to the Implementation Reviewer, a factual contradiction to a bounded investigation, and a decision to its authority owner. Do not launch broad reverification.
 
-Call `handoff_build_to_spec` only when:
+A direct brief from the lead agent has no handoff: publish the summary and end with `Status: done`. Otherwise call `handoff_build_to_spec` only when:
 
 - the claim map accounts for every blocking acceptance criterion, preservation rule, and deferred obligation;
 - every blocking row is `met`, `preserved`, or source-approved `deferred` beyond the current stage, with fresh evidence that fits the claim;

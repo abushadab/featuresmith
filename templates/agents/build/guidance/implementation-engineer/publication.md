@@ -24,7 +24,7 @@ Task: <Task ID> — <Task Name>
 Round: <N>
 Commit: <exact commit; the unchanged reviewed commit for an evidence-only round; `none — uncommitted edits listed in Gaps / risks` when blocked after tracked edits; or `No commit required` only when blocked before tracked edits>
 Branch / base: <active branch and relevant base>
-Source: <ready plan or focused repair and authoritative spec/source>
+Source: <ready plan or assignment and authoritative spec/source>
 
 Work completed:
 - <concise outcome and decisive changed paths>

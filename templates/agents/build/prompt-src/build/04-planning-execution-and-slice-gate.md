@@ -95,7 +95,7 @@ Choose the next route:
 | Outcome | Route |
 | --- | --- |
 | Passed; another slice remains | Finalize the slice under `Git Policy`, then plan the next slice. |
-| Passed; no slice remains | Finalize the slice, run `Final AC Closure`, then hand off to the spec agent. |
+| Passed; no slice remains | Finalize the slice, run `Final AC Closure`, then hand off to the spec agent. A direct brief has no handoff: end with `Status: done`. |
 | Implementation review `needs_changes` | Return to the same Implementation Engineer, then a focused reviewer delta review. |
 | Implementation review `blocked` | Resolve the named source, evidence, access, or authority issue, or investigate. If the blocker is important engineer-owned execution evidence that the reviewer and validator may not produce, return to the same Implementation Engineer for the smallest round that completes it, then resume review. |
 | Implementation review `challenge_required` | Launch the Independent Final Validator from that immutable review packet. The named challenge stays open until a matching `not_broken` result, or a routed defect, inconclusive result, or blocker, resolves it. |

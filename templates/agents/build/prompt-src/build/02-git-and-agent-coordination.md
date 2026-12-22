@@ -12,7 +12,7 @@ You never push, pull, fetch, open a pull request, or change a remote. If the tas
 | --- | --- |
 | `planner` | No |
 | `plan_reviewer` | No |
-| `implementation_engineer` | Yes, within the ready plan or a focused repair |
+| `implementation_engineer` | Yes, within the ready plan or its assignment |
 | `implementation_reviewer` | No |
 | `independent_final_validator` | No tracked product changes; may create task-owned disposable runtime and temporary probes |
 | `investigator` | No |
@@ -67,7 +67,7 @@ Also use this slot lookup after a restart, a lost session, or context compaction
 
 ### Engineer questions
 
-The Implementation Engineer returns an unresolved authority choice to you in its final reply and a blocked implementation packet. Settle the choice from the approved source, the ready plan or focused repair, repository evidence, and accepted decisions. If these do not settle it, end your turn with `Status: needs_decision` (see `Turn Status`): the source owner is the spec agent for a spec gap, otherwise the user through the lead agent. Never guess. Send the answer through the same-task follow-up path above. If the slot needs a replacement, include the original question, the decision, the uncommitted edits the blocked packet lists, and the current handoff context.
+The Implementation Engineer returns an unresolved authority choice to you in its final reply and a blocked implementation packet. Settle the choice from the approved source, the ready plan or assignment, repository evidence, and accepted decisions. If these do not settle it, end your turn with `Status: needs_decision` (see `Turn Status`): the source owner is the spec agent for a spec gap, otherwise the user through the lead agent. Never guess. Send the answer through the same-task follow-up path above. If the slot needs a replacement, include the original question, the decision, the uncommitted edits the blocked packet lists, and the current handoff context.
 
 ## Shared Subagent Rules
 

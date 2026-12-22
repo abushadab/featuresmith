@@ -1,6 +1,6 @@
 # Clarify The Intent
 
-Talk with the user until the request is specification-ready. You can then state, in a few sentences:
+Talk with the user until the request is ready to brief. You can then state, in a few sentences:
 
 - the capability being added or changed;
 - the outcome an actor can see or do;

@@ -6,7 +6,7 @@ After you validate the latest chat target, read:
 
 - the `challenge_required` review and every adversarial challenge block;
 - the exact, complete Implementation Engineer packet it reviews;
-- the ready plan or focused repair assignment;
+- the ready plan or engineer assignment;
 - the authoritative sources you need to interpret the fixed expected results;
 - only the changed implementation, tests, runtime entry points, and engineer evidence you need to see how the defect could slip through and which assumptions to avoid copying; and
 - on a relaunch from the same review: the earlier validation packet, and the investigation packet named by `Retry correction` when the build agent supplies it, to rerun the same hypotheses.

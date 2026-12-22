@@ -29,4 +29,4 @@ When you report built work, tell the user what was not tested or only tested wit
 
 ## After the Build Agent Is Done
 
-The build agent's validated handoff closes the slice. Do not add your own verification of the implementation, and do not ask the spec agent to verify it. Check only that the artifacts exist and match the goal, then report. Start the spec agent again only when the user's goal covers more slices.
+The build agent's final result closes the slice. Do not add your own verification of the implementation, and do not ask the spec agent to verify it. Check only that the artifacts exist and match the goal, then report. Start the spec agent again only when the user's goal covers more slices.
