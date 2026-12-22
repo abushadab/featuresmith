@@ -398,3 +398,35 @@ fn nothing_to_watch_and_no_login_end_at_once() {
     );
     assert_eq!(endpoint.count(), 0);
 }
+
+#[test]
+fn time_the_machine_slept_is_not_a_stall() {
+    use rustix::process::{Pid, Signal, kill_process};
+
+    let sandbox = rendered("wait-slept", "");
+    let mut server = sandbox.server("lead");
+    let id = sleeper(&sandbox, &mut server, 0, 50);
+    let mut waiting = sandbox
+        .command(support::PROGRAM)
+        .args(["wait", "--session", &id, "--interval", "0.1"])
+        .args(["--stall-seconds", "8", "--project"])
+        .arg(&sandbox.project)
+        .stdout(Stdio::null())
+        .spawn()
+        .expect("wait");
+    let pid = i32::try_from(waiting.id()).ok().and_then(Pid::from_raw);
+    let pid = pid.expect("pid");
+
+    // Stopped for longer than the limit, as the program is while a laptop sleeps.
+    std::thread::sleep(Duration::from_secs(1));
+    kill_process(pid, Signal::STOP).expect("stop");
+    std::thread::sleep(Duration::from_secs(9));
+    kill_process(pid, Signal::CONT).expect("continue");
+    std::thread::sleep(Duration::from_secs(2));
+    let ended = waiting.try_wait().expect("child");
+
+    let _ = waiting.kill();
+    let _ = waiting.wait();
+    stop(&mut server, &[&id]);
+    assert!(ended.is_none(), "wait ended: {ended:?}");
+}

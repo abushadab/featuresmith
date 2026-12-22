@@ -62,11 +62,21 @@ pub fn wait(store: &Store, options: &WaitOptions, out: &mut impl Write) -> Resul
         }
     }
     let started = Instant::now();
-    let since = SystemTime::now();
+    let mut since = SystemTime::now();
     // Looking at the transcripts costs more than looking at a PID, so it is done less often.
     let stall_check = (options.stall / 20).min(Duration::from_secs(30));
     let mut checked = Instant::now();
+    // A slept laptop shows as a jump of the wall clock between two turns of the loop.
+    let gap = seconds(options.interval)
+        .saturating_mul(5)
+        .max(Duration::from_secs(5));
+    let mut seen = since;
     loop {
+        let now = SystemTime::now();
+        if now.duration_since(seen).is_ok_and(|passed| passed > gap) {
+            since = now;
+        }
+        seen = now;
         let mut records = Vec::new();
         for id in &watched {
             let record = store.get(id)?;
