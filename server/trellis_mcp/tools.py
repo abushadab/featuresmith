@@ -11,7 +11,13 @@ from .build.transport import (
     read_build_chats,
 )
 from .handoff_tools import append_handoff, count_handoffs, read_handoffs
-from .spec.tools import SPEC_TOOL_FUNCTIONS, handoff_to_build
+from .lead.transport import (
+    append_lead_chat,
+    count_lead_chats,
+    create_lead_intent,
+    handoff_lead_to_spec,
+    read_lead_chats,
+)
 from .registry_tools import check_subagent_context, check_subagent_slot, register_subagent
 from .session_tools import (
     list_sessions,
@@ -21,13 +27,7 @@ from .session_tools import (
     set_session_priority,
     start_session,
 )
-from .lead.transport import (
-    append_lead_chat,
-    count_lead_chats,
-    create_lead_intent,
-    handoff_lead_to_spec,
-    read_lead_chats,
-)
+from .spec.tools import SPEC_TOOL_FUNCTIONS, handoff_to_build
 
 AGENTS = ("lead", "spec", "build")
 

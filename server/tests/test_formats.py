@@ -8,11 +8,15 @@ from concurrent.futures import ProcessPoolExecutor
 from support import ProjectTestCase
 
 from trellis_mcp import settings as settings_module
-from trellis_mcp.build.transport import append_build_chat, create_build_planner_assignment, create_build_workitem
+from trellis_mcp.build.transport import (
+    append_build_chat,
+    create_build_planner_assignment,
+    create_build_workitem,
+)
 from trellis_mcp.handoffs.transport import append_handoff_chat, read_handoff_chats
-from trellis_mcp.spec.transport import create_scout_assignment, create_specflow
-from trellis_mcp.secrets_guard import contains_secret
 from trellis_mcp.lead.transport import create_lead_intent
+from trellis_mcp.secrets_guard import contains_secret
+from trellis_mcp.spec.transport import create_scout_assignment, create_specflow
 from trellis_mcp.workflow_common import CHAT_HEADER_RE, parse_chat_messages
 
 ISO_LOCAL = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$")

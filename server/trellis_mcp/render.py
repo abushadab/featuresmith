@@ -639,7 +639,7 @@ def render_start_script(ctx: RenderContext) -> bytes:
         "#!/bin/sh\n"
         "# Written by `trellis render`. Starts the agent; arguments go to claude.\n"
         f'cd "$(dirname "$0")/agents/lead" && exec {claude} "$@"\n'
-    ).encode("utf-8")
+    ).encode()
 
 
 # -- orchestration -----------------------------------------------------------

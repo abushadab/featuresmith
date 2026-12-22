@@ -25,7 +25,15 @@ from trellis_mcp.handoffs.transport import (
     count_handoff_chats,
     read_handoff_chats,
 )
-from trellis_mcp.spec.tools import create_specflow
+from trellis_mcp.lead.transport import (
+    append_lead_chat,
+    count_lead_chats,
+    create_lead_intent,
+    handoff_lead_to_spec,
+    read_lead_chats,
+)
+from trellis_mcp.server import create_mcp
+from trellis_mcp.spec import tools as spec_tools
 from trellis_mcp.spec.transport import (
     append_spec_assignment_log,
     append_spec_chat,
@@ -44,14 +52,6 @@ from trellis_mcp.spec.transport import (
     handoff_spec_to_build,
     read_spec_assignment_log,
     read_spec_chats,
-)
-from trellis_mcp.server import create_mcp
-from trellis_mcp.lead.transport import (
-    append_lead_chat,
-    count_lead_chats,
-    create_lead_intent,
-    handoff_lead_to_spec,
-    read_lead_chats,
 )
 from trellis_mcp.tools import TOOLSETS
 
@@ -1509,12 +1509,12 @@ No unresolved gaps block the spec agent's next stage.
         self.assertEqual(revision["spec_file"], self.spec(legacy_path))
 
     def test_spec_mcp_tools_use_specflow_id_parameter(self) -> None:
-        signature = inspect.signature(create_specflow)
+        signature = inspect.signature(spec_tools.create_specflow)
         self.assertIn("specflow_id", signature.parameters)
         self.assertNotIn("workitem_id", signature.parameters)
 
         created = asyncio.run(
-            create_specflow(
+            spec_tools.create_specflow(
                 specflow_id="spec-flow",
                 title="Spec Flow",
                 scope_body="Coordinate a specflow.",
