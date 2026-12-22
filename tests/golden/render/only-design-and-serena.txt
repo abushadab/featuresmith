@@ -4463,6 +4463,8 @@ After a start or resume, run this with Bash in the background (`run_in_backgroun
 
 It exits when that session finishes its turn, and the harness wakes you. Never wait with a sleep loop or repeated `list_sessions` calls. You may keep talking with the user meanwhile. When it wakes you, call `read_session_result`.
 
+If it prints `STALLED` instead (exit code 4), the session still runs but has shown no activity. Look at the log it names. If a long command explains the silence, run `wait` again. Otherwise `pause_session` it and `resume_session` it with a short message. If the same session stalls a second time, tell the user.
+
 ## Brief Rules
 
 The spec agent and the build agent cannot ask you anything while they run. The brief is all they know.

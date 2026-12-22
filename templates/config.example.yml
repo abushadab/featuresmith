@@ -1,4 +1,4 @@
-# Featuresmith project config. Copy to <project>/.featuresmith/config.yml (/featuresmith:init does this for you).
+# Featuresmith project config. Copy to <project>/.featuresmith/config.yml (`featuresmith setup` does this for you).
 # Relative paths in product_doc, runtime_guide, design_authority and project_instructions are
 # read against repo_root. repo_root itself is read against the project directory.
 
@@ -50,6 +50,7 @@ lead:                             # The agent you talk to.
                                   # none = every decision goes to you.
   usage_threshold: 75             # Percent of the 5-hour usage window. At this level the usage watcher
                                   # pauses the lowest-priority running session.
+  stall_minutes: 30               # A running session with no activity this long wakes the agent. 0 = off.
 
 claude_projects_root: null        # Where Claude Code keeps transcripts.
                                   # Null = $CLAUDE_CONFIG_DIR/projects, else ~/.claude/projects.
