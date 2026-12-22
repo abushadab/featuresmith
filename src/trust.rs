@@ -212,7 +212,15 @@ fn back_up(real: &Path) -> Result<Option<PathBuf>> {
 /// backup of the original file, writes through a temp file and rename, then re-reads to verify. If a
 /// concurrent Claude Code write removed the change, it tries once more.
 pub fn ensure_trusted(roots: &[PathBuf]) -> Result<Report> {
-    let target = claude_json_path();
+    ensure_trusted_in(claude_json_path(), roots, write_atomically)
+}
+
+/// `ensure_trusted` with the file and the writer given, so tests can play a concurrent writer.
+fn ensure_trusted_in(
+    target: PathBuf,
+    roots: &[PathBuf],
+    write: impl Fn(&Path, &Map<String, Value>) -> Result<()>,
+) -> Result<Report> {
     let data = read(&target, true)?;
     let results: Vec<(PathBuf, bool)> = roots
         .iter()
@@ -229,7 +237,7 @@ pub fn ensure_trusted(roots: &[PathBuf]) -> Result<Report> {
         for attempt in 0..2 {
             let mut data = read(&target, true)?;
             add_trust(&mut data, &pending, &target)?;
-            write_atomically(&target, &data)
+            write(&target, &data)
                 .map_err(|e| Error::new(format!("Cannot write {}: {e}", target.display())))?;
             let written = read(&target, true)?;
             if pending.iter().all(|root| is_trusted(&written, root)) {
@@ -282,4 +290,48 @@ pub fn explain_failure(error: &Error, project_dir: &Path) -> String {
          in {} and accept the trust dialog.",
         project_dir.display()
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cell::Cell;
+
+    use super::*;
+
+    /// A writer whose first `clobbered` writes are undone at once, as by Claude Code rewriting
+    /// its file from stale state.
+    fn run(name: &str, clobbered: u32) -> (Result<Report>, u32, PathBuf) {
+        let folder = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("target/tmp")
+            .join(name);
+        fs::create_dir_all(&folder).expect("folder");
+        let target = folder.join(".claude.json");
+        fs::write(&target, "{}").expect("write");
+        let writes = Cell::new(0);
+        let done = ensure_trusted_in(target.clone(), &[PathBuf::from("/work/x")], |path, data| {
+            write_atomically(path, data)?;
+            writes.set(writes.get() + 1);
+            if writes.get() <= clobbered {
+                fs::write(path, "{}").expect("clobber");
+            }
+            Ok(())
+        });
+        (done, writes.get(), target)
+    }
+
+    #[test]
+    fn a_clobbered_write_is_retried_once() {
+        let (done, writes, target) = run("trust-clobbered-once", 1);
+        assert!(done.is_ok() && writes == 2);
+        let data = read(&target, false).expect("read");
+        assert!(is_trusted(&data, Path::new("/work/x")));
+    }
+
+    #[test]
+    fn it_gives_up_after_one_retry() {
+        let (done, writes, _) = run("trust-clobbered-always", 9);
+        let error = done.err().expect("an error").to_string();
+        assert!(error.contains("kept overwriting"), "{error}");
+        assert_eq!(writes, 2);
+    }
 }
