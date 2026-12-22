@@ -1,0 +1,1804 @@
+[
+  {
+    "list_tools": "lead",
+    "tools": [
+      {
+        "description": "Create a lead intent directory with chat.md and artifact folders.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "intent_id": {
+              "type": "string"
+            },
+            "scope_body": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "intent_id",
+            "title",
+            "scope_body"
+          ],
+          "type": "object"
+        },
+        "name": "create_lead_intent",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Append a concise Lead-to-spec handoff message to a lead intent chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "intent_brief_path": {
+              "type": "string"
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "status": {
+              "default": "approved_for_spec",
+              "type": "string"
+            },
+            "supporting_files": {
+              "default": "",
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "task_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "intent_id",
+            "intent_brief_path",
+            "task_id",
+            "task_name"
+          ],
+          "type": "object"
+        },
+        "name": "handoff_lead_to_spec",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Append a timestamped message to a lead intent chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "intent_id",
+            "author",
+            "message"
+          ],
+          "type": "object"
+        },
+        "name": "append_lead_chat",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Count timestamped messages in a lead intent chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "intent_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "intent_id"
+          ],
+          "type": "object"
+        },
+        "name": "count_lead_chats",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Read recent messages or a 1-based inclusive range from a lead intent chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "default": 5,
+              "type": "integer"
+            },
+            "end": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "intent_id"
+          ],
+          "type": "object"
+        },
+        "name": "read_lead_chats",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Start a headless spec or build session in the background and return its session_id.\n\nThe process survives this server exiting. Use `featuresmith wait` to be woken when its turn ends,\nthen read_session_result.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "agent": {
+              "description": "Which agent to run: spec (specification) or build (execution).",
+              "enum": [
+                "spec",
+                "build"
+              ],
+              "type": "string"
+            },
+            "label": {
+              "description": "Short human-readable name for the session, for example the task name.",
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            "priority": {
+              "default": 50,
+              "description": "Importance from 0 to 100. Higher is more important; the usage watcher pauses the lowest first.",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "prompt": {
+              "description": "The complete brief for this turn. The agent cannot ask you anything while it runs.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "agent",
+            "prompt",
+            "label"
+          ],
+          "type": "object"
+        },
+        "name": "start_session",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Send the next message to an idle, paused or failed session. Refuses while it is running.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "message": {
+              "description": "The next message for the session: an answer, a correction or 'continue'.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "session_id": {
+              "description": "Session ID returned by start_session.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id",
+            "message"
+          ],
+          "type": "object"
+        },
+        "name": "resume_session",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "List every session with its agent, label, priority, status, pid and last Turn Status.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "name": "list_sessions",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Read the latest turn's final message with its parsed Turn Status and Decision needed blocks.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "session_id": {
+              "description": "Session ID returned by start_session.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id"
+          ],
+          "type": "object"
+        },
+        "name": "read_session_result",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Change a session's priority (higher is more important).",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "priority": {
+              "description": "Importance from 0 to 100. Higher is more important; the usage watcher pauses the lowest first.",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "session_id": {
+              "description": "Session ID returned by start_session.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id",
+            "priority"
+          ],
+          "type": "object"
+        },
+        "name": "set_session_priority",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Pause one running session by sending SIGINT to its exact recorded PID. Resume it with resume_session.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "session_id": {
+              "description": "Session ID returned by start_session.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id"
+          ],
+          "type": "object"
+        },
+        "name": "pause_session",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Append a human-readable message to the cross-agent handoff chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "description": "Human-readable author label for the shared handoff message.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "message": {
+              "description": "Concise cross-agent handoff message.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "author",
+            "message"
+          ],
+          "type": "object"
+        },
+        "name": "append_handoff",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Count timestamped messages in the cross-agent handoff chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "name": "count_handoffs",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Read recent handoffs with count, or an inclusive range with both start and end.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "default": 5,
+              "description": "Number of most recent handoff messages when no range is supplied.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "end": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "One-based inclusive last handoff index; provide together with start."
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "One-based inclusive first handoff index; provide together with end."
+            }
+          },
+          "type": "object"
+        },
+        "name": "read_handoffs",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Register a spawned agent as the current owner of a workflow slot.\n\nCall this immediately after the subagent starts. Registering another\nagent with the same orchestrator, workflow, task, role, and nickname\natomically supersedes the previous slot owner. ``nickname`` is optional.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "agent_id": {
+              "description": "Agent ID returned when the subagent was started (the Claude Code Agent tool).",
+              "minLength": 1,
+              "type": "string"
+            },
+            "nickname": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Agent nickname; preserve it to distinguish parallel agents sharing the same task and role."
+            },
+            "orchestrator": {
+              "description": "Orchestrator that owns the workflow slot: build, lead, or spec.",
+              "enum": [
+                "build",
+                "lead",
+                "spec"
+              ],
+              "type": "string"
+            },
+            "role": {
+              "description": "Stable agent-role slug used to identify this workflow slot, for example planner, spec_writer or advisor. Hyphens and underscores are equivalent.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,80}$",
+              "type": "string"
+            },
+            "task_id": {
+              "description": "Stable logical task ID within the workflow.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            },
+            "workflow_id": {
+              "description": "Stable workitem, intent, or specflow ID that owns the slot.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "orchestrator",
+            "workflow_id",
+            "task_id",
+            "role",
+            "agent_id"
+          ],
+          "type": "object"
+        },
+        "name": "register_subagent",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Recommend whether to resume the current agent registered for a workflow slot.\n\nPassing a nickname checks that exact registered agent. Without one, every\ncurrent match is checked: dead agents and contexts above 30 percent are\nsuperseded, and the newest reusable agent is recommended for resume.\n\nA missing or unusable slot returns only ``spawn_new``. A reusable slot\nreturns its agent ID, nickname when present, and ``resume``.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "nickname": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Agent nickname; preserve it to distinguish parallel agents sharing the same task and role."
+            },
+            "orchestrator": {
+              "description": "Orchestrator that owns the workflow slot: build, lead, or spec.",
+              "enum": [
+                "build",
+                "lead",
+                "spec"
+              ],
+              "type": "string"
+            },
+            "role": {
+              "description": "Stable agent-role slug used to identify this workflow slot, for example planner, spec_writer or advisor. Hyphens and underscores are equivalent.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,80}$",
+              "type": "string"
+            },
+            "task_id": {
+              "description": "Stable logical task ID within the workflow.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            },
+            "workflow_id": {
+              "description": "Stable workitem, intent, or specflow ID that owns the slot.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "orchestrator",
+            "workflow_id",
+            "task_id",
+            "role"
+          ],
+          "type": "object"
+        },
+        "name": "check_subagent_slot",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Recommend resuming a subagent or spawning a new one from its context state.\n\nContext below 75 percent is reusable. A context at or above 75 percent, or\nany context that has been compacted, returns ``spawn_new``. A Claude Code\nsubagent whose prompt cache has expired also returns ``spawn_new``. Only the\nrecommendation is returned; unavailable evidence raises an error.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "agent_id": {
+              "description": "Subagent ID whose current context should be checked.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "agent_id"
+          ],
+          "type": "object"
+        },
+        "name": "check_subagent_context",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      }
+    ]
+  },
+  {
+    "call": "create_lead_intent",
+    "isError": false,
+    "structured": {
+      "created_dirs": [
+        "briefs",
+        "handoffs"
+      ],
+      "created_files": [
+        "chat.md"
+      ],
+      "intent_dir": "<ROOT>/project/.featuresmith/state/lead/intents/new-thing",
+      "intent_id": "new-thing",
+      "ok": true
+    },
+    "text": "{\"ok\":true,\"intent_id\":\"new-thing\",\"intent_dir\":\"<ROOT>/project/.featuresmith/state/lead/intents/new-thing\",\"created_files\":[\"chat.md\"],\"created_dirs\":[\"briefs\",\"handoffs\"]}"
+  },
+  {
+    "call": "create_lead_intent",
+    "isError": false,
+    "structured": {
+      "error": "Lead intent already exists: new-thing",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Lead intent already exists: new-thing\"}"
+  },
+  {
+    "call": "create_lead_intent",
+    "isError": false,
+    "structured": {
+      "error": "intent_id must match ^[a-z0-9][a-z0-9-]{1,120}$",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"intent_id must match ^[a-z0-9][a-z0-9-]{1,120}$\"}"
+  },
+  {
+    "call": "create_lead_intent",
+    "isError": false,
+    "structured": {
+      "error": "scope_body appears to contain a raw secret; redact it before writing Lead intent files",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"scope_body appears to contain a raw secret; redact it before writing Lead intent files\"}"
+  },
+  {
+    "call": "handoff_lead_to_spec",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md",
+      "handoff_chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "intent_id": "new-thing",
+      "ok": true,
+      "status": "approved_for_spec",
+      "task_id": "T-1"
+    },
+    "text": "{\"ok\":true,\"intent_id\":\"new-thing\",\"task_id\":\"T-1\",\"status\":\"approved_for_spec\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md\",\"handoff_chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\"}"
+  },
+  {
+    "call": "handoff_lead_to_spec",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md",
+      "handoff_chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "intent_id": "new-thing",
+      "ok": true,
+      "status": "approved_for_spec",
+      "task_id": "T-2"
+    },
+    "text": "{\"ok\":true,\"intent_id\":\"new-thing\",\"task_id\":\"T-2\",\"status\":\"approved_for_spec\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md\",\"handoff_chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\"}"
+  },
+  {
+    "call": "handoff_lead_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "status must be 'approved_for_spec'",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"status must be 'approved_for_spec'\"}"
+  },
+  {
+    "call": "handoff_lead_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Lead intent does not exist: nope",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Lead intent does not exist: nope\"}"
+  },
+  {
+    "call": "append_lead_chat",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md",
+      "intent_id": "new-thing",
+      "ok": true
+    },
+    "text": "{\"ok\":true,\"intent_id\":\"new-thing\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md\"}"
+  },
+  {
+    "call": "append_lead_chat",
+    "isError": false,
+    "structured": {
+      "error": "message appears to contain a raw secret; redact it before writing Lead intent files",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"message appears to contain a raw secret; redact it before writing Lead intent files\"}"
+  },
+  {
+    "call": "count_lead_chats",
+    "isError": false,
+    "structured": {
+      "count": 3,
+      "intent_dir": "<ROOT>/project/.featuresmith/state/lead/intents/new-thing",
+      "intent_id": "new-thing",
+      "ok": true
+    },
+    "text": "{\"ok\":true,\"intent_id\":\"new-thing\",\"intent_dir\":\"<ROOT>/project/.featuresmith/state/lead/intents/new-thing\",\"count\":3}"
+  },
+  {
+    "call": "read_lead_chats",
+    "isError": false,
+    "structured": {
+      "count": 3,
+      "end": 3,
+      "intent_dir": "<ROOT>/project/.featuresmith/state/lead/intents/new-thing",
+      "intent_id": "new-thing",
+      "messages": [
+        {
+          "author": "Lead",
+          "content": "Intent brief approved: `/x/brief.md`\nStatus: `approved_for_spec`\nSuggested spec task:\n- Task ID: T-1\n- Task Name: N\n- Source: /x/brief.md",
+          "index": 1,
+          "timestamp": "<TIME>"
+        },
+        {
+          "author": "Lead",
+          "content": "Intent brief approved: `/x/brief.md`\nStatus: `approved_for_spec`\nSuggested spec task:\n- Task ID: T-2\n- Task Name: N\n- Source: /x/brief.md\nSupporting files:\n- /x/a",
+          "index": 2,
+          "timestamp": "<TIME>"
+        },
+        {
+          "author": "Lead",
+          "content": "note",
+          "index": 3,
+          "timestamp": "<TIME>"
+        }
+      ],
+      "mode": "recent",
+      "ok": true,
+      "returned": 3,
+      "start": 1
+    },
+    "text": "{\"ok\":true,\"intent_id\":\"new-thing\",\"intent_dir\":\"<ROOT>/project/.featuresmith/state/lead/intents/new-thing\",\"mode\":\"recent\",\"start\":1,\"end\":3,\"count\":3,\"returned\":3,\"messages\":[{\"index\":1,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"Intent brief approved: `/x/brief.md`\\nStatus: `approved_for_spec`\\nSuggested spec task:\\n- Task ID: T-1\\n- Task Name: N\\n- Source: /x/brief.md\"},{\"index\":2,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"Intent brief approved: `/x/brief.md`\\nStatus: `approved_for_spec`\\nSuggested spec task:\\n- Task ID: T-2\\n- Task Name: N\\n- Source: /x/brief.md\\nSupporting files:\\n- /x/a\"},{\"index\":3,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"note\"}]}"
+  },
+  {
+    "call": "read_lead_chats",
+    "isError": false,
+    "structured": {
+      "count": 3,
+      "end": 3,
+      "intent_dir": "<ROOT>/project/.featuresmith/state/lead/intents/new-thing",
+      "intent_id": "new-thing",
+      "messages": [
+        {
+          "author": "Lead",
+          "content": "Intent brief approved: `/x/brief.md`\nStatus: `approved_for_spec`\nSuggested spec task:\n- Task ID: T-2\n- Task Name: N\n- Source: /x/brief.md\nSupporting files:\n- /x/a",
+          "index": 2,
+          "timestamp": "<TIME>"
+        },
+        {
+          "author": "Lead",
+          "content": "note",
+          "index": 3,
+          "timestamp": "<TIME>"
+        }
+      ],
+      "mode": "range",
+      "ok": true,
+      "returned": 2,
+      "start": 2
+    },
+    "text": "{\"ok\":true,\"intent_id\":\"new-thing\",\"intent_dir\":\"<ROOT>/project/.featuresmith/state/lead/intents/new-thing\",\"mode\":\"range\",\"start\":2,\"end\":3,\"count\":3,\"returned\":2,\"messages\":[{\"index\":2,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"Intent brief approved: `/x/brief.md`\\nStatus: `approved_for_spec`\\nSuggested spec task:\\n- Task ID: T-2\\n- Task Name: N\\n- Source: /x/brief.md\\nSupporting files:\\n- /x/a\"},{\"index\":3,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"note\"}]}"
+  },
+  {
+    "call": "count_lead_chats",
+    "isError": false,
+    "structured": {
+      "error": "Lead intent does not exist: nope",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Lead intent does not exist: nope\"}"
+  },
+  {
+    "call": "append_handoff",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "ok": true
+    },
+    "text": "{\"ok\":true,\"chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\"}"
+  },
+  {
+    "call": "read_handoffs",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "count": 3,
+      "end": 3,
+      "messages": [
+        {
+          "author": "Lead",
+          "content": "Hey spec agent, here is the approved product intent. Please execute your spec flow.\n\nIntent brief: `/x/brief.md`\nLead intent: `<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md`\nSuggested spec task:\n- Task ID: T-1\n- Task Name: N",
+          "index": 1,
+          "timestamp": "<TIME>"
+        },
+        {
+          "author": "Lead",
+          "content": "Hey spec agent, here is the approved product intent. Please execute your spec flow.\n\nIntent brief: `/x/brief.md`\nLead intent: `<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md`\nSuggested spec task:\n- Task ID: T-2\n- Task Name: N\nSupporting files:\n- /x/a",
+          "index": 2,
+          "timestamp": "<TIME>"
+        },
+        {
+          "author": "Lead",
+          "content": "shared note",
+          "index": 3,
+          "timestamp": "<TIME>"
+        }
+      ],
+      "mode": "recent",
+      "ok": true,
+      "returned": 3,
+      "start": 1
+    },
+    "text": "{\"ok\":true,\"chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\",\"mode\":\"recent\",\"start\":1,\"end\":3,\"count\":3,\"returned\":3,\"messages\":[{\"index\":1,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"Hey spec agent, here is the approved product intent. Please execute your spec flow.\\n\\nIntent brief: `/x/brief.md`\\nLead intent: `<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md`\\nSuggested spec task:\\n- Task ID: T-1\\n- Task Name: N\"},{\"index\":2,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"Hey spec agent, here is the approved product intent. Please execute your spec flow.\\n\\nIntent brief: `/x/brief.md`\\nLead intent: `<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md`\\nSuggested spec task:\\n- Task ID: T-2\\n- Task Name: N\\nSupporting files:\\n- /x/a\"},{\"index\":3,\"author\":\"Lead\",\"timestamp\":\"<TIME>\",\"content\":\"shared note\"}]}"
+  },
+  {
+    "call": "count_handoffs",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "count": 3,
+      "ok": true
+    },
+    "text": "{\"ok\":true,\"chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\",\"count\":3}"
+  },
+  {
+    "call": "list_sessions",
+    "isError": false,
+    "structured": {
+      "ok": true,
+      "sessions": []
+    },
+    "text": "{\"ok\":true,\"sessions\":[]}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "error": "<ROOT>/project/.featuresmith/agents/spec does not exist; run `featuresmith render` (or `featuresmith setup`) to create the agent roots",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"<ROOT>/project/.featuresmith/agents/spec does not exist; run `featuresmith render` (or `featuresmith setup`) to create the agent roots\"}"
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "lead/lead: 8 parts, 2783 words\nspec/spec: 7 parts, 2933 words\nspec/scout: 4 parts, 2236 words\nspec/researcher: 5 parts, 2292 words\nspec/spec-writer: 5 parts, 3597 words\nspec/spec-reviewer: 4 parts, 4525 words\nspec/general_advisor: 4 parts, 2840 words\nspec/reconciliation_advisor: 4 parts, 2828 words\nspec/assignment-engineer: 3 parts, 2664 words\nspec/assignment-reviewer: 3 parts, 2414 words\nbuild/build: 8 parts, 6051 words\nbuild/planner: 5 parts, 4300 words\nbuild/plan_reviewer: 5 parts, 3926 words\nbuild/implementation_engineer: 9 parts, 4304 words\nbuild/implementation_reviewer: 5 parts, 3152 words\nbuild/independent_final_validator: 6 parts, 2350 words\nbuild/investigator: 5 parts, 2517 words\nWrote <ROOT>/project/.featuresmith/.gitignore\nWrote <ROOT>/project/.featuresmith/agents/lead/CLAUDE.md\nWrote <ROOT>/project/.featuresmith/agents/lead/guidance/flows.md\nWrote <ROOT>/project/.featuresmith/agents/lead/.claude/settings.json\nWrote <ROOT>/project/.featuresmith/agents/lead/.mcp.json\nWrote <ROOT>/project/.featuresmith/agents/lead/roles.json\nWrote <ROOT>/project/.featuresmith/agents/spec/CLAUDE.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/scout.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/researcher.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/spec-writer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/spec-reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/general_advisor.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/reconciliation_advisor.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/assignment-engineer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/assignment-reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/advisor/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/researcher/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/scout/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/advisor-routing-and-synthesis.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/evidence-routing.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/foundational-architecture.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/lesson-candidates.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/multi-slice-continuation.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/revision-and-review-convergence.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/spec-writing-and-review.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/general-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/overengineering-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/product-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/risk-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/master-spec-template.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/single-spec-template.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/source-references.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/spec-writing-guide.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/settings.json\nWrote <ROOT>/project/.featuresmith/agents/spec/.mcp.json\nWrote <ROOT>/project/.featuresmith/agents/spec/roles.json\nWrote <ROOT>/project/.featuresmith/agents/build/CLAUDE.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/planner.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/plan_reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/implementation_engineer.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/implementation_reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/independent_final_validator.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/investigator.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/build/final-closure-and-handoff.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/git-and-github-workflow.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/boundary-checks.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/failure-and-correction.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/git-workflow.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/implementation-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/review-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/seam-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/test-credibility.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/independent-final-validator/failure-and-routing.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/independent-final-validator/publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/investigator/investigation-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/blocked-plan-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/review-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/risk-and-feasibility-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/rolling-plan-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/structured-validation-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/independent-evidence-gates.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/plan-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/repository-risk-gates.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/structured-validation.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/seam-kinds.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/flows.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/testing/dev-test-guide.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/settings.json\nWrote <ROOT>/project/.featuresmith/agents/build/.mcp.json\nWrote <ROOT>/project/.featuresmith/agents/build/roles.json\n74 written, 0 unchanged, 0 removed\n"
+  },
+  {
+    "call": "start_session",
+    "isError": true,
+    "text": "1 validation error for call[start_session]\nagent\n  Input should be 'spec' or 'build' [type=literal_error, input_value='lead', input_type=str]"
+  },
+  {
+    "call": "start_session",
+    "isError": true,
+    "text": "1 validation error for call[start_session]\nprompt\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "error": "prompt must not be empty",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"prompt must not be empty\"}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "error": "label must not be empty",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"label must not be empty\"}"
+  },
+  {
+    "call": "start_session",
+    "isError": true,
+    "text": "1 validation error for call[start_session]\nlabel\n  String should have at most 100 characters [type=string_too_long, input_value='llllllllllllllllllllllll...lllllllllllllllllllllll', input_type=str]"
+  },
+  {
+    "call": "start_session",
+    "isError": true,
+    "text": "1 validation error for call[start_session]\npriority\n  Input should be less than or equal to 100 [type=less_than_equal, input_value=101, input_type=int]"
+  },
+  {
+    "call": "start_session",
+    "isError": true,
+    "text": "Error calling tool 'start_session': Prompt is 120001 bytes; the argv limit is 120000"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "label": "first",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID1>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID1>\",\"agent\":\"spec\",\"label\":\"first\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID1> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID1> Status: handed_off\n"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "decisions": [],
+      "error": null,
+      "final_text": "Text.\n\n## Turn Status\nStatus: handed_off\nSummary: Spec ready.\nArtifacts: \n- /x/spec.md\n- `/x/other.md`",
+      "label": "first",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-1.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID1>",
+      "status": "idle",
+      "summary": null,
+      "turn": 1,
+      "turn_status": {
+        "artifacts": [
+          "/x/spec.md",
+          "/x/other.md"
+        ],
+        "raw_status": "handed_off",
+        "status": "handed_off",
+        "summary": "Spec ready."
+      },
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID1>\",\"agent\":\"spec\",\"label\":\"first\",\"priority\":50,\"status\":\"idle\",\"pid\":null,\"turn\":1,\"turn_status\":{\"status\":\"handed_off\",\"raw_status\":\"handed_off\",\"summary\":\"Spec ready.\",\"artifacts\":[\"/x/spec.md\",\"/x/other.md\"]},\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"Text.\\n\\n## Turn Status\\nStatus: handed_off\\nSummary: Spec ready.\\nArtifacts: \\n- /x/spec.md\\n- `/x/other.md`\",\"decisions\":[],\"error\":null}"
+  },
+  {
+    "call": "resume_session",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "label": "first",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID1>",
+      "status": "running",
+      "summary": null,
+      "turn": 2,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID1>\",\"agent\":\"spec\",\"label\":\"first\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":2,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID1> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID1> Status: done\n"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "decisions": [],
+      "error": null,
+      "final_text": "Text.\n\n## Turn Status\nStatus: done\nSummary: Later result wins.\nArtifacts: none",
+      "label": "first",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID1>",
+      "status": "idle",
+      "summary": null,
+      "turn": 2,
+      "turn_status": {
+        "artifacts": [],
+        "raw_status": "done",
+        "status": "done",
+        "summary": "Later result wins."
+      },
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID1>\",\"agent\":\"spec\",\"label\":\"first\",\"priority\":50,\"status\":\"idle\",\"pid\":null,\"turn\":2,\"turn_status\":{\"status\":\"done\",\"raw_status\":\"done\",\"summary\":\"Later result wins.\",\"artifacts\":[]},\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"Text.\\n\\n## Turn Status\\nStatus: done\\nSummary: Later result wins.\\nArtifacts: none\",\"decisions\":[],\"error\":null}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "label": "second",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 70,
+      "resume_after": null,
+      "session_id": "<UUID2>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID2>\",\"agent\":\"build\",\"label\":\"second\",\"priority\":70,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID2> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID2> Status: done\n"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "decisions": [],
+      "error": "Claude turn failed: ```\n## Turn Status\n```\nStatus: done",
+      "final_text": "```\n## Turn Status\n```\nStatus: done",
+      "label": "second",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 70,
+      "resume_after": null,
+      "session_id": "<UUID2>",
+      "status": "failed",
+      "summary": null,
+      "turn": 1,
+      "turn_status": {
+        "artifacts": [],
+        "raw_status": "done",
+        "status": "done",
+        "summary": ""
+      },
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID2>\",\"agent\":\"build\",\"label\":\"second\",\"priority\":70,\"status\":\"failed\",\"pid\":null,\"turn\":1,\"turn_status\":{\"status\":\"done\",\"raw_status\":\"done\",\"summary\":\"\",\"artifacts\":[]},\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"```\\n## Turn Status\\n```\\nStatus: done\",\"decisions\":[],\"error\":\"Claude turn failed: ```\\n## Turn Status\\n```\\nStatus: done\"}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "label": "third",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 0,
+      "resume_after": null,
+      "session_id": "<UUID3>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID3>\",\"agent\":\"build\",\"label\":\"third\",\"priority\":0,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID3> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID3> Status: none (session failed)\n"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "decisions": [],
+      "error": "Claude emitted no result event",
+      "final_text": "",
+      "label": "third",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 0,
+      "resume_after": null,
+      "session_id": "<UUID3>",
+      "status": "failed",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID3>\",\"agent\":\"build\",\"label\":\"third\",\"priority\":0,\"status\":\"failed\",\"pid\":null,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"\",\"decisions\":[],\"error\":\"Claude emitted no result event\"}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "label": "fourth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID4>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID4>\",\"agent\":\"spec\",\"label\":\"fourth\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID4> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID4> Status: blocked\n"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "decisions": [
+        {
+          "id": "Q1",
+          "kind": "product",
+          "options": "A) this B) that",
+          "question": "Which one?\nIt matters.",
+          "recommendation": "A — cheap"
+        },
+        {
+          "id": "Q2",
+          "kind": "data",
+          "options": "A) yes B) no",
+          "question": "Keep it?",
+          "recommendation": "B"
+        }
+      ],
+      "error": null,
+      "final_text": "## Turn Status\n```text\nStatus: blocked\nSummary: line one\nline two\n```\nignored\n\n## Decision needed\nQ1: Which one?\nIt matters.\nOptions: A) this\nB) that\nRecommendation: A — cheap\nKind: Product\n\nQ2: Keep it?\nOptions: A) yes B) no\nRecommendation: B\nKind: data",
+      "label": "fourth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID4>",
+      "status": "idle",
+      "summary": null,
+      "turn": 1,
+      "turn_status": {
+        "artifacts": [],
+        "raw_status": "blocked",
+        "status": "blocked",
+        "summary": "line one line two"
+      },
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID4>\",\"agent\":\"spec\",\"label\":\"fourth\",\"priority\":50,\"status\":\"idle\",\"pid\":null,\"turn\":1,\"turn_status\":{\"status\":\"blocked\",\"raw_status\":\"blocked\",\"summary\":\"line one line two\",\"artifacts\":[]},\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"## Turn Status\\n```text\\nStatus: blocked\\nSummary: line one\\nline two\\n```\\nignored\\n\\n## Decision needed\\nQ1: Which one?\\nIt matters.\\nOptions: A) this\\nB) that\\nRecommendation: A — cheap\\nKind: Product\\n\\nQ2: Keep it?\\nOptions: A) yes B) no\\nRecommendation: B\\nKind: data\",\"decisions\":[{\"id\":\"Q1\",\"question\":\"Which one?\\nIt matters.\",\"options\":\"A) this B) that\",\"recommendation\":\"A — cheap\",\"kind\":\"product\"},{\"id\":\"Q2\",\"question\":\"Keep it?\",\"options\":\"A) yes B) no\",\"recommendation\":\"B\",\"kind\":\"data\"}],\"error\":null}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "label": "fifth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID5>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID5>\",\"agent\":\"spec\",\"label\":\"fifth\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID5> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID5> Status: none (session idle)\n"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "decisions": [],
+      "error": null,
+      "final_text": "no block at all",
+      "label": "fifth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID5>",
+      "status": "idle",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID5>\",\"agent\":\"spec\",\"label\":\"fifth\",\"priority\":50,\"status\":\"idle\",\"pid\":null,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"no block at all\",\"decisions\":[],\"error\":null}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "label": "sixth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID6>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "decisions": [],
+      "final_text": null,
+      "label": "sixth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl",
+      "note": "The turn is still running; wait for it to finish.",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID6>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":null,\"decisions\":[],\"note\":\"The turn is still running; wait for it to finish.\"}"
+  },
+  {
+    "call": "resume_session",
+    "isError": false,
+    "structured": {
+      "error": "Session <UUID6> is still running (pid <N>); wait for its turn to finish",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Session <UUID6> is still running (pid <N>); wait for its turn to finish\"}"
+  },
+  {
+    "call": "resume_session",
+    "isError": false,
+    "structured": {
+      "error": "message must not be empty",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"message must not be empty\"}"
+  },
+  {
+    "cli": "render --project <PROJECT> --if-idle",
+    "exit": 3,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "wait --project <PROJECT> --interval 0.05 --timeout 0.2",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "timeout\n"
+  },
+  {
+    "call": "set_session_priority",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "label": "sixth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 90,
+      "resume_after": null,
+      "session_id": "<UUID6>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":90,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "call": "pause_session",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "label": "sixth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 90,
+      "resume_after": null,
+      "session_id": "<UUID6>",
+      "status": "paused",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":90,\"status\":\"paused\",\"pid\":null,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "decisions": [],
+      "error": "Claude emitted no result event",
+      "final_text": "",
+      "label": "sixth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 90,
+      "resume_after": null,
+      "session_id": "<UUID6>",
+      "status": "paused",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":90,\"status\":\"paused\",\"pid\":null,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"\",\"decisions\":[],\"error\":\"Claude emitted no result event\"}"
+  },
+  {
+    "call": "pause_session",
+    "isError": false,
+    "structured": {
+      "error": "Session <UUID6> is not running (status: paused)",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Session <UUID6> is not running (status: paused)\"}"
+  },
+  {
+    "call": "pause_session",
+    "isError": false,
+    "structured": {
+      "error": "Session <UUID1> is not running (status: idle)",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Session <UUID1> is not running (status: idle)\"}"
+  },
+  {
+    "call": "resume_session",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "label": "sixth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 90,
+      "resume_after": null,
+      "session_id": "<UUID6>",
+      "status": "running",
+      "summary": null,
+      "turn": 2,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":90,\"status\":\"running\",\"pid\":<N>,\"turn\":2,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID6> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "<UUID6> Status: none (session idle)\n"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "agent": "build",
+      "created": "<TIME>",
+      "decisions": [],
+      "error": null,
+      "final_text": "resumed fine\n\n## Turn Status\nStatus: nonsense",
+      "label": "sixth",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 90,
+      "resume_after": null,
+      "session_id": "<UUID6>",
+      "status": "idle",
+      "summary": null,
+      "turn": 2,
+      "turn_status": {
+        "artifacts": [],
+        "raw_status": "nonsense",
+        "status": null,
+        "summary": ""
+      },
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":90,\"status\":\"idle\",\"pid\":null,\"turn\":2,\"turn_status\":{\"status\":null,\"raw_status\":\"nonsense\",\"summary\":\"\",\"artifacts\":[]},\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null,\"final_text\":\"resumed fine\\n\\n## Turn Status\\nStatus: nonsense\",\"decisions\":[],\"error\":null}"
+  },
+  {
+    "call": "set_session_priority",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "label": "first",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl",
+      "ok": true,
+      "pid": null,
+      "priority": 5,
+      "resume_after": null,
+      "session_id": "<UUID1>",
+      "status": "idle",
+      "summary": "Later result wins.",
+      "turn": 2,
+      "turn_status": "done",
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID1>\",\"agent\":\"spec\",\"label\":\"first\",\"priority\":5,\"status\":\"idle\",\"pid\":null,\"turn\":2,\"turn_status\":\"done\",\"summary\":\"Later result wins.\",\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "call": "set_session_priority",
+    "isError": true,
+    "text": "1 validation error for call[set_session_priority]\npriority\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=-1, input_type=int]"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "error": "session_id must be a session ID returned by start_session",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"session_id must be a session ID returned by start_session\"}"
+  },
+  {
+    "call": "read_session_result",
+    "isError": false,
+    "structured": {
+      "error": "No such session: 11111111-1111-1111-1111-111111111111",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"No such session: 11111111-1111-1111-1111-111111111111\"}"
+  },
+  {
+    "call": "resume_session",
+    "isError": false,
+    "structured": {
+      "error": "No such session: 11111111-1111-1111-1111-111111111111",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"No such session: 11111111-1111-1111-1111-111111111111\"}"
+  },
+  {
+    "call": "start_session",
+    "isError": false,
+    "structured": {
+      "agent": "spec",
+      "created": "<TIME>",
+      "label": "seventh",
+      "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID7>/turn-1.jsonl",
+      "ok": true,
+      "pid": "<N>",
+      "priority": 50,
+      "resume_after": null,
+      "session_id": "<UUID7>",
+      "status": "running",
+      "summary": null,
+      "turn": 1,
+      "turn_status": null,
+      "updated": "<TIME>"
+    },
+    "text": "{\"ok\":true,\"session_id\":\"<UUID7>\",\"agent\":\"spec\",\"label\":\"seventh\",\"priority\":50,\"status\":\"running\",\"pid\":<N>,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID7>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session <UUID9> --interval 0.05",
+    "exit": 2,
+    "stderr": "featuresmith wait: session_id must be a session ID returned by start_session\n",
+    "stdout": ""
+  },
+  {
+    "cli": "wait --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "no running sessions\n"
+  },
+  {
+    "cli": "wait --project <PROJECT> --session nope",
+    "exit": 2,
+    "stderr": "featuresmith wait: session_id must be a session ID returned by start_session\n",
+    "stdout": ""
+  },
+  {
+    "call": "list_sessions",
+    "isError": false,
+    "structured": {
+      "ok": true,
+      "sessions": [
+        {
+          "agent": "spec",
+          "created": "<TIME>",
+          "label": "first",
+          "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl",
+          "pid": null,
+          "priority": 5,
+          "resume_after": null,
+          "session_id": "<UUID1>",
+          "status": "idle",
+          "summary": "Later result wins.",
+          "turn": 2,
+          "turn_status": "done",
+          "updated": "<TIME>"
+        },
+        {
+          "agent": "build",
+          "created": "<TIME>",
+          "label": "second",
+          "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.jsonl",
+          "pid": null,
+          "priority": 70,
+          "resume_after": null,
+          "session_id": "<UUID2>",
+          "status": "failed",
+          "summary": "",
+          "turn": 1,
+          "turn_status": "done",
+          "updated": "<TIME>"
+        },
+        {
+          "agent": "build",
+          "created": "<TIME>",
+          "label": "third",
+          "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.jsonl",
+          "pid": null,
+          "priority": 0,
+          "resume_after": null,
+          "session_id": "<UUID3>",
+          "status": "failed",
+          "summary": null,
+          "turn": 1,
+          "turn_status": null,
+          "updated": "<TIME>"
+        },
+        {
+          "agent": "spec",
+          "created": "<TIME>",
+          "label": "fourth",
+          "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.jsonl",
+          "pid": null,
+          "priority": 50,
+          "resume_after": null,
+          "session_id": "<UUID4>",
+          "status": "idle",
+          "summary": "line one line two",
+          "turn": 1,
+          "turn_status": "blocked",
+          "updated": "<TIME>"
+        },
+        {
+          "agent": "spec",
+          "created": "<TIME>",
+          "label": "fifth",
+          "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.jsonl",
+          "pid": null,
+          "priority": 50,
+          "resume_after": null,
+          "session_id": "<UUID5>",
+          "status": "idle",
+          "summary": null,
+          "turn": 1,
+          "turn_status": null,
+          "updated": "<TIME>"
+        },
+        {
+          "agent": "build",
+          "created": "<TIME>",
+          "label": "sixth",
+          "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.jsonl",
+          "pid": null,
+          "priority": 90,
+          "resume_after": null,
+          "session_id": "<UUID6>",
+          "status": "idle",
+          "summary": "",
+          "turn": 2,
+          "turn_status": null,
+          "updated": "<TIME>"
+        },
+        {
+          "agent": "spec",
+          "created": "<TIME>",
+          "label": "seventh",
+          "log_file": "<ROOT>/project/.featuresmith/state/lead/sessions/<UUID7>/turn-1.jsonl",
+          "pid": null,
+          "priority": 50,
+          "resume_after": null,
+          "session_id": "<UUID7>",
+          "status": "failed",
+          "summary": null,
+          "turn": 1,
+          "turn_status": null,
+          "updated": "<TIME>"
+        }
+      ]
+    },
+    "text": "{\"ok\":true,\"sessions\":[{\"session_id\":\"<UUID1>\",\"agent\":\"spec\",\"label\":\"first\",\"priority\":5,\"status\":\"idle\",\"pid\":null,\"turn\":2,\"turn_status\":\"done\",\"summary\":\"Later result wins.\",\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null},{\"session_id\":\"<UUID2>\",\"agent\":\"build\",\"label\":\"second\",\"priority\":70,\"status\":\"failed\",\"pid\":null,\"turn\":1,\"turn_status\":\"done\",\"summary\":\"\",\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null},{\"session_id\":\"<UUID3>\",\"agent\":\"build\",\"label\":\"third\",\"priority\":0,\"status\":\"failed\",\"pid\":null,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null},{\"session_id\":\"<UUID4>\",\"agent\":\"spec\",\"label\":\"fourth\",\"priority\":50,\"status\":\"idle\",\"pid\":null,\"turn\":1,\"turn_status\":\"blocked\",\"summary\":\"line one line two\",\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null},{\"session_id\":\"<UUID5>\",\"agent\":\"spec\",\"label\":\"fifth\",\"priority\":50,\"status\":\"idle\",\"pid\":null,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null},{\"session_id\":\"<UUID6>\",\"agent\":\"build\",\"label\":\"sixth\",\"priority\":90,\"status\":\"idle\",\"pid\":null,\"turn\":2,\"turn_status\":null,\"summary\":\"\",\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null},{\"session_id\":\"<UUID7>\",\"agent\":\"spec\",\"label\":\"seventh\",\"priority\":50,\"status\":\"failed\",\"pid\":null,\"turn\":1,\"turn_status\":null,\"summary\":null,\"log_file\":\"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID7>/turn-1.jsonl\",\"created\":\"<TIME>\",\"updated\":\"<TIME>\",\"resume_after\":null}]}"
+  },
+  {
+    "dump": "state",
+    "files": {
+      "<fake claude>": {
+        "invocation-0": "arg: -p\n\narg: \n-brief with dash\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --session-id\n\narg: <UUID1>\n\ncwd: <ROOT>/project/.featuresmith/agents/spec\nbg_ceiling: 0\nstdin: \n",
+        "invocation-1": "arg: -p\n\narg: answer\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --resume\n\narg: <UUID1>\n\ncwd: <ROOT>/project/.featuresmith/agents/spec\nbg_ceiling: 0\nstdin: \n",
+        "invocation-2": "arg: -p\n\narg: b1\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --session-id\n\narg: <UUID2>\n\ncwd: <ROOT>/project/.featuresmith/agents/build\nbg_ceiling: 0\nstdin: \n",
+        "invocation-3": "arg: -p\n\narg: b2\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --session-id\n\narg: <UUID3>\n\ncwd: <ROOT>/project/.featuresmith/agents/build\nbg_ceiling: 0\nstdin: \n",
+        "invocation-4": "arg: -p\n\narg: b3\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --session-id\n\narg: <UUID4>\n\ncwd: <ROOT>/project/.featuresmith/agents/spec\nbg_ceiling: 0\nstdin: \n",
+        "invocation-5": "arg: -p\n\narg: b4\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --session-id\n\narg: <UUID5>\n\ncwd: <ROOT>/project/.featuresmith/agents/spec\nbg_ceiling: 0\nstdin: \n",
+        "invocation-6": "arg: -p\n\narg: slow\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --session-id\n\narg: <UUID6>\n\ncwd: <ROOT>/project/.featuresmith/agents/build\nbg_ceiling: 0\nstdin: \n",
+        "invocation-7": "arg: -p\n\narg: continue\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --resume\n\narg: <UUID6>\n\ncwd: <ROOT>/project/.featuresmith/agents/build\nbg_ceiling: 0\nstdin: \n",
+        "invocation-8": "arg: -p\n\narg: wrong id\n\narg: --output-format\n\narg: stream-json\n\narg: --verbose\n\narg: --permission-mode\n\narg: bypassPermissions\n\narg: --session-id\n\narg: <UUID7>\n\ncwd: <ROOT>/project/.featuresmith/agents/spec\nbg_ceiling: 0\nstdin: \n"
+      },
+      "handoffs/": {},
+      "handoffs/.chat.lock": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "handoffs/chat.md": {
+        "mode": "0o600",
+        "text": "# Cross-Agent Handoffs\n\nReadable lead, spec and build handoff thread.\n\n---\n\n---\n\n**Lead - <TIME>**\n\nHey spec agent, here is the approved product intent. Please execute your spec flow.\n\nIntent brief: `/x/brief.md`\nLead intent: `<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md`\nSuggested spec task:\n- Task ID: T-1\n- Task Name: N\n\n---\n\n**Lead - <TIME>**\n\nHey spec agent, here is the approved product intent. Please execute your spec flow.\n\nIntent brief: `/x/brief.md`\nLead intent: `<ROOT>/project/.featuresmith/state/lead/intents/new-thing/chat.md`\nSuggested spec task:\n- Task ID: T-2\n- Task Name: N\nSupporting files:\n- /x/a\n\n---\n\n**Lead - <TIME>**\n\nshared note\n"
+      },
+      "lead/": {},
+      "lead/intents/": {},
+      "lead/intents/.locks/": {},
+      "lead/intents/.locks/new-thing.lock": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/intents/.locks/nope.lock": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/intents/new-thing/": {},
+      "lead/intents/new-thing/briefs/": {},
+      "lead/intents/new-thing/chat.md": {
+        "mode": "0o600",
+        "text": "# Chat\n\n**Intent ID:** new-thing\n**Title:** New Thing\n**Project:** Example\n**Project root:** `<ROOT>/project`\n\n**Description:** Build it.\n\n---\n\n---\n\n**Lead - <TIME>**\n\nIntent brief approved: `/x/brief.md`\nStatus: `approved_for_spec`\nSuggested spec task:\n- Task ID: T-1\n- Task Name: N\n- Source: /x/brief.md\n\n---\n\n**Lead - <TIME>**\n\nIntent brief approved: `/x/brief.md`\nStatus: `approved_for_spec`\nSuggested spec task:\n- Task ID: T-2\n- Task Name: N\n- Source: /x/brief.md\nSupporting files:\n- /x/a\n\n---\n\n**Lead - <TIME>**\n\nnote\n"
+      },
+      "lead/intents/new-thing/handoffs/": {},
+      "lead/sessions/": {},
+      "lead/sessions/.lock": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID1>.json": {
+        "mode": "0o600",
+        "text": "{\n  \"session_id\": \"<UUID1>\",\n  \"agent\": \"spec\",\n  \"label\": \"first\",\n  \"priority\": 5,\n  \"cwd\": \"<ROOT>/project/.featuresmith/agents/spec\",\n  \"pid\": <N>,\n  \"pid_start_ticks\": <N>,\n  \"turn\": 2,\n  \"status\": \"idle\",\n  \"log_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.jsonl\",\n  \"created\": \"<TIME>\",\n  \"created_ns\": <N>,\n  \"stderr_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID1>/turn-2.stderr.log\",\n  \"error\": null,\n  \"paused_at\": null,\n  \"resume_after\": null,\n  \"updated\": \"<TIME>\"\n}\n"
+      },
+      "lead/sessions/<UUID1>/": {},
+      "lead/sessions/<UUID1>/turn-1.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"<UUID1>\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"Text.\\n\\n## Turn Status\\nStatus: handed_off\\nSummary: Spec ready.\\nArtifacts: \\n- /x/spec.md\\n- `/x/other.md`\\n\",\"session_id\":\"<UUID1>\"}\n"
+      },
+      "lead/sessions/<UUID1>/turn-1.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID1>/turn-2.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"<UUID1>\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"Text.\\n\\n## Turn Status\\nStatus: needs_decision\\nSummary: Did it.\\nArtifacts: none\\n\\n## Decision needed\\nQ1: Which one?\\nIt matters.\\nOptions: A) this\\nB) that\\nRecommendation: A \\u2014 cheap\\nKind: Product\\n\\nQ2: Keep it?\\nOptions: A) yes B) no\\nRecommendation: B\\nKind: data\\n\",\"session_id\":\"<UUID1>\"}\n{\"type\":\"system\",\"subtype\":\"task_notification\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"Text.\\n\\n## Turn Status\\nStatus: done\\nSummary: Later result wins.\\nArtifacts: none\\n\",\"session_id\":\"<UUID1>\"}\n"
+      },
+      "lead/sessions/<UUID1>/turn-2.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID2>.json": {
+        "mode": "0o600",
+        "text": "{\n  \"session_id\": \"<UUID2>\",\n  \"agent\": \"build\",\n  \"label\": \"second\",\n  \"priority\": 70,\n  \"cwd\": \"<ROOT>/project/.featuresmith/agents/build\",\n  \"pid\": <N>,\n  \"pid_start_ticks\": <N>,\n  \"turn\": 1,\n  \"status\": \"failed\",\n  \"log_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.jsonl\",\n  \"created\": \"<TIME>\",\n  \"created_ns\": <N>,\n  \"stderr_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID2>/turn-1.stderr.log\",\n  \"error\": \"Claude turn failed: ```\\n## Turn Status\\n```\\nStatus: done\",\n  \"paused_at\": null,\n  \"resume_after\": null,\n  \"updated\": \"<TIME>\"\n}\n"
+      },
+      "lead/sessions/<UUID2>/": {},
+      "lead/sessions/<UUID2>/turn-1.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"<UUID2>\"}\n{\"type\":\"result\",\"subtype\":\"error_during_execution\",\"is_error\":true,\"result\":\"```\\n## Turn Status\\n```\\nStatus: done\\n\",\"session_id\":\"<UUID2>\"}\n"
+      },
+      "lead/sessions/<UUID2>/turn-1.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID3>.json": {
+        "mode": "0o600",
+        "text": "{\n  \"session_id\": \"<UUID3>\",\n  \"agent\": \"build\",\n  \"label\": \"third\",\n  \"priority\": 0,\n  \"cwd\": \"<ROOT>/project/.featuresmith/agents/build\",\n  \"pid\": <N>,\n  \"pid_start_ticks\": <N>,\n  \"turn\": 1,\n  \"status\": \"failed\",\n  \"log_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.jsonl\",\n  \"created\": \"<TIME>\",\n  \"created_ns\": <N>,\n  \"stderr_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID3>/turn-1.stderr.log\",\n  \"error\": \"Claude emitted no result event\",\n  \"paused_at\": null,\n  \"resume_after\": null,\n  \"updated\": \"<TIME>\"\n}\n"
+      },
+      "lead/sessions/<UUID3>/": {},
+      "lead/sessions/<UUID3>/turn-1.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"<UUID3>\"}\n"
+      },
+      "lead/sessions/<UUID3>/turn-1.stderr.log": {
+        "mode": "0o644",
+        "text": "boom\n"
+      },
+      "lead/sessions/<UUID4>.json": {
+        "mode": "0o600",
+        "text": "{\n  \"session_id\": \"<UUID4>\",\n  \"agent\": \"spec\",\n  \"label\": \"fourth\",\n  \"priority\": 50,\n  \"cwd\": \"<ROOT>/project/.featuresmith/agents/spec\",\n  \"pid\": <N>,\n  \"pid_start_ticks\": <N>,\n  \"turn\": 1,\n  \"status\": \"idle\",\n  \"log_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.jsonl\",\n  \"created\": \"<TIME>\",\n  \"created_ns\": <N>,\n  \"stderr_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID4>/turn-1.stderr.log\",\n  \"error\": null,\n  \"paused_at\": null,\n  \"resume_after\": null,\n  \"updated\": \"<TIME>\"\n}\n"
+      },
+      "lead/sessions/<UUID4>/": {},
+      "lead/sessions/<UUID4>/turn-1.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"<UUID4>\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"## Turn Status\\n```text\\nStatus: blocked\\nSummary: line one\\nline two\\n```\\nignored\\n\\n## Decision needed\\nQ1: Which one?\\nIt matters.\\nOptions: A) this\\nB) that\\nRecommendation: A \\u2014 cheap\\nKind: Product\\n\\nQ2: Keep it?\\nOptions: A) yes B) no\\nRecommendation: B\\nKind: data\\n\",\"session_id\":\"<UUID4>\"}\n"
+      },
+      "lead/sessions/<UUID4>/turn-1.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID5>.json": {
+        "mode": "0o600",
+        "text": "{\n  \"session_id\": \"<UUID5>\",\n  \"agent\": \"spec\",\n  \"label\": \"fifth\",\n  \"priority\": 50,\n  \"cwd\": \"<ROOT>/project/.featuresmith/agents/spec\",\n  \"pid\": <N>,\n  \"pid_start_ticks\": <N>,\n  \"turn\": 1,\n  \"status\": \"idle\",\n  \"log_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.jsonl\",\n  \"created\": \"<TIME>\",\n  \"created_ns\": <N>,\n  \"stderr_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID5>/turn-1.stderr.log\",\n  \"error\": null,\n  \"paused_at\": null,\n  \"resume_after\": null,\n  \"updated\": \"<TIME>\"\n}\n"
+      },
+      "lead/sessions/<UUID5>/": {},
+      "lead/sessions/<UUID5>/turn-1.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"<UUID5>\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"no block at all\",\"session_id\":\"<UUID5>\"}\n"
+      },
+      "lead/sessions/<UUID5>/turn-1.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID6>.json": {
+        "mode": "0o600",
+        "text": "{\n  \"session_id\": \"<UUID6>\",\n  \"agent\": \"build\",\n  \"label\": \"sixth\",\n  \"priority\": 90,\n  \"cwd\": \"<ROOT>/project/.featuresmith/agents/build\",\n  \"pid\": <N>,\n  \"pid_start_ticks\": <N>,\n  \"turn\": 2,\n  \"status\": \"idle\",\n  \"log_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.jsonl\",\n  \"created\": \"<TIME>\",\n  \"created_ns\": <N>,\n  \"stderr_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID6>/turn-2.stderr.log\",\n  \"error\": null,\n  \"paused_at\": null,\n  \"resume_after\": null,\n  \"updated\": \"<TIME>\"\n}\n"
+      },
+      "lead/sessions/<UUID6>/": {},
+      "lead/sessions/<UUID6>/turn-1.jsonl": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID6>/turn-1.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID6>/turn-2.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"<UUID6>\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"resumed fine\\n\\n## Turn Status\\nStatus: nonsense\\n\",\"session_id\":\"<UUID6>\"}\n"
+      },
+      "lead/sessions/<UUID6>/turn-2.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "lead/sessions/<UUID7>.json": {
+        "mode": "0o600",
+        "text": "{\n  \"session_id\": \"<UUID7>\",\n  \"agent\": \"spec\",\n  \"label\": \"seventh\",\n  \"priority\": 50,\n  \"cwd\": \"<ROOT>/project/.featuresmith/agents/spec\",\n  \"pid\": <N>,\n  \"pid_start_ticks\": <N>,\n  \"turn\": 1,\n  \"status\": \"failed\",\n  \"log_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID7>/turn-1.jsonl\",\n  \"created\": \"<TIME>\",\n  \"created_ns\": <N>,\n  \"stderr_path\": \"<ROOT>/project/.featuresmith/state/lead/sessions/<UUID7>/turn-1.stderr.log\",\n  \"error\": \"Claude used session 00000000-0000-0000-0000-000000000000; expected <UUID7>\",\n  \"paused_at\": null,\n  \"resume_after\": null,\n  \"updated\": \"<TIME>\"\n}\n"
+      },
+      "lead/sessions/<UUID7>/": {},
+      "lead/sessions/<UUID7>/turn-1.jsonl": {
+        "mode": "0o644",
+        "text": "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"00000000-0000-0000-0000-000000000000\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"x\",\"session_id\":\"<UUID7>\"}\n"
+      },
+      "lead/sessions/<UUID7>/turn-1.stderr.log": {
+        "mode": "0o644",
+        "text": ""
+      }
+    }
+  },
+  {
+    "dump": "claude",
+    "files": {
+      ".claude.json": {
+        "mode": "0o600",
+        "text": "{\n  \"projects\": {\n    \"<ROOT>/project\": {\n      \"hasTrustDialogAccepted\": true\n    }\n  }\n}\n"
+      }
+    }
+  }
+]

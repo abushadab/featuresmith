@@ -1,0 +1,489 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "serve",
+    "--agent",
+    "lead",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "doctor",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "wait",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "usage",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "watch-usage",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": ""
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "- a\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: 3\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: '  '\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nrepo_root: ''\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nstage: beta\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\ngit: []\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\ngit: {branch_prefix: ''}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\ngit: {commit_name: 1}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\ntools: {playwright: maybe}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\ntools: {serena: 1}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nlead: {autonomy: all}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nlead: {usage_threshold: 0}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nlead: {usage_threshold: true}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nmodels: {a: 1}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nmode: fast\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nefforts: {a: huge}\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\ncommit_specs: 'yes'\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nauto_trust: 1\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\ncontext_window_tokens: 10\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nclaude_projects_root: 4\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nclaude_executable: ''\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nproject_instructions: a\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nreference_products: [1]\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: x\nproduct_doc: ''\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Example\ntools:\n  playwright: false\nclaude_executable: <ROOT>/bin/claude\nclaude_projects_root: <ROOT>/claude/projects\ntools:\n  serena: true\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "doctor",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Example\ntools:\n  playwright: false\nclaude_executable: <ROOT>/bin/claude\nclaude_projects_root: <ROOT>/claude/projects\nlead:\n  usage_threshold: 50\n"
+  },
+  {
+   "cli": [
+    "usage",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "watch-usage",
+    "--project",
+    "<PROJECT>",
+    "--threshold",
+    "0"
+   ]
+  },
+  {
+   "cli": [
+    "watch-usage",
+    "--project",
+    "<PROJECT>",
+    "--interval",
+    "0.05"
+   ]
+  },
+  {
+   "cli": [
+    "wait",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "doctor",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "doctor",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/agents/lead/guidance/old/stale.md",
+   "content": "old"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/agents/lead/.claude/settings.local.json",
+   "content": "{}"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/agents/lead/CLAUDE.md",
+   "content": "edited"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>",
+    "--check"
+   ]
+  },
+  {
+   "cli": [
+    "doctor",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>",
+    "--agent",
+    "lead"
+   ]
+  },
+  {
+   "exists": "<PROJECT>/.featuresmith/agents/lead/.claude/settings.local.json"
+  },
+  {
+   "exists": "<PROJECT>/.featuresmith/agents/lead/guidance/old"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Example\ntools:\n  playwright: false\nclaude_executable: <ROOT>/bin/claude\nclaude_projects_root: <ROOT>/claude/projects\nunknown_thing: 1\nrepo_root: nowhere\nproduct_doc: gone.md\nclaude_executable: <ROOT>/bin/claude\n"
+  },
+  {
+   "cli": [
+    "doctor",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<ROOT>/claude/.credentials.json",
+   "content": "{\"claudeAiOauth\": {\"accessToken\": \"  \"}}"
+  },
+  {
+   "cli": [
+    "usage",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<ROOT>/claude/.credentials.json",
+   "content": "{\"claudeAiOauth\": {\"accessToken\": \"tok-secret-value\"}}"
+  },
+  {
+   "cli": [
+    "doctor",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "version-does-not-exist"
+   ]
+  }
+ ]
+}

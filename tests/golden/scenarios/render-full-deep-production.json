@@ -1,0 +1,57 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Full Example\nrepo_root: code\nproject_instructions: [AGENTS.md, CLAUDE.md, docs/extra.md, missing.md]\nproduct_doc: docs/product.md\nruntime_guide: docs/runtime.md\ndesign_authority: https://design.example.com/lab\nreference_products: [Linear, \"Height 2\", 'it''s']\nstage: production\ngit:\n  branch_prefix: feature/\n  work_branch_prefix: wip/\n  commit_name: Ada Lovelace\n  commit_email: ada@example.com\nauto_trust: false\ncommit_specs: true\ntools:\n  serena: true\n  serena_url: http://127.0.0.1:9121/mcp\n  playwright: true\nmode: deep\nmodels: {implementation_engineer: opus, spec-writer: sonnet, lead: 'sonnet'}\nefforts: {build: high, planner: max, scout: low}\nlead:\n  autonomy: none\n  usage_threshold: 90\ncontext_window_tokens: 500000\n"
+  },
+  {
+   "write": "<PROJECT>/code/AGENTS.md",
+   "content": "rules\n"
+  },
+  {
+   "write": "<PROJECT>/code/CLAUDE.md",
+   "content": "rules\n"
+  },
+  {
+   "write": "<PROJECT>/code/docs/extra.md",
+   "content": "x\n"
+  },
+  {
+   "write": "<PROJECT>/code/docs/product.md",
+   "content": "x\n"
+  },
+  {
+   "write": "<PROJECT>/code/docs/runtime.md",
+   "content": "x\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>",
+    "--check"
+   ]
+  },
+  {
+   "dump_tree": "full-deep-production"
+  }
+ ]
+}

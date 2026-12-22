@@ -1,0 +1,78 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Example\ntools:\n  playwright: false\nclaude_executable: <ROOT>/bin/claude\nclaude_projects_root: <ROOT>/claude/projects\ndesign_authority: ui.md\ncontext_window_tokens: 2000\n"
+  },
+  {
+   "write": "<PROJECT>/ui.md",
+   "content": "x\n"
+  },
+  {
+   "call": "spec",
+   "tool": "create_specflow",
+   "args": {
+    "specflow_id": "screens",
+    "title": "t",
+    "scope_body": "s"
+   }
+  },
+  {
+   "call": "spec",
+   "tool": "create_spec_reviewer_assignment",
+   "args": {
+    "specflow_id": "screens",
+    "task_id": "T",
+    "task_name": "n",
+    "target": "t",
+    "lens": "design_conformance",
+    "focus": "f",
+    "inputs": "i",
+    "source": "s"
+   }
+  },
+  {
+   "call": "spec",
+   "tool": "create_spec_reviewer_assignment",
+   "args": {
+    "specflow_id": "screens",
+    "task_id": "T",
+    "task_name": "n",
+    "target": "t",
+    "lens": "nope",
+    "focus": "f",
+    "inputs": "i",
+    "source": "s",
+    "round": 2
+   }
+  },
+  {
+   "transcript": "small",
+   "records": [
+    {
+     "age": 30,
+     "usage": {
+      "input_tokens": 1600,
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "call": "spec",
+   "tool": "check_subagent_context",
+   "args": {
+    "agent_id": "small"
+   }
+  },
+  {
+   "dump": "state"
+  }
+ ]
+}

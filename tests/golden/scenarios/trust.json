@@ -1,0 +1,146 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Example\ntools:\n  playwright: false\nclaude_executable: <ROOT>/bin/claude\nclaude_projects_root: <ROOT>/claude/projects\nauto_trust: false\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "call": "lead",
+   "tool": "start_session",
+   "args": {
+    "agent": "spec",
+    "prompt": "p",
+    "label": "l"
+   }
+  },
+  {
+   "write": "<ROOT>/claude/.claude.json",
+   "content": "{not json"
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "call": "lead",
+   "tool": "start_session",
+   "args": {
+    "agent": "spec",
+    "prompt": "p",
+    "label": "l"
+   }
+  },
+  {
+   "write": "<ROOT>/claude/.claude.json",
+   "content": "[1]"
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<ROOT>/claude/.claude.json",
+   "content": "{\"projects\": []}"
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<ROOT>/claude/.claude.json",
+   "content": "{\"projects\": {\"<PROJECT>\": 3}}"
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "write": "<ROOT>/claude/.claude.json",
+   "content": "{\"numStartups\": 7, \"name\": \"é \\u2028 \\u007f \\ud83d\\ude00\", \"f\": 0.25, \"projects\": {\"/other\": {\"history\": [], \"x\": {}}, \"<PROJECT>\": {\"allowedTools\": []}}}",
+   "mode": 416
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "dump": "claude"
+  },
+  {
+   "remove": "<ROOT>/claude/.claude.json"
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "dump": "claude"
+  },
+  {
+   "cli": [
+    "trust",
+    "--project",
+    "<ROOT>/nowhere"
+   ]
+  },
+  {
+   "fake": [
+    {
+     "result": "ok"
+    }
+   ]
+  },
+  {
+   "call": "lead",
+   "tool": "start_session",
+   "args": {
+    "agent": "spec",
+    "prompt": "p",
+    "label": "l"
+   }
+  },
+  {
+   "cli": [
+    "wait",
+    "--project",
+    "<PROJECT>"
+   ]
+  }
+ ]
+}

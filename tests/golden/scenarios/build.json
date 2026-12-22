@@ -1,0 +1,930 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Example\ntools:\n  playwright: false\nclaude_executable: <ROOT>/bin/claude\nclaude_projects_root: <ROOT>/claude/projects\n"
+  },
+  {
+   "list_tools": "build"
+  },
+  {
+   "call": "build",
+   "tool": "create_build_workitem",
+   "args": {
+    "workitem_id": "auth-review",
+    "title": "Auth Review",
+    "scope_body": "Review. Goal: plan. Scope: orchestration only."
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_workitem",
+   "args": {
+    "workitem_id": "auth-review",
+    "title": "Auth Review",
+    "scope_body": "x"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_workitem",
+   "args": {
+    "workitem_id": "Bad ID",
+    "title": "t",
+    "scope_body": "x"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_workitem",
+   "args": {
+    "workitem_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "title": "t",
+    "scope_body": "x"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_workitem",
+   "args": {
+    "workitem_id": "secretive",
+    "title": "t",
+    "scope_body": "Authorization: Bearer abcdefgh12345678"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_workitem",
+   "args": {
+    "workitem_id": "nosecret",
+    "title": "t",
+    "scope_body": "password=<redacted> token=*** \"secret\": \"<secret>\""
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_workitem",
+   "args": {
+    "title": "t"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only."
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": ""
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/other/plans/p.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/../p.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/p.txt"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "/tmp/p.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/.hidden.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "other",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/plan-001.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "workitems/auth-review/plans/plan-001.md",
+    "non_goals": "Do not implement.",
+    "validation": "focused checks"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-001",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/plan-001.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-002",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "`<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/UPPER.md`"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-003",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "token = abc",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/plan-001.md"
+   }
+  },
+  {
+   "mkdir": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans"
+  },
+  {
+   "symlink": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/link.md",
+   "target": "/etc/hostname"
+  },
+  {
+   "call": "build",
+   "tool": "create_build_planner_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "PLAN-004",
+    "task_name": "Plan it",
+    "mode": "simple",
+    "source": "user",
+    "goal": "Plan.",
+    "scope": "Planning only.",
+    "plan_output_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/link.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nAssignment: `<PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-001/planner-assignment.md`"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nno pointer"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nAssignment: /tmp/x.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nAssignment: <PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-001/other.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nAssignment: <PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/NONE/planner-assignment.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/OLD/planner-assignment.md",
+   "content": "# old, no output path\n"
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nAssignment: workitems/auth-review/assignments/OLD/planner-assignment.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/TWO/planner-assignment.md",
+   "content": "Plan Output Path: a.md\nPlan Output Path: b.md\n"
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nAssignment: <PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/TWO/planner-assignment.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/BAD/planner-assignment.md",
+   "content": "**Plan Output Path:** /tmp/nope.md\n"
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "Type: planner_assignment\nAssignment: <PROJECT>/.featuresmith/state/build/workitems/auth-review/assignments/BAD/planner-assignment.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_implementation_engineer_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "E-1",
+    "task_name": "Eng",
+    "source": "s",
+    "inputs": "i",
+    "goal": "g",
+    "scope": "sc",
+    "validation": "v"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_implementation_engineer_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "E-1",
+    "task_name": "Eng",
+    "source": "s",
+    "inputs": "i",
+    "goal": "g",
+    "scope": "sc",
+    "validation": "v"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_implementation_engineer_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "E-1",
+    "task_name": "Eng",
+    "source": "s",
+    "inputs": "i",
+    "goal": "g",
+    "scope": "sc",
+    "validation": "v",
+    "round": 2,
+    "non_goals": "n"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_implementation_engineer_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "E-1",
+    "task_name": "Eng",
+    "source": "s",
+    "inputs": "i",
+    "goal": "g",
+    "scope": "sc",
+    "validation": "v",
+    "round": 0
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_implementation_engineer_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "E-1",
+    "task_name": "Eng",
+    "source": "s",
+    "inputs": "i",
+    "goal": "g",
+    "scope": "sc",
+    "validation": ""
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_investigator_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "I-1",
+    "task_name": "Inv",
+    "source": "s",
+    "symptom": "sy",
+    "context": "cx",
+    "scope": "sc"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_investigator_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "I-1",
+    "task_name": "Inv",
+    "source": "s",
+    "symptom": "sy",
+    "context": "cx",
+    "scope": "sc"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "create_build_investigator_assignment",
+   "args": {
+    "workitem_id": "auth-review",
+    "task_id": "I-1",
+    "task_name": "Inv",
+    "source": "s",
+    "symptom": "sy",
+    "context": "cx",
+    "scope": "sc",
+    "round": 2,
+    "non_goals": "n",
+    "diagnostics": "d"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "count_build_chats",
+   "args": {
+    "workitem_id": "auth-review"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "read_build_chats",
+   "args": {
+    "workitem_id": "auth-review",
+    "count": 2
+   }
+  },
+  {
+   "call": "build",
+   "tool": "read_build_chats",
+   "args": {
+    "workitem_id": "auth-review",
+    "start": 1,
+    "end": 2
+   }
+  },
+  {
+   "call": "build",
+   "tool": "read_build_chats",
+   "args": {
+    "workitem_id": "auth-review",
+    "start": 3,
+    "end": 2
+   }
+  },
+  {
+   "call": "build",
+   "tool": "read_build_chats",
+   "args": {
+    "workitem_id": "nope"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "count_build_chats",
+   "args": {
+    "workitem_id": "Bad ID"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "planner",
+    "message": "sk-abcdefghijklmnop"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| AC-1 — a \\| b | met | `x.py` | `repository` | `0123456789abcdef0123456789abcdef01234567` | n |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| AC-1 — a \\| b | met | `x.py` | `repository` | `0123456789abcdef0123456789abcdef01234567` | n |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Claims\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| AC-1 — a \\| b | met | `x.py` | `repository` | `0123456789abcdef0123456789abcdef01234567` | n |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict |\n|---|---|\n| AC-1 — a \\| b | met | `x.py` | `repository` | `0123456789abcdef0123456789abcdef01234567` | n |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|--|--|--|--|--|--|\n| AC-1 — a \\| b | met | `x.py` | `repository` | `0123456789abcdef0123456789abcdef01234567` | n |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | met | e | t | x |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | met | e | t | x | y | z |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | met | e | t | x\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| | met | e | t | 0123456789abcdef0123456789abcdef01234567 | |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | met | | t | 0123456789abcdef0123456789abcdef01234567 | |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | met | e | | 0123456789abcdef0123456789abcdef01234567 | |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | met | e | t | abc | |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | failed | e | t | 0123456789abcdef0123456789abcdef01234567 | |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | done | e | t | 0123456789abcdef0123456789abcdef01234567 | |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| a | `Preserved` | e | t | 0123456789abcdef0123456789abcdef01234567 | |\n| b | deferred | e | t | `0123456789abcdef0123456789abcdef01234567` | |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "content": "# Implementation Summary\n\n**Final accepted implementation commit:** `0123456789abcdef0123456789abcdef01234567`\n\n## Completion Claim Map\n\n| Requirement | Verdict | Evidence | Evidence type | Commit | Notes |\n|---|---|---|---|---|---|\n| AC-1 — a \\| b | met | `x.py` | `repository` | `0123456789abcdef0123456789abcdef01234567` | n |\n\ntail\n"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "  workitems/auth-review/summaries/implementation-summary.md ",
+    "status": " Complete "
+   }
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+    "status": "done"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/../summaries/implementation-summary.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "nosecret",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "remove": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+  },
+  {
+   "symlink": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+   "target": "/etc/hostname"
+  },
+  {
+   "call": "build",
+   "tool": "handoff_build_to_spec",
+   "args": {
+    "workitem_id": "auth-review",
+    "source_spec_path": "/x/spec.md",
+    "task_id": "T-1",
+    "task_name": "Name",
+    "implementation_summary_path": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_handoff",
+   "args": {
+    "author": "Build",
+    "message": "hello"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "append_handoff",
+   "args": {
+    "author": "Build",
+    "message": "ghp_abcdefghijklmnopqrstuvwxyz"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "count_handoffs",
+   "args": {}
+  },
+  {
+   "call": "build",
+   "tool": "read_handoffs",
+   "args": {
+    "count": 1
+   }
+  },
+  {
+   "remove": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/chat.md"
+  },
+  {
+   "call": "build",
+   "tool": "count_build_chats",
+   "args": {
+    "workitem_id": "auth-review"
+   }
+  },
+  {
+   "symlink": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/chat.md",
+   "target": "/etc/hostname"
+  },
+  {
+   "call": "build",
+   "tool": "append_build_chat",
+   "args": {
+    "workitem_id": "auth-review",
+    "author": "a",
+    "message": "m"
+   }
+  },
+  {
+   "call": "build",
+   "tool": "register_subagent",
+   "args": {
+    "orchestrator": "build",
+    "workflow_id": "auth-review",
+    "task_id": "E-1",
+    "role": "implementation_engineer",
+    "agent_id": "abc123"
+   }
+  },
+  {
+   "dump": "state"
+  }
+ ]
+}

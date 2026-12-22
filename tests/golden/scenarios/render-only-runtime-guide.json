@@ -1,0 +1,41 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: R\nruntime_guide: docs/runtime.md\ntools:\n  playwright: true\n"
+  },
+  {
+   "write": "<PROJECT>/docs/runtime.md",
+   "content": "x\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>",
+    "--check"
+   ]
+  },
+  {
+   "dump_tree": "only-runtime-guide"
+  }
+ ]
+}

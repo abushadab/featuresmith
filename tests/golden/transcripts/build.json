@@ -1,0 +1,1419 @@
+[
+  {
+    "list_tools": "build",
+    "tools": [
+      {
+        "description": "Create a build workitem directory with chat.md.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "scope_body": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id",
+            "title",
+            "scope_body"
+          ],
+          "type": "object"
+        },
+        "name": "create_build_workitem",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Write a planner assignment and pointer. Supply plan_output_path as an absolute path inside the workitem's plans directory; omission returns a correction guide.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "goal": {
+              "type": "string"
+            },
+            "mode": {
+              "enum": [
+                "simple",
+                "rolling"
+              ],
+              "type": "string"
+            },
+            "non_goals": {
+              "default": "",
+              "type": "string"
+            },
+            "plan_output_path": {
+              "default": "",
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "task_name": {
+              "type": "string"
+            },
+            "validation": {
+              "default": "",
+              "type": "string"
+            },
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id",
+            "task_id",
+            "task_name",
+            "mode",
+            "source",
+            "goal",
+            "scope"
+          ],
+          "type": "object"
+        },
+        "name": "create_build_planner_assignment",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Write an Implementation Engineer assignment and append its build chat pointer.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "goal": {
+              "type": "string"
+            },
+            "inputs": {
+              "type": "string"
+            },
+            "non_goals": {
+              "default": "",
+              "type": "string"
+            },
+            "round": {
+              "default": 1,
+              "type": "integer"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "task_name": {
+              "type": "string"
+            },
+            "validation": {
+              "type": "string"
+            },
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id",
+            "task_id",
+            "task_name",
+            "source",
+            "inputs",
+            "goal",
+            "scope",
+            "validation"
+          ],
+          "type": "object"
+        },
+        "name": "create_build_implementation_engineer_assignment",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Write an investigator assignment file and append its pointer to a build workitem chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "context": {
+              "type": "string"
+            },
+            "diagnostics": {
+              "default": "",
+              "type": "string"
+            },
+            "non_goals": {
+              "default": "",
+              "type": "string"
+            },
+            "round": {
+              "default": 1,
+              "type": "integer"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "symptom": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "task_name": {
+              "type": "string"
+            },
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id",
+            "task_id",
+            "task_name",
+            "source",
+            "symptom",
+            "context",
+            "scope"
+          ],
+          "type": "object"
+        },
+        "name": "create_build_investigator_assignment",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Validate and hand off the canonical build completion summary to the spec agent.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "implementation_summary_path": {
+              "type": "string"
+            },
+            "source_spec_path": {
+              "type": "string"
+            },
+            "status": {
+              "default": "completed",
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "task_name": {
+              "type": "string"
+            },
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id",
+            "implementation_summary_path",
+            "source_spec_path",
+            "task_id",
+            "task_name"
+          ],
+          "type": "object"
+        },
+        "name": "handoff_build_to_spec",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Append a timestamped message to a build workitem chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            },
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id",
+            "author",
+            "message"
+          ],
+          "type": "object"
+        },
+        "name": "append_build_chat",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Count timestamped messages in a build workitem chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id"
+          ],
+          "type": "object"
+        },
+        "name": "count_build_chats",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Read recent messages or a 1-based inclusive range from a build workitem chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "default": 5,
+              "type": "integer"
+            },
+            "end": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "workitem_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workitem_id"
+          ],
+          "type": "object"
+        },
+        "name": "read_build_chats",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Append a human-readable message to the cross-agent handoff chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "description": "Human-readable author label for the shared handoff message.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "message": {
+              "description": "Concise cross-agent handoff message.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "author",
+            "message"
+          ],
+          "type": "object"
+        },
+        "name": "append_handoff",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Count timestamped messages in the cross-agent handoff chat.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "name": "count_handoffs",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Read recent handoffs with count, or an inclusive range with both start and end.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "default": 5,
+              "description": "Number of most recent handoff messages when no range is supplied.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "end": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "One-based inclusive last handoff index; provide together with start."
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "One-based inclusive first handoff index; provide together with end."
+            }
+          },
+          "type": "object"
+        },
+        "name": "read_handoffs",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Register a spawned agent as the current owner of a workflow slot.\n\nCall this immediately after the subagent starts. Registering another\nagent with the same orchestrator, workflow, task, role, and nickname\natomically supersedes the previous slot owner. ``nickname`` is optional.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "agent_id": {
+              "description": "Agent ID returned when the subagent was started (the Claude Code Agent tool).",
+              "minLength": 1,
+              "type": "string"
+            },
+            "nickname": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Agent nickname; preserve it to distinguish parallel agents sharing the same task and role."
+            },
+            "orchestrator": {
+              "description": "Orchestrator that owns the workflow slot: build, lead, or spec.",
+              "enum": [
+                "build",
+                "lead",
+                "spec"
+              ],
+              "type": "string"
+            },
+            "role": {
+              "description": "Stable agent-role slug used to identify this workflow slot, for example planner, spec_writer or advisor. Hyphens and underscores are equivalent.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,80}$",
+              "type": "string"
+            },
+            "task_id": {
+              "description": "Stable logical task ID within the workflow.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            },
+            "workflow_id": {
+              "description": "Stable workitem, intent, or specflow ID that owns the slot.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "orchestrator",
+            "workflow_id",
+            "task_id",
+            "role",
+            "agent_id"
+          ],
+          "type": "object"
+        },
+        "name": "register_subagent",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Recommend whether to resume the current agent registered for a workflow slot.\n\nPassing a nickname checks that exact registered agent. Without one, every\ncurrent match is checked: dead agents and contexts above 30 percent are\nsuperseded, and the newest reusable agent is recommended for resume.\n\nA missing or unusable slot returns only ``spawn_new``. A reusable slot\nreturns its agent ID, nickname when present, and ``resume``.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "nickname": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Agent nickname; preserve it to distinguish parallel agents sharing the same task and role."
+            },
+            "orchestrator": {
+              "description": "Orchestrator that owns the workflow slot: build, lead, or spec.",
+              "enum": [
+                "build",
+                "lead",
+                "spec"
+              ],
+              "type": "string"
+            },
+            "role": {
+              "description": "Stable agent-role slug used to identify this workflow slot, for example planner, spec_writer or advisor. Hyphens and underscores are equivalent.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,80}$",
+              "type": "string"
+            },
+            "task_id": {
+              "description": "Stable logical task ID within the workflow.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            },
+            "workflow_id": {
+              "description": "Stable workitem, intent, or specflow ID that owns the slot.",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "orchestrator",
+            "workflow_id",
+            "task_id",
+            "role"
+          ],
+          "type": "object"
+        },
+        "name": "check_subagent_slot",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      {
+        "description": "Recommend resuming a subagent or spawning a new one from its context state.\n\nContext below 75 percent is reusable. A context at or above 75 percent, or\nany context that has been compacted, returns ``spawn_new``. A Claude Code\nsubagent whose prompt cache has expired also returns ``spawn_new``. Only the\nrecommendation is returned; unavailable evidence raises an error.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "agent_id": {
+              "description": "Subagent ID whose current context should be checked.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "agent_id"
+          ],
+          "type": "object"
+        },
+        "name": "check_subagent_context",
+        "outputSchema": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      }
+    ]
+  },
+  {
+    "call": "create_build_workitem",
+    "isError": false,
+    "structured": {
+      "created_files": [
+        "chat.md"
+      ],
+      "ok": true,
+      "workitem_dir": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"workitem_dir\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review\",\"created_files\":[\"chat.md\"]}"
+  },
+  {
+    "call": "create_build_workitem",
+    "isError": false,
+    "structured": {
+      "error": "Build workitem already exists: auth-review",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build workitem already exists: auth-review\"}"
+  },
+  {
+    "call": "create_build_workitem",
+    "isError": false,
+    "structured": {
+      "error": "workitem_id must match ^[a-z0-9][a-z0-9-]{1,120}$",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"workitem_id must match ^[a-z0-9][a-z0-9-]{1,120}$\"}"
+  },
+  {
+    "call": "create_build_workitem",
+    "isError": false,
+    "structured": {
+      "error": "workitem_id must match ^[a-z0-9][a-z0-9-]{1,120}$",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"workitem_id must match ^[a-z0-9][a-z0-9-]{1,120}$\"}"
+  },
+  {
+    "call": "create_build_workitem",
+    "isError": false,
+    "structured": {
+      "error": "scope_body appears to contain a raw secret; redact it before writing Build workitem files",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"scope_body appears to contain a raw secret; redact it before writing Build workitem files\"}"
+  },
+  {
+    "call": "create_build_workitem",
+    "isError": false,
+    "structured": {
+      "created_files": [
+        "chat.md"
+      ],
+      "ok": true,
+      "workitem_dir": "<ROOT>/project/.featuresmith/state/build/workitems/nosecret",
+      "workitem_id": "nosecret"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"nosecret\",\"workitem_dir\":\"<ROOT>/project/.featuresmith/state/build/workitems/nosecret\",\"created_files\":[\"chat.md\"]}"
+  },
+  {
+    "call": "create_build_workitem",
+    "isError": true,
+    "text": "2 validation errors for call[create_build_workitem]\nworkitem_id\n  Missing required argument [type=missing_argument, input_value={'title': 't'}, input_type=dict]\nscope_body\n  Missing required argument [type=missing_argument, input_value={'title': 't'}, input_type=dict]"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": true,
+    "text": "1 validation error for call[create_build_planner_assignment]\nmode\n  Input should be 'simple' or 'rolling' [type=literal_error, input_value='other', input_type=str]"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "assignment_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-001/planner-assignment.md",
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "task_id": "PLAN-001",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"PLAN-001\",\"assignment_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-001/planner-assignment.md\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Build planner assignment already exists: PLAN-001",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build planner assignment already exists: PLAN-001\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "assignment_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-002/planner-assignment.md",
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "task_id": "PLAN-002",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"PLAN-002\",\"assignment_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-002/planner-assignment.md\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "goal appears to contain a raw secret; redact it before writing Build workitem files",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"goal appears to contain a raw secret; redact it before writing Build workitem files\"}"
+  },
+  {
+    "call": "create_build_planner_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the destination is not a regular workitem-local plan path. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the destination is not a regular workitem-local plan path. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the pointer must link to this workitem's planner assignment. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the pointer must link to this workitem's planner assignment. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the pointer must link to this workitem's planner assignment. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the pointer must link to this workitem's planner assignment. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the assignment pointer path is malformed. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the assignment pointer path is malformed. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the linked assignment cannot be read (Missing Build workitem file: planner-assignment.md). Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the linked assignment cannot be read (Missing Build workitem file: planner-assignment.md). Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the assignment must contain exactly one Plan Output Path field. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the assignment must contain exactly one Plan Output Path field. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Planner assignment output path is invalid: the path is missing or is not a workitem-local plan file. Supply plan_output_path='<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' when creating the assignment. For an existing assignment, set exactly one 'Plan Output Path: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/initial-plan.md' field in that file, preserving its other contents. The destination must be a Markdown file inside this workitem's plans directory; it need not exist yet. Then publish the planner_assignment pointer with Action: create_plan and launch initial planning with workitem_id, Task ID and Task Name only. Do not use Revision Round unless revising an existing reviewed plan.\"}"
+  },
+  {
+    "call": "create_build_implementation_engineer_assignment",
+    "isError": false,
+    "structured": {
+      "assignment_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/E-1/implementation-engineer-assignment-r1.md",
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "task_id": "E-1",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"E-1\",\"assignment_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/E-1/implementation-engineer-assignment-r1.md\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "create_build_implementation_engineer_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Build Implementation Engineer assignment already exists: E-1 round 1",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build Implementation Engineer assignment already exists: E-1 round 1\"}"
+  },
+  {
+    "call": "create_build_implementation_engineer_assignment",
+    "isError": false,
+    "structured": {
+      "assignment_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/E-1/implementation-engineer-assignment-r2.md",
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "task_id": "E-1",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"E-1\",\"assignment_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/E-1/implementation-engineer-assignment-r2.md\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "create_build_implementation_engineer_assignment",
+    "isError": false,
+    "structured": {
+      "error": "round must be >= 1",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"round must be >= 1\"}"
+  },
+  {
+    "call": "create_build_implementation_engineer_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Message cannot be empty",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Message cannot be empty\"}"
+  },
+  {
+    "call": "create_build_investigator_assignment",
+    "isError": false,
+    "structured": {
+      "assignment_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r1.md",
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "task_id": "I-1",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"I-1\",\"assignment_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r1.md\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "create_build_investigator_assignment",
+    "isError": false,
+    "structured": {
+      "error": "Build investigator assignment already exists: I-1 round 1",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build investigator assignment already exists: I-1 round 1\"}"
+  },
+  {
+    "call": "create_build_investigator_assignment",
+    "isError": false,
+    "structured": {
+      "assignment_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r2.md",
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "ok": true,
+      "task_id": "I-1",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"I-1\",\"assignment_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r2.md\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\"}"
+  },
+  {
+    "call": "count_build_chats",
+    "isError": false,
+    "structured": {
+      "count": 8,
+      "ok": true,
+      "workitem_dir": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"workitem_dir\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review\",\"count\":8}"
+  },
+  {
+    "call": "read_build_chats",
+    "isError": false,
+    "structured": {
+      "messages": [
+        {
+          "author": "Build",
+          "content": "Type: investigator_assignment\nTask ID: I-1\nTask Name: Inv\nAction: investigate\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r1.md`",
+          "index": 7
+        },
+        {
+          "author": "Build",
+          "content": "Type: investigator_assignment\nTask ID: I-1\nTask Name: Inv\nAction: investigate\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r2.md`",
+          "index": 8
+        }
+      ]
+    },
+    "text": "{\"messages\":[{\"index\":7,\"author\":\"Build\",\"content\":\"Type: investigator_assignment\\nTask ID: I-1\\nTask Name: Inv\\nAction: investigate\\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r1.md`\"},{\"index\":8,\"author\":\"Build\",\"content\":\"Type: investigator_assignment\\nTask ID: I-1\\nTask Name: Inv\\nAction: investigate\\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/I-1/investigator-assignment-r2.md`\"}]}"
+  },
+  {
+    "call": "read_build_chats",
+    "isError": false,
+    "structured": {
+      "messages": [
+        {
+          "author": "Build",
+          "content": "Type: planner_assignment\nTask ID: PLAN-001\nTask Name: Plan it\nAction: create_plan\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-001/planner-assignment.md`",
+          "index": 1
+        },
+        {
+          "author": "Build",
+          "content": "Type: planner_assignment\nTask ID: PLAN-002\nTask Name: Plan it\nAction: create_plan\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-002/planner-assignment.md`",
+          "index": 2
+        }
+      ]
+    },
+    "text": "{\"messages\":[{\"index\":1,\"author\":\"Build\",\"content\":\"Type: planner_assignment\\nTask ID: PLAN-001\\nTask Name: Plan it\\nAction: create_plan\\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-001/planner-assignment.md`\"},{\"index\":2,\"author\":\"Build\",\"content\":\"Type: planner_assignment\\nTask ID: PLAN-002\\nTask Name: Plan it\\nAction: create_plan\\nAssignment: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/assignments/PLAN-002/planner-assignment.md`\"}]}"
+  },
+  {
+    "call": "read_build_chats",
+    "isError": false,
+    "structured": {
+      "error": "end must be >= start",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"end must be >= start\"}"
+  },
+  {
+    "call": "read_build_chats",
+    "isError": false,
+    "structured": {
+      "error": "Build workitem does not exist: nope",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build workitem does not exist: nope\"}"
+  },
+  {
+    "call": "count_build_chats",
+    "isError": false,
+    "structured": {
+      "error": "workitem_id must match ^[a-z0-9][a-z0-9-]{1,120}$",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"workitem_id must match ^[a-z0-9][a-z0-9-]{1,120}$\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "message appears to contain a raw secret; redact it before writing Build workitem files",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"message appears to contain a raw secret; redact it before writing Build workitem files\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Missing Build implementation summary: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Missing Build implementation summary: <ROOT>/project/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary must name exactly one final accepted implementation commit as a 40-character SHA",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary must name exactly one final accepted implementation commit as a 40-character SHA\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary must name exactly one final accepted implementation commit as a 40-character SHA",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary must name exactly one final accepted implementation commit as a 40-character SHA\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary must contain '## Completion Claim Map'",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary must contain '## Completion Claim Map'\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary must contain the exact six-column completion claim-map header",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary must contain the exact six-column completion claim-map header\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary must contain the six-column claim-map separator",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary must contain the six-column claim-map separator\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary must contain at least one claim row",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary must contain at least one claim row\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Each completion claim-map row must have exactly six columns",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Each completion claim-map row must have exactly six columns\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Each completion claim-map row must have exactly six columns",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Each completion claim-map row must have exactly six columns\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Completion claim-map rows must be Markdown table rows",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Completion claim-map rows must be Markdown table rows\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Completion claim-map requirement must not be empty",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Completion claim-map requirement must not be empty\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Completion claim-map evidence must not be empty",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Completion claim-map evidence must not be empty\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Completion claim-map evidence type must not be empty",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Completion claim-map evidence type must not be empty\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Completion claim-map commit must be a 40-character SHA",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Completion claim-map commit must be a 40-character SHA\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary contains open claim verdict: failed",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary contains open claim verdict: failed\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary has invalid final verdict 'done'; expected one of: deferred, met, preserved",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary has invalid final verdict 'done'; expected one of: deferred, met, preserved\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "handoff_chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "ok": true,
+      "status": "completed",
+      "task_id": "T-1",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"T-1\",\"status\":\"completed\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\",\"handoff_chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "handoff_chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "ok": true,
+      "status": "completed",
+      "task_id": "T-1",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"T-1\",\"status\":\"completed\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\",\"handoff_chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md",
+      "handoff_chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "ok": true,
+      "status": "completed",
+      "task_id": "T-1",
+      "workitem_id": "auth-review"
+    },
+    "text": "{\"ok\":true,\"workitem_id\":\"auth-review\",\"task_id\":\"T-1\",\"status\":\"completed\",\"chat_file\":\"<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md\",\"handoff_chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "status must be 'completed'",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"status must be 'completed'\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "implementation_summary_path must be exactly '<ROOT>/project/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md' for workitem 'auth-review'",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"implementation_summary_path must be exactly '<ROOT>/project/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md' for workitem 'auth-review'\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "implementation_summary_path must be exactly '<ROOT>/project/.featuresmith/state/build/workitems/nosecret/summaries/implementation-summary.md' for workitem 'nosecret'",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"implementation_summary_path must be exactly '<ROOT>/project/.featuresmith/state/build/workitems/nosecret/summaries/implementation-summary.md' for workitem 'nosecret'\"}"
+  },
+  {
+    "call": "handoff_build_to_spec",
+    "isError": false,
+    "structured": {
+      "error": "Build implementation summary must not be a symlink",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build implementation summary must not be a symlink\"}"
+  },
+  {
+    "call": "append_handoff",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "ok": true
+    },
+    "text": "{\"ok\":true,\"chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\"}"
+  },
+  {
+    "call": "append_handoff",
+    "isError": false,
+    "structured": {
+      "error": "message appears to contain a raw secret; redact it before writing handoff chat",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"message appears to contain a raw secret; redact it before writing handoff chat\"}"
+  },
+  {
+    "call": "count_handoffs",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "count": 4,
+      "ok": true
+    },
+    "text": "{\"ok\":true,\"chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\",\"count\":4}"
+  },
+  {
+    "call": "read_handoffs",
+    "isError": false,
+    "structured": {
+      "chat_file": "<ROOT>/project/.featuresmith/state/handoffs/chat.md",
+      "count": 4,
+      "end": 4,
+      "messages": [
+        {
+          "author": "Build",
+          "content": "hello",
+          "index": 4,
+          "timestamp": "<TIME>"
+        }
+      ],
+      "mode": "recent",
+      "ok": true,
+      "returned": 1,
+      "start": 4
+    },
+    "text": "{\"ok\":true,\"chat_file\":\"<ROOT>/project/.featuresmith/state/handoffs/chat.md\",\"mode\":\"recent\",\"start\":4,\"end\":4,\"count\":4,\"returned\":1,\"messages\":[{\"index\":4,\"author\":\"Build\",\"timestamp\":\"<TIME>\",\"content\":\"hello\"}]}"
+  },
+  {
+    "call": "count_build_chats",
+    "isError": false,
+    "structured": {
+      "error": "Missing Build workitem file: chat.md",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Missing Build workitem file: chat.md\"}"
+  },
+  {
+    "call": "append_build_chat",
+    "isError": false,
+    "structured": {
+      "error": "Build workitem file must not be a symlink: chat.md",
+      "ok": false
+    },
+    "text": "{\"ok\":false,\"error\":\"Build workitem file must not be a symlink: chat.md\"}"
+  },
+  {
+    "call": "register_subagent",
+    "isError": false,
+    "structured": {
+      "registered": true
+    },
+    "text": "{\"registered\":true}"
+  },
+  {
+    "dump": "state",
+    "files": {
+      "build/": {},
+      "build/workitems/": {},
+      "build/workitems/.locks/": {},
+      "build/workitems/.locks/auth-review.lock": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "build/workitems/.locks/nosecret.lock": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "build/workitems/auth-review/": {},
+      "build/workitems/auth-review/assignments/": {},
+      "build/workitems/auth-review/assignments/BAD/": {},
+      "build/workitems/auth-review/assignments/BAD/planner-assignment.md": {
+        "mode": "0o644",
+        "text": "**Plan Output Path:** /tmp/nope.md\n"
+      },
+      "build/workitems/auth-review/assignments/E-1/": {},
+      "build/workitems/auth-review/assignments/E-1/implementation-engineer-assignment-r1.md": {
+        "mode": "0o600",
+        "text": "# Implementation Engineer Assignment\n\n**Workitem ID:** auth-review\n**Task ID:** E-1\n**Task Name:** Eng\n**Source:** s\n**Round:** 1\n\n## Inputs\n\ni\n\n## Goal\n\ng\n\n## Scope and Allowed Changes\n\nsc\n\n## Non-Goals\n\nNone specified.\n\n## Validation, Affected Reruns, and Review Ownership\n\nv\n"
+      },
+      "build/workitems/auth-review/assignments/E-1/implementation-engineer-assignment-r2.md": {
+        "mode": "0o600",
+        "text": "# Implementation Engineer Assignment\n\n**Workitem ID:** auth-review\n**Task ID:** E-1\n**Task Name:** Eng\n**Source:** s\n**Round:** 2\n\n## Inputs\n\ni\n\n## Goal\n\ng\n\n## Scope and Allowed Changes\n\nsc\n\n## Non-Goals\n\nn\n\n## Validation, Affected Reruns, and Review Ownership\n\nv\n"
+      },
+      "build/workitems/auth-review/assignments/I-1/": {},
+      "build/workitems/auth-review/assignments/I-1/investigator-assignment-r1.md": {
+        "mode": "0o600",
+        "text": "# Investigator Assignment\n\n**Workitem ID:** auth-review\n**Task ID:** I-1\n**Task Name:** Inv\n**Source:** s\n**Round:** 1\n\n## Symptom\n\nsy\n\n## Context\n\ncx\n\n## Scope\n\nsc\n\n## Non-Goals\n\nNone specified.\n\n## Diagnostics\n\nNone specified.\n"
+      },
+      "build/workitems/auth-review/assignments/I-1/investigator-assignment-r2.md": {
+        "mode": "0o600",
+        "text": "# Investigator Assignment\n\n**Workitem ID:** auth-review\n**Task ID:** I-1\n**Task Name:** Inv\n**Source:** s\n**Round:** 2\n\n## Symptom\n\nsy\n\n## Context\n\ncx\n\n## Scope\n\nsc\n\n## Non-Goals\n\nn\n\n## Diagnostics\n\nd\n"
+      },
+      "build/workitems/auth-review/assignments/OLD/": {},
+      "build/workitems/auth-review/assignments/OLD/planner-assignment.md": {
+        "mode": "0o644",
+        "text": "# old, no output path\n"
+      },
+      "build/workitems/auth-review/assignments/PLAN-001/": {},
+      "build/workitems/auth-review/assignments/PLAN-001/planner-assignment.md": {
+        "mode": "0o600",
+        "text": "# Planner Assignment\n\n**Workitem ID:** auth-review\n**Task ID:** PLAN-001\n**Task Name:** Plan it\n**Mode:** simple\n**Plan Output Path:** `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/plan-001.md`\n**Source:** user\n\n## Goal\n\nPlan.\n\n## Scope\n\nPlanning only.\n\n## Non-Goals\n\nDo not implement.\n\n## Validation\n\nfocused checks\n"
+      },
+      "build/workitems/auth-review/assignments/PLAN-002/": {},
+      "build/workitems/auth-review/assignments/PLAN-002/planner-assignment.md": {
+        "mode": "0o600",
+        "text": "# Planner Assignment\n\n**Workitem ID:** auth-review\n**Task ID:** PLAN-002\n**Task Name:** Plan it\n**Mode:** simple\n**Plan Output Path:** `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/plans/UPPER.md`\n**Source:** user\n\n## Goal\n\nPlan.\n\n## Scope\n\nPlanning only.\n\n## Non-Goals\n\nNone specified.\n\n## Validation\n\nNone specified.\n"
+      },
+      "build/workitems/auth-review/assignments/TWO/": {},
+      "build/workitems/auth-review/assignments/TWO/planner-assignment.md": {
+        "mode": "0o644",
+        "text": "Plan Output Path: a.md\nPlan Output Path: b.md\n"
+      },
+      "build/workitems/auth-review/chat.md": {
+        "link": "/etc/hostname"
+      },
+      "build/workitems/auth-review/plans/": {},
+      "build/workitems/auth-review/plans/link.md": {
+        "link": "/etc/hostname"
+      },
+      "build/workitems/auth-review/summaries/": {},
+      "build/workitems/auth-review/summaries/implementation-summary.md": {
+        "link": "/etc/hostname"
+      },
+      "build/workitems/nosecret/": {},
+      "build/workitems/nosecret/chat.md": {
+        "mode": "0o600",
+        "text": "# Chat\n\n**Workitem ID:** nosecret\n**Title:** t\n**Project:** Example\n**Project root:** `<ROOT>/project`\n\n**Description:** password=<redacted> token=*** \"secret\": \"<secret>\"\n\n---\n"
+      },
+      "handoffs/": {},
+      "handoffs/.chat.lock": {
+        "mode": "0o644",
+        "text": ""
+      },
+      "handoffs/chat.md": {
+        "mode": "0o600",
+        "text": "# Cross-Agent Handoffs\n\nReadable lead, spec and build handoff thread.\n\n---\n\n---\n\n**Build - <TIME>**\n\nHi spec agent, I completed implementation for this single spec. Please produce the next spec if the master spec has remaining work.\n\nImplementation summary: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md`\nSource spec: `/x/spec.md`\nBuild workitem: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md`\nSuggested spec task:\n- Task ID: T-1\n- Task Name: Name\n\n---\n\n**Build - <TIME>**\n\nHi spec agent, I completed implementation for this single spec. Please produce the next spec if the master spec has remaining work.\n\nImplementation summary: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md`\nSource spec: `/x/spec.md`\nBuild workitem: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md`\nSuggested spec task:\n- Task ID: T-1\n- Task Name: Name\n\n---\n\n**Build - <TIME>**\n\nHi spec agent, I completed implementation for this single spec. Please produce the next spec if the master spec has remaining work.\n\nImplementation summary: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md`\nSource spec: `/x/spec.md`\nBuild workitem: `<ROOT>/project/.featuresmith/state/build/workitems/auth-review/chat.md`\nSuggested spec task:\n- Task ID: T-1\n- Task Name: Name\n\n---\n\n**Build - <TIME>**\n\nhello\n"
+      },
+      "registry.sqlite3": {
+        "journal": "wal",
+        "rows": [
+          [
+            1,
+            "build",
+            "auth-review",
+            "E-1",
+            "implementation_engineer",
+            "abc123",
+            "",
+            "current",
+            "<TIME>",
+            null
+          ]
+        ],
+        "schema": [
+          "CREATE TABLE sqlite_sequence(name,seq)",
+          "CREATE TABLE subagent_slots ( id INTEGER PRIMARY KEY AUTOINCREMENT, orchestrator TEXT NOT NULL, workflow_id TEXT NOT NULL, task_id TEXT NOT NULL, role TEXT NOT NULL, agent_id TEXT NOT NULL, nickname TEXT NOT NULL DEFAULT '', state TEXT NOT NULL CHECK (state IN ('current', 'superseded')), registered_at TEXT NOT NULL, superseded_at TEXT )",
+          "CREATE UNIQUE INDEX subagent_slots_agent_unique ON subagent_slots ( orchestrator, workflow_id, task_id, role, nickname, agent_id )",
+          "CREATE UNIQUE INDEX subagent_slots_current_unique ON subagent_slots (orchestrator, workflow_id, task_id, role, nickname) WHERE state = 'current'"
+        ],
+        "user_version": 1
+      }
+    }
+  }
+]

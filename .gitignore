@@ -2,3 +2,8 @@ __pycache__/
 .venv/
 *.pyc
 .pytest_cache/
+# local tools, build output and notes
+/.tools/
+/target/
+/dist/
+/PROGRESS.local.md

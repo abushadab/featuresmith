@@ -1,0 +1,37 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Minimal\nstage: production\nmode: saver\ncommit_specs: false\ntools:\n  playwright: false\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>",
+    "--check"
+   ]
+  },
+  {
+   "dump_tree": "minimal-saver-production"
+  }
+ ]
+}

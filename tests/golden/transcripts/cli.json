@@ -1,0 +1,298 @@
+[
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: No Featuresmith config at <ROOT>/project/.featuresmith/config.yml. Run `featuresmith setup` first.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "serve --agent lead --project <PROJECT>",
+    "exit": 1,
+    "stderr": "featuresmith serve: No Featuresmith config at <ROOT>/project/.featuresmith/config.yml. Run `featuresmith setup` first.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "doctor --project <PROJECT>",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "[  ok] claude: <ROOT>/bin/claude 9.9.9 (Claude Code)\n[  ok] git: /usr/bin/git\n[warn] npx: not on PATH (Playwright browser testing is skipped without it)\n[FAIL] config: No Featuresmith config at <ROOT>/project/.featuresmith/config.yml. Run `featuresmith setup` first.\n<N> problem(s)\n"
+  },
+  {
+    "cli": "trust --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith trust: No Featuresmith config at <ROOT>/project/.featuresmith/config.yml. Run `featuresmith setup` first.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "wait --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith wait: No Featuresmith config at <ROOT>/project/.featuresmith/config.yml. Run `featuresmith setup` first.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "usage --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "usage: unavailable\n"
+  },
+  {
+    "cli": "watch-usage --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith watch-usage: No Featuresmith config at <ROOT>/project/.featuresmith/config.yml. Run `featuresmith setup` first.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: project_name is required (a non-empty string)\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: config.yml must contain a mapping at the top level\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: project_name is required (a non-empty string)\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: project_name is required (a non-empty string)\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: repo_root must be a path string\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: stage must be one of: pre_production, production\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: git must be a mapping\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: git.branch_prefix must be a non-empty string\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: commit_name must be a non-empty string or null\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: tools.playwright must be auto, true or false\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: tools.serena must be true or false\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: lead.autonomy must be technical or none\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: lead.usage_threshold must be an integer from 1 to 100\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: lead.usage_threshold must be an integer from 1 to 100\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: models must map role names to model names\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: mode must be saver or deep\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: efforts must map role names to low, medium, high, xhigh or max\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: commit_specs must be true or false\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: auto_trust must be true or false\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: context_window_tokens must be an integer of at least 1000, or null\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: claude_projects_root must be a path string or null\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: claude_executable must be a non-empty string or null\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: project_instructions must be a list of non-empty strings\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: reference_products must be a list of non-empty strings\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: <ROOT>/project/.featuresmith/config.yml: product_doc must be a non-empty string or null\n",
+    "stdout": ""
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 2,
+    "stderr": "featuresmith render: tools.serena is true but tools.serena_url is not set\n",
+    "stdout": ""
+  },
+  {
+    "cli": "doctor --project <PROJECT>",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "[  ok] claude: <ROOT>/bin/claude 9.9.9 (Claude Code)\n[  ok] git: /usr/bin/git\n[warn] npx: not on PATH (Playwright browser testing is skipped without it)\n[  ok] config: <ROOT>/project/.featuresmith/config.yml\n[  ok] repo_root: <ROOT>/project (git repository)\n[warn] project_instructions: none of the configured files exist\n[FAIL] tools.serena: enabled but tools.serena_url is not set\n[warn] workspace trust: not trusted in <ROOT>/claude/.claude.json: <ROOT>/project; run `featuresmith trust --project <ROOT>/project` (sessions the agent starts do it automatically)\n[warn] usage token: no OAuth token readable in <ROOT>/claude/.credentials.json (for example a keychain login); `featuresmith usage` prints `usage: unavailable` and the usage watcher stays off\n[warn] rendered files: none yet; run `featuresmith render` (`featuresmith setup` does this)\n[  ok] state dir: <ROOT>/project/.featuresmith/state\n<N> problem(s)\n"
+  },
+  {
+    "cli": "usage --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "usage: unavailable\n"
+  },
+  {
+    "cli": "watch-usage --project <PROJECT> --threshold 0",
+    "exit": 2,
+    "stderr": "featuresmith watch-usage: --threshold must be from 1 to 100\n",
+    "stdout": ""
+  },
+  {
+    "cli": "watch-usage --project <PROJECT> --interval 0.05",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "IDLE no running or paused sessions\n"
+  },
+  {
+    "cli": "wait --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "no running sessions\n"
+  },
+  {
+    "cli": "doctor --project <PROJECT>",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "[  ok] claude: <ROOT>/bin/claude 9.9.9 (Claude Code)\n[  ok] git: /usr/bin/git\n[warn] npx: not on PATH (Playwright browser testing is skipped without it)\n[  ok] config: <ROOT>/project/.featuresmith/config.yml\n[  ok] repo_root: <ROOT>/project (git repository)\n[warn] project_instructions: none of the configured files exist\n[warn] workspace trust: not trusted in <ROOT>/claude/.claude.json: <ROOT>/project; run `featuresmith trust --project <ROOT>/project` (sessions the agent starts do it automatically)\n[warn] usage token: no OAuth token readable in <ROOT>/claude/.credentials.json (for example a keychain login); `featuresmith usage` prints `usage: unavailable` and the usage watcher stays off\n[warn] rendered files: none yet; run `featuresmith render` (`featuresmith setup` does this)\n[  ok] state dir: <ROOT>/project/.featuresmith/state\n<N> problem(s)\n"
+  },
+  {
+    "cli": "render --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "lead/lead: 8 parts, 2783 words\nspec/spec: 7 parts, 2933 words\nspec/scout: 4 parts, 2236 words\nspec/researcher: 5 parts, 2292 words\nspec/spec-writer: 5 parts, 3597 words\nspec/spec-reviewer: 4 parts, 4525 words\nspec/general_advisor: 4 parts, 2840 words\nspec/reconciliation_advisor: 4 parts, 2828 words\nspec/assignment-engineer: 3 parts, 2664 words\nspec/assignment-reviewer: 3 parts, 2414 words\nbuild/build: 8 parts, 6051 words\nbuild/planner: 5 parts, 4300 words\nbuild/plan_reviewer: 5 parts, 3926 words\nbuild/implementation_engineer: 9 parts, 4304 words\nbuild/implementation_reviewer: 5 parts, 3152 words\nbuild/independent_final_validator: 6 parts, 2350 words\nbuild/investigator: 5 parts, 2517 words\nWrote <ROOT>/project/.featuresmith/.gitignore\nWrote <ROOT>/project/.featuresmith/agents/lead/CLAUDE.md\nWrote <ROOT>/project/.featuresmith/agents/lead/guidance/flows.md\nWrote <ROOT>/project/.featuresmith/agents/lead/.claude/settings.json\nWrote <ROOT>/project/.featuresmith/agents/lead/.mcp.json\nWrote <ROOT>/project/.featuresmith/agents/lead/roles.json\nWrote <ROOT>/project/.featuresmith/agents/spec/CLAUDE.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/scout.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/researcher.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/spec-writer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/spec-reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/general_advisor.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/reconciliation_advisor.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/assignment-engineer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/agents/assignment-reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/advisor/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/researcher/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/scout/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/advisor-routing-and-synthesis.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/evidence-routing.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/foundational-architecture.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/lesson-candidates.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/multi-slice-continuation.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/revision-and-review-convergence.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec/spec-writing-and-review.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/general-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/overengineering-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/product-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-reviewer/risk-lens.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/master-spec-template.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/packet-publication.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/single-spec-template.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/source-references.md\nWrote <ROOT>/project/.featuresmith/agents/spec/guidance/spec-writer/spec-writing-guide.md\nWrote <ROOT>/project/.featuresmith/agents/spec/.claude/settings.json\nWrote <ROOT>/project/.featuresmith/agents/spec/.mcp.json\nWrote <ROOT>/project/.featuresmith/agents/spec/roles.json\nWrote <ROOT>/project/.featuresmith/agents/build/CLAUDE.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/planner.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/plan_reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/implementation_engineer.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/implementation_reviewer.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/independent_final_validator.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/agents/investigator.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/build/final-closure-and-handoff.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/git-and-github-workflow.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/boundary-checks.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/failure-and-correction.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/git-workflow.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-engineer/publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/implementation-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/review-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/seam-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/implementation-reviewer/test-credibility.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/independent-final-validator/failure-and-routing.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/independent-final-validator/publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/investigator/investigation-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/blocked-plan-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/review-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/risk-and-feasibility-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/rolling-plan-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/plan_reviewer/structured-validation-review.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/independent-evidence-gates.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/plan-publication.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/repository-risk-gates.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/planner/structured-validation.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/seam-kinds.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/flows.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/testing/dev-test-guide.md\nWrote <ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md\nWrote <ROOT>/project/.featuresmith/agents/build/.claude/settings.json\nWrote <ROOT>/project/.featuresmith/agents/build/.mcp.json\nWrote <ROOT>/project/.featuresmith/agents/build/roles.json\n74 written, 0 unchanged, 0 removed\n"
+  },
+  {
+    "cli": "doctor --project <PROJECT>",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "[  ok] claude: <ROOT>/bin/claude 9.9.9 (Claude Code)\n[  ok] git: /usr/bin/git\n[warn] npx: not on PATH (Playwright browser testing is skipped without it)\n[  ok] config: <ROOT>/project/.featuresmith/config.yml\n[  ok] repo_root: <ROOT>/project (git repository)\n[warn] project_instructions: none of the configured files exist\n[warn] workspace trust: not trusted in <ROOT>/claude/.claude.json: <ROOT>/project; run `featuresmith trust --project <ROOT>/project` (sessions the agent starts do it automatically)\n[warn] usage token: no OAuth token readable in <ROOT>/claude/.credentials.json (for example a keychain login); `featuresmith usage` prints `usage: unavailable` and the usage watcher stays off\n[  ok] rendered lead: <ROOT>/project/.featuresmith/agents/lead\n[  ok] rendered spec: <ROOT>/project/.featuresmith/agents/spec\n[  ok] rendered build: <ROOT>/project/.featuresmith/agents/build\n[  ok] render --check: rendered files match the templates\n[  ok] state dir: <ROOT>/project/.featuresmith/state\n<N> problem(s)\n"
+  },
+  {
+    "cli": "render --project <PROJECT> --check",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "lead/lead: 8 parts, 2793 words\nspec/spec: 7 parts, 2933 words\nspec/scout: 4 parts, 2236 words\nspec/researcher: 5 parts, 2292 words\nspec/spec-writer: 5 parts, 3597 words\nspec/spec-reviewer: 4 parts, 4525 words\nspec/general_advisor: 4 parts, 2840 words\nspec/reconciliation_advisor: 4 parts, 2828 words\nspec/assignment-engineer: 3 parts, 2664 words\nspec/assignment-reviewer: 3 parts, 2414 words\nbuild/build: 8 parts, 6051 words\nbuild/planner: 5 parts, 4300 words\nbuild/plan_reviewer: 5 parts, 3926 words\nbuild/implementation_engineer: 9 parts, 4304 words\nbuild/implementation_reviewer: 5 parts, 3152 words\nbuild/independent_final_validator: 6 parts, 2350 words\nbuild/investigator: 5 parts, 2517 words\nSTALE <ROOT>/project/.featuresmith/agents/lead/CLAUDE.md\nSTALE <ROOT>/project/.featuresmith/agents/lead/guidance/old/stale.md\nRun `featuresmith render` to regenerate.\n"
+  },
+  {
+    "cli": "doctor --project <PROJECT>",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "[  ok] claude: <ROOT>/bin/claude 9.9.9 (Claude Code)\n[  ok] git: /usr/bin/git\n[warn] npx: not on PATH (Playwright browser testing is skipped without it)\n[  ok] config: <ROOT>/project/.featuresmith/config.yml\n[  ok] repo_root: <ROOT>/project (git repository)\n[warn] project_instructions: none of the configured files exist\n[warn] workspace trust: not trusted in <ROOT>/claude/.claude.json: <ROOT>/project; run `featuresmith trust --project <ROOT>/project` (sessions the agent starts do it automatically)\n[warn] usage token: no OAuth token readable in <ROOT>/claude/.credentials.json (for example a keychain login); `featuresmith usage` prints `usage: unavailable` and the usage watcher stays off\n[  ok] rendered lead: <ROOT>/project/.featuresmith/agents/lead\n[  ok] rendered spec: <ROOT>/project/.featuresmith/agents/spec\n[  ok] rendered build: <ROOT>/project/.featuresmith/agents/build\n[warn] render --check: 2 file(s) stale; run `featuresmith render`\n[  ok] state dir: <ROOT>/project/.featuresmith/state\n<N> problem(s)\n"
+  },
+  {
+    "cli": "render --project <PROJECT> --agent lead",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "lead/lead: 8 parts, 2783 words\nWrote <ROOT>/project/.featuresmith/agents/lead/CLAUDE.md\nRemoved <ROOT>/project/.featuresmith/agents/lead/guidance/old/stale.md\n0 written, 6 unchanged, 1 removed\n"
+  },
+  {
+    "exists": "<PROJECT>/.featuresmith/agents/lead/.claude/settings.local.json",
+    "value": true
+  },
+  {
+    "exists": "<PROJECT>/.featuresmith/agents/lead/guidance/old",
+    "value": false
+  },
+  {
+    "cli": "doctor --project <PROJECT>",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "[  ok] claude: <ROOT>/bin/claude 9.9.9 (Claude Code)\n[  ok] git: /usr/bin/git\n[warn] npx: not on PATH (Playwright browser testing is skipped without it)\n[  ok] config: <ROOT>/project/.featuresmith/config.yml\n[warn] config keys: unknown keys ignored: unknown_thing\n[FAIL] repo_root: <ROOT>/project/nowhere does not exist\n[warn] project_instructions: none of the configured files exist\n[warn] product_doc: <ROOT>/project/nowhere/gone.md does not exist\n[warn] workspace trust: not trusted in <ROOT>/claude/.claude.json: <ROOT>/project, <ROOT>/project/nowhere; run `featuresmith trust --project <ROOT>/project` (sessions the agent starts do it automatically)\n[warn] usage token: no OAuth token readable in <ROOT>/claude/.credentials.json (for example a keychain login); `featuresmith usage` prints `usage: unavailable` and the usage watcher stays off\n[  ok] rendered lead: <ROOT>/project/.featuresmith/agents/lead\n[  ok] rendered spec: <ROOT>/project/.featuresmith/agents/spec\n[  ok] rendered build: <ROOT>/project/.featuresmith/agents/build\n[warn] render --check: 18 file(s) stale; run `featuresmith render`\n[  ok] state dir: <ROOT>/project/.featuresmith/state\n<N> problem(s)\n"
+  },
+  {
+    "cli": "usage --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "usage: unavailable\n"
+  },
+  {
+    "cli": "doctor --project <PROJECT>",
+    "exit": 1,
+    "stderr": "",
+    "stdout": "[  ok] claude: <ROOT>/bin/claude 9.9.9 (Claude Code)\n[  ok] git: /usr/bin/git\n[warn] npx: not on PATH (Playwright browser testing is skipped without it)\n[  ok] config: <ROOT>/project/.featuresmith/config.yml\n[warn] config keys: unknown keys ignored: unknown_thing\n[FAIL] repo_root: <ROOT>/project/nowhere does not exist\n[warn] project_instructions: none of the configured files exist\n[warn] product_doc: <ROOT>/project/nowhere/gone.md does not exist\n[warn] workspace trust: not trusted in <ROOT>/claude/.claude.json: <ROOT>/project, <ROOT>/project/nowhere; run `featuresmith trust --project <ROOT>/project` (sessions the agent starts do it automatically)\n[  ok] usage token: `featuresmith usage` can read the OAuth token in <ROOT>/claude/.credentials.json\n[  ok] rendered lead: <ROOT>/project/.featuresmith/agents/lead\n[  ok] rendered spec: <ROOT>/project/.featuresmith/agents/spec\n[  ok] rendered build: <ROOT>/project/.featuresmith/agents/build\n[warn] render --check: 18 file(s) stale; run `featuresmith render`\n[  ok] state dir: <ROOT>/project/.featuresmith/state\n<N> problem(s)\n"
+  },
+  {
+    "cli": "version-does-not-exist",
+    "exit": 2,
+    "stderr": "<usage error>\n",
+    "stdout": ""
+  }
+]

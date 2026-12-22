@@ -1,0 +1,169 @@
+[
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent spec --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent spec --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent lead --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 2,
+    "stderr": "Automatic subagent registration failed: the Agent tool result carried no agentId. Call `register_subagent` yourself for this agent.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 2,
+    "stderr": "Automatic subagent registration failed: the launch prompt has no workitem/specflow/intent ID and Task ID lines, and no assignment path. Call `register_subagent` yourself for this agent.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 2,
+    "stderr": "Automatic subagent registration failed: ValueError: agent_id must be the agent ID returned by the Agent tool. Call `register_subagent` yourself for this agent.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 2,
+    "stderr": "Automatic subagent registration failed: the hook input is not valid JSON (Expecting value: line 1 column 1 (char 0)). Call `register_subagent` yourself for this agent.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 2,
+    "stderr": "Automatic subagent registration failed: the hook input is not a JSON object. Call `register_subagent` yourself for this agent.\n",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "cli": "hook register-subagent --agent build --project <PROJECT>",
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  {
+    "dump": "state",
+    "files": {
+      "registry.sqlite3": {
+        "journal": "wal",
+        "rows": [
+          [
+            1,
+            "build",
+            "wi-1",
+            "T-1",
+            "implementation_engineer",
+            "abc",
+            "",
+            "current",
+            "<TIME>",
+            null
+          ],
+          [
+            2,
+            "build",
+            "wi-1",
+            "T-2",
+            "plan_reviewer",
+            "abc",
+            "Ann Lee",
+            "current",
+            "<TIME>",
+            null
+          ],
+          [
+            3,
+            "spec",
+            "f-1",
+            "T-1",
+            "advisor",
+            "abc",
+            "",
+            "current",
+            "<TIME>",
+            null
+          ],
+          [
+            4,
+            "spec",
+            "f-9",
+            "T-9",
+            "spec_writer",
+            "abc",
+            "",
+            "current",
+            "<TIME>",
+            null
+          ],
+          [
+            5,
+            "build",
+            "wi-1",
+            "T-1",
+            "extra_role",
+            "x2",
+            "",
+            "current",
+            "<TIME>",
+            null
+          ]
+        ],
+        "schema": [
+          "CREATE TABLE sqlite_sequence(name,seq)",
+          "CREATE TABLE subagent_slots ( id INTEGER PRIMARY KEY AUTOINCREMENT, orchestrator TEXT NOT NULL, workflow_id TEXT NOT NULL, task_id TEXT NOT NULL, role TEXT NOT NULL, agent_id TEXT NOT NULL, nickname TEXT NOT NULL DEFAULT '', state TEXT NOT NULL CHECK (state IN ('current', 'superseded')), registered_at TEXT NOT NULL, superseded_at TEXT )",
+          "CREATE UNIQUE INDEX subagent_slots_agent_unique ON subagent_slots ( orchestrator, workflow_id, task_id, role, nickname, agent_id )",
+          "CREATE UNIQUE INDEX subagent_slots_current_unique ON subagent_slots (orchestrator, workflow_id, task_id, role, nickname) WHERE state = 'current'"
+        ],
+        "user_version": 1
+      }
+    }
+  }
+]

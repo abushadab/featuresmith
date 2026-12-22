@@ -1,0 +1,2339 @@
+[
+ {
+  "yaml": "k: ",
+  "value": {
+   "map": [
+    [
+     "k",
+     null
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: ~",
+  "value": {
+   "map": [
+    [
+     "k",
+     null
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: null",
+  "value": {
+   "map": [
+    [
+     "k",
+     null
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: Null",
+  "value": {
+   "map": [
+    [
+     "k",
+     null
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: NULL",
+  "value": {
+   "map": [
+    [
+     "k",
+     null
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: nul",
+  "value": {
+   "map": [
+    [
+     "k",
+     "nul"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: true",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: True",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: TRUE",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: false",
+  "value": {
+   "map": [
+    [
+     "k",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: yes",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: Yes",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: YES",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: no",
+  "value": {
+   "map": [
+    [
+     "k",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: No",
+  "value": {
+   "map": [
+    [
+     "k",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: NO",
+  "value": {
+   "map": [
+    [
+     "k",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: on",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: On",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: ON",
+  "value": {
+   "map": [
+    [
+     "k",
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: off",
+  "value": {
+   "map": [
+    [
+     "k",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: Off",
+  "value": {
+   "map": [
+    [
+     "k",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: OFF",
+  "value": {
+   "map": [
+    [
+     "k",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: y",
+  "value": {
+   "map": [
+    [
+     "k",
+     "y"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: n",
+  "value": {
+   "map": [
+    [
+     "k",
+     "n"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: Y",
+  "value": {
+   "map": [
+    [
+     "k",
+     "Y"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: tRue",
+  "value": {
+   "map": [
+    [
+     "k",
+     "tRue"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 0",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "0"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: -1",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "-1"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: +5",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "5"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 010",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "8"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 0o10",
+  "value": {
+   "map": [
+    [
+     "k",
+     "0o10"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 0x1F",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "31"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 0b101",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "5"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1_000",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "1000"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 08",
+  "value": {
+   "map": [
+    [
+     "k",
+     "08"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1:30",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "90"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 190:20:30",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "685230"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1.5",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "float": "1.5"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: -.5",
+  "value": {
+   "map": [
+    [
+     "k",
+     "-.5"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: .5",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "float": "0.5"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1.",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "float": "1.0"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1e3",
+  "value": {
+   "map": [
+    [
+     "k",
+     "1e3"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1.0e+3",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "float": "1000.0"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1.0e3",
+  "value": {
+   "map": [
+    [
+     "k",
+     "1.0e3"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: .inf",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "float": "inf"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: -.Inf",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "float": "-inf"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: .NaN",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "float": "nan"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 1,000",
+  "value": {
+   "map": [
+    [
+     "k",
+     "1,000"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 2026-12-22",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "other": "date"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 2026-12-22T10:00:00Z",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "other": "datetime"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: <<",
+  "error": true
+ },
+ {
+  "yaml": "k: =",
+  "error": true
+ },
+ {
+  "yaml": "k: abc",
+  "value": {
+   "map": [
+    [
+     "k",
+     "abc"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: a b",
+  "value": {
+   "map": [
+    [
+     "k",
+     "a b"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: a: b",
+  "error": true
+ },
+ {
+  "yaml": "k: - a",
+  "error": true
+ },
+ {
+  "yaml": "k: [a, b]",
+  "value": {
+   "map": [
+    [
+     "k",
+     [
+      "a",
+      "b"
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: {a: 1}",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "map": [
+       [
+        "a",
+        {
+         "int": "1"
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 'it''s'",
+  "value": {
+   "map": [
+    [
+     "k",
+     "it's"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: \"a\\tb\"",
+  "value": {
+   "map": [
+    [
+     "k",
+     "a\tb"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: \"\\u00e9 \\x41 \\U0001F600\"",
+  "value": {
+   "map": [
+    [
+     "k",
+     "é A 😀"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: \"\\ud83d\\ude00\"",
+  "value": {
+   "map": [
+    [
+     "k",
+     "😀"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: a # comment",
+  "value": {
+   "map": [
+    [
+     "k",
+     "a"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: a#b",
+  "value": {
+   "map": [
+    [
+     "k",
+     "a#b"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: 'a # b'",
+  "value": {
+   "map": [
+    [
+     "k",
+     "a # b"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "|\n  l1\n  l2",
+  "value": "l1\nl2"
+ },
+ {
+  "yaml": ">\n  l1\n  l2",
+  "value": "l1 l2"
+ },
+ {
+  "yaml": "|-\n  x",
+  "value": "x"
+ },
+ {
+  "yaml": "k: !!str 1",
+  "value": {
+   "map": [
+    [
+     "k",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: !!int '7'",
+  "value": {
+   "map": [
+    [
+     "k",
+     {
+      "int": "7"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: &a x",
+  "value": {
+   "map": [
+    [
+     "k",
+     "x"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: é 中 🚀",
+  "value": {
+   "map": [
+    [
+     "k",
+     "é 中 🚀"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: http://x:1/y",
+  "value": {
+   "map": [
+    [
+     "k",
+     "http://x:1/y"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: @x",
+  "error": true
+ },
+ {
+  "yaml": "k: `x",
+  "error": true
+ },
+ {
+  "yaml": "k: %x",
+  "error": true
+ },
+ {
+  "yaml": "k: a\tb",
+  "error": true
+ },
+ {
+  "yaml": "k: [",
+  "error": true
+ },
+ {
+  "yaml": "k: {",
+  "error": true
+ },
+ {
+  "yaml": "k: 'x",
+  "error": true
+ },
+ {
+  "yaml": "k: \"x",
+  "error": true
+ },
+ {
+  "yaml": "k: ? a",
+  "error": true
+ },
+ {
+  "yaml": "k: - - 1",
+  "error": true
+ },
+ {
+  "yaml": "k: *missing",
+  "error": true
+ },
+ {
+  "yaml": "a:\n- 1\nb:\n  c: [d, 'e', \"f\"]",
+  "value": {
+   "map": [
+    [
+     "a",
+     [
+      {
+       "int": "1"
+      }
+     ]
+    ],
+    [
+     "b",
+     {
+      "map": [
+       [
+        "c",
+        [
+         "d",
+         "e",
+         "f"
+        ]
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: 1\na: 2",
+  "value": {
+   "map": [
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: &x [1]\nb: *x",
+  "value": {
+   "map": [
+    [
+     "a",
+     [
+      {
+       "int": "1"
+      }
+     ]
+    ],
+    [
+     "b",
+     [
+      {
+       "int": "1"
+      }
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "base: &b {a: 1, c: 3}\nm:\n  <<: *b\n  c: 2",
+  "value": {
+   "map": [
+    [
+     "base",
+     {
+      "map": [
+       [
+        "a",
+        {
+         "int": "1"
+        }
+       ],
+       [
+        "c",
+        {
+         "int": "3"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "m",
+     {
+      "map": [
+       [
+        "a",
+        {
+         "int": "1"
+        }
+       ],
+       [
+        "c",
+        {
+         "int": "2"
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "---\na: 1\n",
+  "value": {
+   "map": [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: 1\n---\nb: 2\n",
+  "error": true
+ },
+ {
+  "yaml": "a:\r\n  b: 1\r\n",
+  "value": {
+   "map": [
+    [
+     "a",
+     {
+      "map": [
+       [
+        "b",
+        {
+         "int": "1"
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "k: \ta: 1",
+  "error": true
+ },
+ {
+  "yaml": "a: 1\n  b: 2",
+  "error": true
+ },
+ {
+  "yaml": "key:    \nother: x",
+  "value": {
+   "map": [
+    [
+     "key",
+     null
+    ],
+    [
+     "other",
+     "x"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "1: a\ntrue: b\nnull: c",
+  "value": {
+   "map": [
+    [
+     {
+      "int": "1"
+     },
+     "b"
+    ],
+    [
+     null,
+     "c"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: >-\n  x\n\n  y\n",
+  "value": {
+   "map": [
+    [
+     "a",
+     "x\ny"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "",
+  "value": null
+ },
+ {
+  "yaml": "~",
+  "value": null
+ },
+ {
+  "yaml": "null",
+  "value": null
+ },
+ {
+  "yaml": "Null",
+  "value": null
+ },
+ {
+  "yaml": "NULL",
+  "value": null
+ },
+ {
+  "yaml": "nul",
+  "value": "nul"
+ },
+ {
+  "yaml": "true",
+  "value": true
+ },
+ {
+  "yaml": "True",
+  "value": true
+ },
+ {
+  "yaml": "TRUE",
+  "value": true
+ },
+ {
+  "yaml": "false",
+  "value": false
+ },
+ {
+  "yaml": "yes",
+  "value": true
+ },
+ {
+  "yaml": "Yes",
+  "value": true
+ },
+ {
+  "yaml": "YES",
+  "value": true
+ },
+ {
+  "yaml": "no",
+  "value": false
+ },
+ {
+  "yaml": "No",
+  "value": false
+ },
+ {
+  "yaml": "NO",
+  "value": false
+ },
+ {
+  "yaml": "on",
+  "value": true
+ },
+ {
+  "yaml": "On",
+  "value": true
+ },
+ {
+  "yaml": "ON",
+  "value": true
+ },
+ {
+  "yaml": "off",
+  "value": false
+ },
+ {
+  "yaml": "Off",
+  "value": false
+ },
+ {
+  "yaml": "OFF",
+  "value": false
+ },
+ {
+  "yaml": "y",
+  "value": "y"
+ },
+ {
+  "yaml": "n",
+  "value": "n"
+ },
+ {
+  "yaml": "Y",
+  "value": "Y"
+ },
+ {
+  "yaml": "tRue",
+  "value": "tRue"
+ },
+ {
+  "yaml": "0",
+  "value": {
+   "int": "0"
+  }
+ },
+ {
+  "yaml": "1",
+  "value": {
+   "int": "1"
+  }
+ },
+ {
+  "yaml": "-1",
+  "value": {
+   "int": "-1"
+  }
+ },
+ {
+  "yaml": "+5",
+  "value": {
+   "int": "5"
+  }
+ },
+ {
+  "yaml": "010",
+  "value": {
+   "int": "8"
+  }
+ },
+ {
+  "yaml": "0o10",
+  "value": "0o10"
+ },
+ {
+  "yaml": "0x1F",
+  "value": {
+   "int": "31"
+  }
+ },
+ {
+  "yaml": "0b101",
+  "value": {
+   "int": "5"
+  }
+ },
+ {
+  "yaml": "1_000",
+  "value": {
+   "int": "1000"
+  }
+ },
+ {
+  "yaml": "08",
+  "value": "08"
+ },
+ {
+  "yaml": "1:30",
+  "value": {
+   "int": "90"
+  }
+ },
+ {
+  "yaml": "190:20:30",
+  "value": {
+   "int": "685230"
+  }
+ },
+ {
+  "yaml": "1.5",
+  "value": {
+   "float": "1.5"
+  }
+ },
+ {
+  "yaml": "-.5",
+  "value": "-.5"
+ },
+ {
+  "yaml": ".5",
+  "value": {
+   "float": "0.5"
+  }
+ },
+ {
+  "yaml": "1.",
+  "value": {
+   "float": "1.0"
+  }
+ },
+ {
+  "yaml": "1e3",
+  "value": "1e3"
+ },
+ {
+  "yaml": "1.0e+3",
+  "value": {
+   "float": "1000.0"
+  }
+ },
+ {
+  "yaml": "1.0e3",
+  "value": "1.0e3"
+ },
+ {
+  "yaml": ".inf",
+  "value": {
+   "float": "inf"
+  }
+ },
+ {
+  "yaml": "-.Inf",
+  "value": {
+   "float": "-inf"
+  }
+ },
+ {
+  "yaml": ".NaN",
+  "value": {
+   "float": "nan"
+  }
+ },
+ {
+  "yaml": "1,000",
+  "value": "1,000"
+ },
+ {
+  "yaml": "2026-12-22",
+  "value": {
+   "other": "date"
+  }
+ },
+ {
+  "yaml": "2026-12-22T10:00:00Z",
+  "value": {
+   "other": "datetime"
+  }
+ },
+ {
+  "yaml": "<<",
+  "error": true
+ },
+ {
+  "yaml": "=",
+  "error": true
+ },
+ {
+  "yaml": "abc",
+  "value": "abc"
+ },
+ {
+  "yaml": "a b",
+  "value": "a b"
+ },
+ {
+  "yaml": "a: b",
+  "value": {
+   "map": [
+    [
+     "a",
+     "b"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "- a",
+  "value": [
+   "a"
+  ]
+ },
+ {
+  "yaml": "[a, b]",
+  "value": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "yaml": "{a: 1}",
+  "value": {
+   "map": [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "'it''s'",
+  "value": "it's"
+ },
+ {
+  "yaml": "\"a\\tb\"",
+  "value": "a\tb"
+ },
+ {
+  "yaml": "\"\\u00e9 \\x41 \\U0001F600\"",
+  "value": "é A 😀"
+ },
+ {
+  "yaml": "\"\\ud83d\\ude00\"",
+  "value": "😀"
+ },
+ {
+  "yaml": "a # comment",
+  "value": "a"
+ },
+ {
+  "yaml": "a#b",
+  "value": "a#b"
+ },
+ {
+  "yaml": "'a # b'",
+  "value": "a # b"
+ },
+ {
+  "yaml": "|\n  l1\n  l2",
+  "value": "l1\nl2"
+ },
+ {
+  "yaml": ">\n  l1\n  l2",
+  "value": "l1 l2"
+ },
+ {
+  "yaml": "|-\n  x",
+  "value": "x"
+ },
+ {
+  "yaml": "!!str 1",
+  "value": "1"
+ },
+ {
+  "yaml": "!!int '7'",
+  "value": {
+   "int": "7"
+  }
+ },
+ {
+  "yaml": "&a x",
+  "value": "x"
+ },
+ {
+  "yaml": "é 中 🚀",
+  "value": "é 中 🚀"
+ },
+ {
+  "yaml": "http://x:1/y",
+  "value": "http://x:1/y"
+ },
+ {
+  "yaml": "@x",
+  "error": true
+ },
+ {
+  "yaml": "`x",
+  "error": true
+ },
+ {
+  "yaml": "%x",
+  "error": true
+ },
+ {
+  "yaml": "a\tb",
+  "error": true
+ },
+ {
+  "yaml": "[",
+  "error": true
+ },
+ {
+  "yaml": "{",
+  "error": true
+ },
+ {
+  "yaml": "'x",
+  "error": true
+ },
+ {
+  "yaml": "\"x",
+  "error": true
+ },
+ {
+  "yaml": "? a",
+  "value": {
+   "map": [
+    [
+     "a",
+     null
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "- - 1",
+  "value": [
+   [
+    {
+     "int": "1"
+    }
+   ]
+  ]
+ },
+ {
+  "yaml": "*missing",
+  "error": true
+ },
+ {
+  "yaml": "a:\n- 1\nb:\n  c: [d, 'e', \"f\"]",
+  "value": {
+   "map": [
+    [
+     "a",
+     [
+      {
+       "int": "1"
+      }
+     ]
+    ],
+    [
+     "b",
+     {
+      "map": [
+       [
+        "c",
+        [
+         "d",
+         "e",
+         "f"
+        ]
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: 1\na: 2",
+  "value": {
+   "map": [
+    [
+     "a",
+     {
+      "int": "2"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: &x [1]\nb: *x",
+  "value": {
+   "map": [
+    [
+     "a",
+     [
+      {
+       "int": "1"
+      }
+     ]
+    ],
+    [
+     "b",
+     [
+      {
+       "int": "1"
+      }
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "base: &b {a: 1, c: 3}\nm:\n  <<: *b\n  c: 2",
+  "value": {
+   "map": [
+    [
+     "base",
+     {
+      "map": [
+       [
+        "a",
+        {
+         "int": "1"
+        }
+       ],
+       [
+        "c",
+        {
+         "int": "3"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "m",
+     {
+      "map": [
+       [
+        "a",
+        {
+         "int": "1"
+        }
+       ],
+       [
+        "c",
+        {
+         "int": "2"
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "---\na: 1\n",
+  "value": {
+   "map": [
+    [
+     "a",
+     {
+      "int": "1"
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: 1\n---\nb: 2\n",
+  "error": true
+ },
+ {
+  "yaml": "a:\r\n  b: 1\r\n",
+  "value": {
+   "map": [
+    [
+     "a",
+     {
+      "map": [
+       [
+        "b",
+        {
+         "int": "1"
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "\ta: 1",
+  "error": true
+ },
+ {
+  "yaml": "a: 1\n  b: 2",
+  "error": true
+ },
+ {
+  "yaml": "key:    \nother: x",
+  "value": {
+   "map": [
+    [
+     "key",
+     null
+    ],
+    [
+     "other",
+     "x"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "1: a\ntrue: b\nnull: c",
+  "value": {
+   "map": [
+    [
+     {
+      "int": "1"
+     },
+     "b"
+    ],
+    [
+     null,
+     "c"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "a: >-\n  x\n\n  y\n",
+  "value": {
+   "map": [
+    [
+     "a",
+     "x\ny"
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "# Featuresmith project config. Copy to <project>/.featuresmith/config.yml (/featuresmith:init does this for you).\n# Relative paths in product_doc, runtime_guide, design_authority and project_instructions are\n# read against repo_root. repo_root itself is read against the project directory.\n\nproject_name: Example             # Required. Shown in agent prompts.\n\nrepo_root: .                      # The code repository, relative to the project directory.\n\nproject_instructions:             # Files every role reads first, when they exist.\n  - AGENTS.md\n  - CLAUDE.md\n\nproduct_doc: null                 # Optional path: product scope and rules. Null = none.\nruntime_guide: null               # Optional path: how to run, test and seed the app locally. Null = none.\ndesign_authority: null            # Optional path or URL: UI spec or design lab. Setting it turns on the\n                                  # design rules and the design_conformance review lens.\nreference_products: []            # Optional product names for behavior research only.\n                                  # Agents never copy their code, text or assets.\n\nstage: pre_production             # pre_production | production.\n                                  # pre_production means no backward-compatibility work.\n\ngit:\n  branch_prefix: build/           # The finished branch per workitem, e.g. build/<workitem-id>.\n  work_branch_prefix: work/       # Temporary working branch prefix.\n  commit_name: null               # Commit author name for agent commits. Null = use git config.\n  commit_email: null              # Commit author email. Null = use git config.\n                                  # Both must be set for the git_identity rules to apply.\n\nauto_trust: true                  # true = mark this git root as trusted in ~/.claude.json, so background sessions\n                                  # get their permissions. false = only you do that, in Claude Code's dialog.\n\ncommit_specs: true                # true = the spec writer commits specs and the planner commits plans.\n\ntools:\n  serena: false                   # true = add the Serena MCP server to the rendered .mcp.json files.\n  serena_url: null                # Serena MCP URL. Needed when serena is true.\n  playwright: auto                # auto | true | false. auto = on when npx exists.\n\nmode: saver                       # saver (default) = cost saving: every Opus role at medium effort.\n                                  # deep = high intelligence: high effort on reviews, validation and advisors. The tables are in templates/modes.yml.\nmodels: {}                        # Optional per-role model overrides on top of the mode,\n                                  # e.g. {implementation_engineer: sonnet, spec-writer: opus}.\nefforts: {}                       # Optional per-role effort overrides (low | medium | high | xhigh | max),\n                                  # e.g. {build: medium}. Keys are subagent roles, or lead, spec, build.\n\nlead:                             # The agent you talk to.\n  autonomy: technical             # technical = the agent decides technical and process questions;\n                                  #   product, safety and data questions go to you.\n                                  # none = every decision goes to you.\n  usage_threshold: 75             # Percent of the 5-hour usage window. At this level the usage watcher\n                                  # pauses the lowest-priority running session.\n\nclaude_projects_root: null        # Where Claude Code keeps transcripts.\n                                  # Null = $CLAUDE_CONFIG_DIR/projects, else ~/.claude/projects.\ncontext_window_tokens: null       # Null = 200000 for a subagent, 1000000 when its model id says [1m]\n                                  # or its usage already passed 200000.\n",
+  "value": {
+   "map": [
+    [
+     "project_name",
+     "Example"
+    ],
+    [
+     "repo_root",
+     "."
+    ],
+    [
+     "project_instructions",
+     [
+      "AGENTS.md",
+      "CLAUDE.md"
+     ]
+    ],
+    [
+     "product_doc",
+     null
+    ],
+    [
+     "runtime_guide",
+     null
+    ],
+    [
+     "design_authority",
+     null
+    ],
+    [
+     "reference_products",
+     []
+    ],
+    [
+     "stage",
+     "pre_production"
+    ],
+    [
+     "git",
+     {
+      "map": [
+       [
+        "branch_prefix",
+        "build/"
+       ],
+       [
+        "work_branch_prefix",
+        "work/"
+       ],
+       [
+        "commit_name",
+        null
+       ],
+       [
+        "commit_email",
+        null
+       ]
+      ]
+     }
+    ],
+    [
+     "auto_trust",
+     true
+    ],
+    [
+     "commit_specs",
+     true
+    ],
+    [
+     "tools",
+     {
+      "map": [
+       [
+        "serena",
+        false
+       ],
+       [
+        "serena_url",
+        null
+       ],
+       [
+        "playwright",
+        "auto"
+       ]
+      ]
+     }
+    ],
+    [
+     "mode",
+     "saver"
+    ],
+    [
+     "models",
+     {
+      "map": []
+     }
+    ],
+    [
+     "efforts",
+     {
+      "map": []
+     }
+    ],
+    [
+     "lead",
+     {
+      "map": [
+       [
+        "autonomy",
+        "technical"
+       ],
+       [
+        "usage_threshold",
+        {
+         "int": "75"
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "claude_projects_root",
+     null
+    ],
+    [
+     "context_window_tokens",
+     null
+    ]
+   ]
+  }
+ },
+ {
+  "yaml": "# Model and effort for every Featuresmith agent, per mode.\n# `mode` in .featuresmith/config.yml picks a column; `models:` and `efforts:` override single roles.\n# saver (default): every Opus role at medium effort. deep: the original setup, with high effort on reviews and advisors.\ndeep:\n  lead: {model: opus, effort: medium}\n  spec: {model: opus, effort: medium}\n  build: {model: opus, effort: medium}\n  scout: {model: sonnet, effort: medium}\n  researcher: {model: sonnet, effort: high}\n  assignment-engineer: {model: opus, effort: medium}\n  assignment-reviewer: {model: opus, effort: medium}\n  spec-writer: {model: opus, effort: medium}\n  spec-reviewer: {model: opus, effort: high}\n  general_advisor: {model: opus, effort: high}\n  reconciliation_advisor: {model: opus, effort: high}\n  planner: {model: opus, effort: medium}\n  plan_reviewer: {model: opus, effort: high}\n  implementation_engineer: {model: sonnet, effort: high}\n  implementation_reviewer: {model: opus, effort: high}\n  independent_final_validator: {model: opus, effort: high}\n  investigator: {model: opus, effort: high}\nsaver:\n  lead: {model: opus, effort: medium}\n  spec: {model: opus, effort: medium}\n  build: {model: opus, effort: medium}\n  scout: {model: sonnet, effort: medium}\n  researcher: {model: sonnet, effort: high}\n  assignment-engineer: {model: opus, effort: medium}\n  assignment-reviewer: {model: opus, effort: medium}\n  spec-writer: {model: opus, effort: medium}\n  spec-reviewer: {model: opus, effort: medium}\n  general_advisor: {model: opus, effort: medium}\n  reconciliation_advisor: {model: opus, effort: medium}\n  planner: {model: opus, effort: medium}\n  plan_reviewer: {model: opus, effort: medium}\n  implementation_engineer: {model: sonnet, effort: high}\n  implementation_reviewer: {model: opus, effort: medium}\n  independent_final_validator: {model: opus, effort: medium}\n  investigator: {model: opus, effort: medium}\n",
+  "value": {
+   "map": [
+    [
+     "deep",
+     {
+      "map": [
+       [
+        "lead",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "spec",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "build",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "scout",
+        {
+         "map": [
+          [
+           "model",
+           "sonnet"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "researcher",
+        {
+         "map": [
+          [
+           "model",
+           "sonnet"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "assignment-engineer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "assignment-reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "spec-writer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "spec-reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "general_advisor",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "reconciliation_advisor",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "planner",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "plan_reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "implementation_engineer",
+        {
+         "map": [
+          [
+           "model",
+           "sonnet"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "implementation_reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "independent_final_validator",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "investigator",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ],
+    [
+     "saver",
+     {
+      "map": [
+       [
+        "lead",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "spec",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "build",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "scout",
+        {
+         "map": [
+          [
+           "model",
+           "sonnet"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "researcher",
+        {
+         "map": [
+          [
+           "model",
+           "sonnet"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "assignment-engineer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "assignment-reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "spec-writer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "spec-reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "general_advisor",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "reconciliation_advisor",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "planner",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "plan_reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "implementation_engineer",
+        {
+         "map": [
+          [
+           "model",
+           "sonnet"
+          ],
+          [
+           "effort",
+           "high"
+          ]
+         ]
+        }
+       ],
+       [
+        "implementation_reviewer",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "independent_final_validator",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ],
+       [
+        "investigator",
+        {
+         "map": [
+          [
+           "model",
+           "opus"
+          ],
+          [
+           "effort",
+           "medium"
+          ]
+         ]
+        }
+       ]
+      ]
+     }
+    ]
+   ]
+  }
+ }
+]

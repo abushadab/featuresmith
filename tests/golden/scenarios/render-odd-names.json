@@ -1,0 +1,57 @@
+{
+ "project": "pro ject's \"dir\" é",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: \"Zoë's \\\"Quoted\\\" App 🚀 \\\\ $HOME `x` 100% — 中文\"\nrepo_root: \"my code é\"\nproject_instructions: [\"AGENTS.md\", \"read me ü.md\"]\nproduct_doc: \"docs/the product \\\"v2\\\".md\"\nruntime_guide: docs/runtime.md\ndesign_authority: docs/lab é\nreference_products: [\"Nöt\\\"ion\"]\ngit:\n  commit_name: \"O'Brien \\\"Bob\\\" Ünsal\"\n  commit_email: \"o'brien@exämple.com\"\ntools:\n  playwright: false\n"
+  },
+  {
+   "write": "<PROJECT>/my code é/AGENTS.md",
+   "content": "a\n"
+  },
+  {
+   "write": "<PROJECT>/my code é/read me ü.md",
+   "content": "a\n"
+  },
+  {
+   "write": "<PROJECT>/my code é/docs/the product \"v2\".md",
+   "content": "a\n"
+  },
+  {
+   "write": "<PROJECT>/my code é/docs/runtime.md",
+   "content": "a\n"
+  },
+  {
+   "write": "<PROJECT>/my code é/docs/lab é/index.html",
+   "content": "a\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>",
+    "--check"
+   ]
+  },
+  {
+   "dump_tree": "odd-names"
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: Example\ntools:\n  playwright: false\nclaude_executable: <ROOT>/bin/claude\nclaude_projects_root: <ROOT>/claude/projects\n"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"implementation-engineer\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"Plan_Reviewer\", \"prompt\": \"Workitem_ID : `wi-1`\\n  task id: `T-2`\\nNickname: Ann Lee  \\n\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "spec",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"general_advisor\", \"prompt\": \"specflow id: f-1\\nTask ID: T-1\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "spec",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"spec-writer\", \"prompt\": \"read /a/b/specflows/f-9/assignments/T-9/spec-writer-assignment-r1.md\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"Explore\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Bash\", \"tool_input\": {\"subagent_type\": \"implementation-engineer\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "lead",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"implementation-engineer\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"implementation-engineer\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"implementation-engineer\", \"prompt\": \"do it\"}, \"tool_response\": {\"agentId\": \"abc\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"implementation-engineer\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {\"agentId\": \"bad id\"}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "not json"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "[1]"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {}}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"extra-role\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {\"agentId\": \"x1\"}}"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/agents/build/roles.json",
+   "content": "{\"extra-role\": \"Extra-Role\"}"
+  },
+  {
+   "cli": [
+    "hook",
+    "register-subagent",
+    "--agent",
+    "build",
+    "--project",
+    "<PROJECT>"
+   ],
+   "stdin": "{\"tool_name\": \"Agent\", \"tool_input\": {\"subagent_type\": \"extra-role\", \"prompt\": \"workitem_id: wi-1\\nTask ID: T-1\\n\"}, \"tool_response\": {\"agentId\": \"x2\"}}"
+  },
+  {
+   "dump": "state"
+  }
+ ]
+}

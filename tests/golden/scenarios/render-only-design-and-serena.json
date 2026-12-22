@@ -1,0 +1,41 @@
+{
+ "project": "project",
+ "steps": [
+  {
+   "git_init": "<PROJECT>"
+  },
+  {
+   "write": "<PROJECT>/.featuresmith/config.yml",
+   "content": "project_name: D\ndesign_authority: ui.md\ntools:\n  playwright: false\n  serena: yes\n  serena_url: \"http://h/é\"\n"
+  },
+  {
+   "write": "<PROJECT>/ui.md",
+   "content": "x\n"
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>"
+   ]
+  },
+  {
+   "cli": [
+    "render",
+    "--project",
+    "<PROJECT>",
+    "--check"
+   ]
+  },
+  {
+   "dump_tree": "only-design-and-serena"
+  }
+ ]
+}
