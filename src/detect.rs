@@ -62,8 +62,6 @@ pub struct Detected {
     pub design_authority: Option<String>,
     /// `None` when the repository does not clearly show one.
     pub stage: Option<&'static str>,
-    pub commit_name: Option<String>,
-    pub commit_email: Option<String>,
 }
 
 fn git(dir: &Path, args: &[&str]) -> Option<String> {
@@ -136,7 +134,5 @@ pub fn detect(root: &Path) -> Detected {
         runtime_guide: existing(&RUNTIME_GUIDES),
         design_authority: existing(&DESIGN_SPECS),
         stage: stage(root),
-        commit_name: git(root, &["config", "user.name"]),
-        commit_email: git(root, &["config", "user.email"]),
     }
 }

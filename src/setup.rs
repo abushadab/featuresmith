@@ -78,16 +78,6 @@ pub fn config_text(detected: &Detected, stage: &str) -> Result<String> {
         &optional(&detected.design_authority),
     );
     set_value(&mut lines, "stage", stage);
-    set_value(
-        &mut lines,
-        "  commit_name",
-        &optional(&detected.commit_name),
-    );
-    set_value(
-        &mut lines,
-        "  commit_email",
-        &optional(&detected.commit_email),
-    );
     Ok(lines.join("\n") + "\n")
 }
 

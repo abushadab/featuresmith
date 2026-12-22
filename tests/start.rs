@@ -412,3 +412,66 @@ fn an_existing_config_is_shown_and_kept() {
     );
     assert_eq!(starts(&sandbox), 1);
 }
+
+#[test]
+fn a_missing_git_identity_is_named_with_the_commands() {
+    let sandbox = project("no-identity", "project");
+    let done = featuresmith(&sandbox, &["--yes"]);
+    let out = text(&done.stdout);
+    for expected in [
+        "[warn] git identity: not set",
+        "git config --global user.name",
+        "git config --global user.email",
+    ] {
+        assert!(out.contains(expected), "{expected:?} not in {out}");
+    }
+
+    write(
+        &sandbox.root.join("home/.gitconfig"),
+        "[user]\n\tname = Ada\n\temail = ada@example.test\n",
+    );
+    let out = text(&featuresmith(&sandbox, &["doctor"]).stdout);
+    assert!(!out.contains("git identity"), "{out}");
+}
+
+#[test]
+fn setup_does_not_write_the_identity_into_the_committed_config() {
+    let sandbox = project("identity-private", "project");
+    write(
+        &sandbox.root.join("home/.gitconfig"),
+        "[user]\n\tname = Ada\n\temail = ada@example.test\n",
+    );
+    assert!(featuresmith(&sandbox, &["--yes"]).status.success());
+    let written = fs::read_to_string(config(&sandbox)).expect("config");
+    assert!(
+        !written.contains("Ada") && !written.contains("ada@"),
+        "{written}"
+    );
+    assert!(written.contains("commit_name: null"), "{written}");
+}
+
+#[test]
+fn the_question_says_that_sessions_run_without_permission_prompts() {
+    let sandbox = deployed("ask-warning");
+    let (_, screen) = on_a_terminal(&sandbox, &["setup"], None, "n\n");
+    for expected in [
+        "permission prompts switched off",
+        "deny rules",
+        "no sandbox",
+        "code you trust",
+    ] {
+        assert!(screen.contains(expected), "{expected:?} not in {screen}");
+    }
+}
+
+#[test]
+fn no_after_edit_says_what_was_written() {
+    let sandbox = deployed("ask-edit-no");
+    let editor = sandbox.root.join("bin/editor");
+    executable(&editor, "#!/bin/sh\nexit 0\n");
+    let (code, screen) = on_a_terminal(&sandbox, &["setup"], Some("editor"), "e\nn\n");
+    assert_eq!(code, 1, "{screen}");
+    let expected = format!("{} was written; nothing else", config(&sandbox).display());
+    assert!(screen.contains(&expected), "{screen}");
+    assert!(!screen.contains("Nothing was changed."), "{screen}");
+}

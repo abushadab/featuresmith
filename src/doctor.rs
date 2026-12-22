@@ -145,6 +145,29 @@ fn git_repo(path: &Path) -> bool {
         .is_ok_and(|output| output.status.success())
 }
 
+/// The agents commit; without an identity git refuses.
+fn git_identity(config: &Config) -> Option<Check> {
+    if config.commit_name.is_some() && config.commit_email.is_some() {
+        return None;
+    }
+    let set = |key: &str| {
+        Command::new("git")
+            .arg("-C")
+            .arg(&config.repo_root)
+            .args(["config", key])
+            .output()
+            .is_ok_and(|out| out.status.success() && !out.stdout.trim_ascii().is_empty())
+    };
+    (!set("user.name") || !set("user.email")).then(|| {
+        check(
+            Status::Warn,
+            "git identity",
+            "not set, so the agents cannot commit; run `git config --global user.name \"Your Name\"` \
+             and `git config --global user.email \"you@example.com\"`",
+        )
+    })
+}
+
 fn config_checks(config: &Config, checks: &mut Vec<Check>) {
     checks.push(check(
         Status::Ok,
@@ -294,6 +317,7 @@ pub fn run(project_dir: &Path, templates: Option<&Path>) -> Vec<Check> {
         }
     };
     config_checks(&config, &mut checks);
+    checks.extend(git_identity(&config));
     checks.push(workspace_trust(&config));
     checks.push(usage_token());
     rendered_checks(&config, templates, &mut checks);

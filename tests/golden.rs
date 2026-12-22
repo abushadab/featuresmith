@@ -289,7 +289,8 @@ impl Run {
         let done = self.sandbox.run_with(&args, &stdin);
         let (mut out, mut err) = (text(&done.stdout), text(&done.stderr));
         if written[0] == "doctor" {
-            let own = regex(r"^\[ *(ok|warn|FAIL)\] (python|uv|uvx|featuresmith)(:|$)");
+            let own =
+                regex(r"^\[ *(ok|warn|FAIL)\] (python|uv|uvx|featuresmith|git identity)(:|$)");
             let count = regex(r"^\d+ problem\(s\)$");
             let kept: Vec<String> = out
                 .lines()
