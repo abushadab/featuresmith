@@ -18,8 +18,15 @@ fn release(sandbox: &Sandbox, content: &[u8], checked: &[u8]) {
     let folder = sandbox.root.join("release");
     fs::create_dir_all(&folder).expect("folder");
     fs::write(folder.join(&name), content).expect("write");
-    let sum: String = digest(&SHA256, checked).as_ref().iter().map(|b| format!("{b:02x}")).collect();
-    write(&folder.join(format!("{name}.sha256")), &format!("{sum}  {name}\n"));
+    let sum: String = digest(&SHA256, checked)
+        .as_ref()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
+    write(
+        &folder.join(format!("{name}.sha256")),
+        &format!("{sum}  {name}\n"),
+    );
 }
 
 fn install(sandbox: &Sandbox, path: &str) -> Output {
@@ -51,17 +58,32 @@ fn it_installs_the_checked_program_and_says_when_path_lacks_the_folder() {
         installed.display()
     );
     assert!(out.starts_with(&first), "{out}");
-    assert!(out.contains("is not on your PATH") && out.contains("export PATH="), "{out}");
+    assert!(
+        out.contains("is not on your PATH") && out.contains("export PATH="),
+        "{out}"
+    );
     assert!(fs::read(&installed).expect("read") == program);
-    assert_eq!(fs::read_dir(installed.parent().expect("parent")).expect("folder").count(), 1);
+    assert_eq!(
+        fs::read_dir(installed.parent().expect("parent"))
+            .expect("folder")
+            .count(),
+        1
+    );
 
-    let with = format!("{}:{}/home/.local/bin", sandbox.path_variable(), sandbox.root.display());
+    let with = format!(
+        "{}:{}/home/.local/bin",
+        sandbox.path_variable(),
+        sandbox.root.display()
+    );
     let again = install(&sandbox, &with);
     assert!(text(&again.stdout).ends_with("Now run `featuresmith` in your project.\n"));
     // No temporary folder is left behind.
     let left = fs::read_dir(&sandbox.root)
         .expect("root")
-        .filter(|e| e.as_ref().is_ok_and(|e| e.file_name().to_string_lossy().starts_with("featuresmith.")))
+        .filter(|e| {
+            e.as_ref()
+                .is_ok_and(|e| e.file_name().to_string_lossy().starts_with("featuresmith."))
+        })
         .count();
     assert_eq!(left, 0);
 }
@@ -72,13 +94,26 @@ fn a_download_that_does_not_check_out_installs_nothing() {
     let refused = |message: &str| {
         let done = install(&sandbox, &sandbox.path_variable());
         assert_eq!(done.status.code(), Some(1));
-        assert!(text(&done.stderr).contains(message), "{}", text(&done.stderr));
+        assert!(
+            text(&done.stderr).contains(message),
+            "{}",
+            text(&done.stderr)
+        );
         assert!(!sandbox.root.join("home/.local/bin/featuresmith").exists());
     };
     refused("cannot read");
-    release(&sandbox, b"#!/bin/sh\necho featuresmith 9\n", b"something else");
+    release(
+        &sandbox,
+        b"#!/bin/sh\necho featuresmith 9\n",
+        b"something else",
+    );
     refused("does not match");
     release(&sandbox, b"#!/bin/sh\nexit 1\n", b"#!/bin/sh\nexit 1\n");
     refused("does not run");
-    assert_eq!(fs::read_dir(sandbox.root.join("home/.local/bin")).expect("folder").count(), 0);
+    assert_eq!(
+        fs::read_dir(sandbox.root.join("home/.local/bin"))
+            .expect("folder")
+            .count(),
+        0
+    );
 }
