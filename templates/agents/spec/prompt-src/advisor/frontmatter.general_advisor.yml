@@ -1,0 +1,6 @@
+name: general_advisor
+description: "The spec agent's independent advisor for one caller-visible product, authority, or trust decision, or one foundational architecture comparison the spec agent expressly routes, before specification; returns a complete non-binding recommendation."
+model: opus
+effort: high
+omitClaudeMd: true
+tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__trellis__get_advisor_assignment, mcp__trellis__append_chat{{if:serena}}, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations{{/if}}

@@ -23,12 +23,12 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config.project_name, "Example")
         self.assertEqual(config.repo_root, project)
         self.assertEqual(config.stage, "pre_production")
-        self.assertEqual(config.git.branch_prefix, "ben/")
+        self.assertEqual(config.git.branch_prefix, "build/")
         self.assertEqual(config.git.work_branch_prefix, "work/")
         self.assertTrue(config.commit_specs)
         self.assertEqual(config.tools.playwright, "auto")
-        self.assertEqual(config.sunny.usage_threshold, 75)
-        self.assertEqual(config.sunny.autonomy, "technical")
+        self.assertEqual(config.lead.usage_threshold, 75)
+        self.assertEqual(config.lead.autonomy, "technical")
         self.assertIsNone(config.context_window_tokens)
         self.assertEqual(config.unknown_keys, ())
 
@@ -46,8 +46,8 @@ class ConfigTests(unittest.TestCase):
         for data, message in (
             ({"stage": "beta"}, "stage"),
             ({"tools": {"playwright": "sometimes"}}, "playwright"),
-            ({"sunny": {"autonomy": "full"}}, "autonomy"),
-            ({"sunny": {"usage_threshold": 0}}, "usage_threshold"),
+            ({"lead": {"autonomy": "full"}}, "autonomy"),
+            ({"lead": {"usage_threshold": 0}}, "usage_threshold"),
             ({"project_instructions": "AGENTS.md"}, "project_instructions"),
             ({"git": {"branch_prefix": ""}}, "branch_prefix"),
             ({"context_window_tokens": 5}, "context_window_tokens"),
@@ -119,9 +119,9 @@ class ConfigTests(unittest.TestCase):
         self.assertIn("claude", str(settings.projects_root).lower())
 
     def test_gitignore_text_matches_the_design(self) -> None:
-        for line in ("agents/", "**/settings.local.json", "state/**", "!state/iris/specflows/*/specs/**"):
+        for line in ("agents/", "**/settings.local.json", "state/**", "!state/spec/specflows/*/specs/**"):
             self.assertIn(line, GITIGNORE_TEXT)
-        self.assertIn("!state/ben/workitems/*/plans/**", GITIGNORE_TEXT)
+        self.assertIn("!state/build/workitems/*/plans/**", GITIGNORE_TEXT)
 
 
 if __name__ == "__main__":

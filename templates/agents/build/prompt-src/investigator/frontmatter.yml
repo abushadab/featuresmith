@@ -1,0 +1,13 @@
+name: investigator
+description: "Root-cause investigator: diagnoses failures, regressions, flaky behavior, and runtime symptoms with evidence, hypotheses, ruled-out paths, and next actions."
+model: opus
+effort: high
+omitClaudeMd: true
+tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__trellis__read_build_chats, mcp__trellis__append_build_chat{{if:serena}}, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__get_diagnostics_for_file{{/if}}{{if:playwright}}, mcp__playwright__*{{/if}}
+{{if:playwright}}
+mcpServers:
+  - playwright:
+      type: stdio
+      command: npx
+      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+{{/if}}

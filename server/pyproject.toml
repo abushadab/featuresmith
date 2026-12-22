@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "trellis-mcp"
 version = "0.2.0"
-description = "Trellis: MCP servers, prompt renderer and hooks for the Sunny/Iris/Ben agent workflow"
+description = "Trellis: MCP servers, prompt renderer and hooks for the lead/spec/build agent workflow"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

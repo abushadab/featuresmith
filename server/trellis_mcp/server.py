@@ -8,19 +8,19 @@ from . import settings as settings_module
 from .tools import AGENTS, register_tools
 
 AGENT_INSTRUCTIONS = {
-    "ben": (
-        "Manage Ben workitem chats, write planner, implementation engineer and "
-        "investigator assignments, hand finished work to Iris, and check native "
+    "build": (
+        "Manage build workitem chats, write planner, implementation engineer and "
+        "investigator assignments, hand finished work to the spec agent, and check native "
         "subagent context for {project}."
     ),
-    "sunny": (
-        "Manage Sunny intent chats, write discovery, intent-writer and review "
-        "assignments, hand approved intents to Iris, and check Claude subagent "
+    "lead": (
+        "Manage lead intent chats, write discovery, intent-writer and review "
+        "assignments, hand approved intents to the spec agent, and check Claude subagent "
         "context for {project}."
     ),
-    "iris": (
-        "Manage Iris specflow chats and assignments, hand reviewed single specs to "
-        "Ben, and check Claude subagent context for {project}."
+    "spec": (
+        "Manage specflow chats and assignments, hand reviewed single specs to "
+        "the build agent, and check Claude subagent context for {project}."
     ),
 }
 

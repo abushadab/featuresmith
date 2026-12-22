@@ -18,7 +18,7 @@ class AgentContextTests(ProjectTestCase):
     context_window_tokens = 1_000_000
 
     def _write_transcript(self, records: list[dict[str, object]], *, partial_tail: bool = False) -> Path:
-        subagents = self.projects_root / "-work-project-agents-ben" / "session-1" / "subagents"
+        subagents = self.projects_root / "-work-project-agents-build" / "session-1" / "subagents"
         subagents.mkdir(parents=True, exist_ok=True)
         path = subagents / f"agent-{self.AGENT_ID}.jsonl"
         body = "".join(f"{json.dumps(record)}\n" for record in records)

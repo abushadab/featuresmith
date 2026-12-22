@@ -16,7 +16,7 @@ def _project(value: str) -> Path:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="trellis", description="Trellis: the Sunny, Iris and Ben agent workflow."
+        prog="trellis", description="Trellis: the lead, spec and build agent workflow."
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -44,7 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     trust.add_argument("--project", type=_project, default=Path.cwd())
 
-    wait = sub.add_parser("wait", help="exit when a Sunny session finishes its turn")
+    wait = sub.add_parser("wait", help="exit when a session finishes its turn")
     wait.add_argument("--project", type=_project, default=Path.cwd())
     wait.add_argument(
         "--session", action="append", default=[], help="session id (repeatable); default: any running"
@@ -64,7 +64,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--threshold",
         type=int,
         default=None,
-        help="percent of the 5-hour window (default: sunny.usage_threshold)",
+        help="percent of the 5-hour window (default: lead.usage_threshold)",
     )
     watch.add_argument("--interval", type=float, default=300.0, help="seconds between usage checks")
     watch.add_argument("--usage-url", help=argparse.SUPPRESS)  # test seam: replaces the endpoint
@@ -193,7 +193,7 @@ def _watch_usage(args: argparse.Namespace) -> int:
     except ConfigError as exc:
         print(f"trellis watch-usage: {exc}", file=sys.stderr)
         return 2
-    threshold = args.threshold if args.threshold is not None else config.sunny.usage_threshold
+    threshold = args.threshold if args.threshold is not None else config.lead.usage_threshold
     if not 1 <= threshold <= 100:
         print("trellis watch-usage: --threshold must be from 1 to 100", file=sys.stderr)
         return 2

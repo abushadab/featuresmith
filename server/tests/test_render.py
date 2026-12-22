@@ -97,7 +97,7 @@ class ValueTests(unittest.TestCase):
         text = (
             "{{config:project_name}}|{{config:reference_products}}|{{config:product_doc}}|"
             "{{path:project_dir}}|{{path:repo_root}}|{{path:plugin_root}}|{{path:handoff_chat}}|"
-            "{{path:agent_root:ben}}|{{path:guidance:iris}}|{{path:specflows_root}}"
+            "{{path:agent_root:build}}|{{path:guidance:spec}}|{{path:specflows_root}}"
         )
         out = render_text(text, self.ctx, "t").split("|")
         self.assertEqual(out[0:2], ["Example", "A, B"])
@@ -105,9 +105,9 @@ class ValueTests(unittest.TestCase):
         self.assertEqual(out[3], str(self.project))
         self.assertEqual(out[5], str(self.root / "plugin"))
         self.assertTrue(out[6].endswith(".trellis/state/handoffs/chat.md"))
-        self.assertTrue(out[7].endswith(".trellis/agents/ben"))
-        self.assertTrue(out[8].endswith(".trellis/agents/iris/guidance"))
-        self.assertTrue(out[9].endswith(".trellis/state/iris/specflows"))
+        self.assertTrue(out[7].endswith(".trellis/agents/build"))
+        self.assertTrue(out[8].endswith(".trellis/agents/spec/guidance"))
+        self.assertTrue(out[9].endswith(".trellis/state/spec/specflows"))
         self.assertTrue(all(part.startswith("/") for part in out[3:]))
 
     def test_unknown_or_unset_values_are_errors(self) -> None:
@@ -144,7 +144,7 @@ class FixtureRenderTests(unittest.TestCase):
         self.plugin = self.root / "plugin"
         self.templates = write_templates(self.plugin)
         self.project = write_project(self.root, self.CONFIG, docs=True)
-        self.out = self.project / ".trellis" / "agents" / "ben"
+        self.out = self.project / ".trellis" / "agents" / "build"
 
     def render(self, **kwargs):
         return render_project(self.project, plugin_root=self.plugin, **kwargs)
@@ -153,16 +153,16 @@ class FixtureRenderTests(unittest.TestCase):
         report = self.render()
         self.assertTrue(report.written)
         main = (self.out / "CLAUDE.md").read_text()
-        self.assertIn("# Ben for Example", main)
+        self.assertIn("# Build agent for Example", main)
         self.assertIn(f"`{self.project}/.trellis/state`", main)
         self.assertIn("Pre-production: no compatibility work.", main)
         self.assertNotIn("Production: keep", main)
         self.assertIn("Write plainly for Example.", main)
-        self.assertIn("Branch prefix: ben/", main)
+        self.assertIn("Branch prefix: build/", main)
         self.assertIn("# Project Instructions", main)
         self.assertIn(str(self.project / "AGENTS.md"), main)
         self.assertIn("# Local Runtime Guide", main)
-        self.assertNotIn("# Product Document", main)  # not listed for ben
+        self.assertNotIn("# Product Document", main)  # not listed for build
 
         planner = (self.out / ".claude" / "agents" / "planner.md").read_text()
         self.assertTrue(planner.startswith("---\nname: planner\n"))
@@ -192,15 +192,15 @@ class FixtureRenderTests(unittest.TestCase):
         command = settings["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
         self.assertEqual(
             command,
-            f"uv run --quiet --project {self.plugin}/server trellis hook register-subagent --agent ben --project {self.project}",
+            f"uv run --quiet --project {self.plugin}/server trellis hook register-subagent --agent build --project {self.project}",
         )
         mcp = json.loads((self.out / ".mcp.json").read_text())
         args = mcp["mcpServers"]["trellis"]["args"]
-        self.assertEqual(args[4:], ["trellis", "serve", "--agent", "ben", "--project", str(self.project)])
+        self.assertEqual(args[4:], ["trellis", "serve", "--agent", "build", "--project", str(self.project)])
         self.assertEqual(args[:4], ["run", "--quiet", "--project", f"{self.plugin}/server"])
         self.assertEqual(mcp["mcpServers"]["serena"], {"type": "http", "url": "http://127.0.0.1:1/mcp"})
         roles = json.loads((self.out / "roles.json").read_text())
-        self.assertEqual(roles, {"general_advisor": "general_advisor"})  # not a default for ben
+        self.assertEqual(roles, {"general_advisor": "general_advisor"})  # not a default for build
         self.assertEqual((self.project / ".trellis" / ".gitignore").read_text()[:19], "# Managed by `trell")
 
     def test_additional_directories_include_a_separate_repo_root(self) -> None:
@@ -258,9 +258,9 @@ class FixtureRenderTests(unittest.TestCase):
         self.assertTrue(local.exists())  # user-owned files are never touched
 
     def test_required_shared_parts_are_enforced(self) -> None:
-        path = self.templates / "agents/ben/prompt-src/ben/02-shared.md"
+        path = self.templates / "agents/build/prompt-src/build/02-shared.md"
         path.write_text("nothing shared here\n")
-        with self.assertRaisesRegex(RenderError, "Missing required shared parts in ben: writing"):
+        with self.assertRaisesRegex(RenderError, "Missing required shared parts in build: writing"):
             self.render()
 
     def test_a_shared_part_in_a_dead_branch_still_counts_as_included(self) -> None:
@@ -273,7 +273,7 @@ class FixtureRenderTests(unittest.TestCase):
         self.assertNotIn("Use Serena first.", planner)
 
     def test_duplicate_unknown_and_misnumbered_parts_are_errors(self) -> None:
-        planner = self.templates / "agents/ben/prompt-src/planner/01-role.md"
+        planner = self.templates / "agents/build/prompt-src/planner/01-role.md"
         original = planner.read_text()
         planner.write_text(original + "\n{{shared:writing}}\n")
         with self.assertRaisesRegex(RenderError, "more than once"):
@@ -287,7 +287,7 @@ class FixtureRenderTests(unittest.TestCase):
             self.render()
 
     def test_manifest_problems_are_reported(self) -> None:
-        manifest = self.templates / "agents/ben/manifest.yml"
+        manifest = self.templates / "agents/build/manifest.yml"
         original = manifest.read_text()
         manifest.write_text(original + "surprise: 1\n")
         with self.assertRaisesRegex(RenderError, "unknown keys: surprise"):
@@ -300,15 +300,15 @@ class FixtureRenderTests(unittest.TestCase):
             self.render()
 
     def test_frontmatter_name_must_match_the_manifest_role(self) -> None:
-        fm = self.templates / "agents/ben/prompt-src/planner/frontmatter.yml"
+        fm = self.templates / "agents/build/prompt-src/planner/frontmatter.yml"
         fm.write_text(fm.read_text().replace("name: planner", "name: other"))
         with self.assertRaisesRegex(RenderError, "declares `name: other`"):
             self.render()
 
     def test_roles_unknown_to_the_hook_are_written_for_it(self) -> None:
-        manifest = self.templates / "agents/ben/manifest.yml"
+        manifest = self.templates / "agents/build/manifest.yml"
         manifest.write_text(manifest.read_text().replace("name: planner", "name: Planner-X"))
-        fm = self.templates / "agents/ben/prompt-src/planner/frontmatter.yml"
+        fm = self.templates / "agents/build/prompt-src/planner/frontmatter.yml"
         fm.write_text(fm.read_text().replace("name: planner", "name: Planner-X"))
         self.render()
         roles = json.loads((self.out / "roles.json").read_text())
@@ -331,11 +331,11 @@ class FixtureRenderTests(unittest.TestCase):
     def test_templates_override_and_agent_filter(self) -> None:
         elsewhere = self.root / "other-templates"
         shutil.copytree(self.templates, elsewhere)
-        (elsewhere / "agents/ben/guidance/rules.md").write_text("overridden\n")
-        render_project(self.project, plugin_root=self.plugin, templates_root=elsewhere, agents=["ben"])
+        (elsewhere / "agents/build/guidance/rules.md").write_text("overridden\n")
+        render_project(self.project, plugin_root=self.plugin, templates_root=elsewhere, agents=["build"])
         self.assertEqual((self.out / "guidance" / "rules.md").read_text(), "overridden\n")
-        with self.assertRaisesRegex(RenderError, "No templates for: iris"):
-            render_project(self.project, plugin_root=self.plugin, agents=["iris"])
+        with self.assertRaisesRegex(RenderError, "No templates for: spec"):
+            render_project(self.project, plugin_root=self.plugin, agents=["spec"])
 
     def test_gitignore_keeps_specs_and_plans_and_ignores_the_rest(self) -> None:
         if shutil.which("git") is None:
@@ -344,11 +344,11 @@ class FixtureRenderTests(unittest.TestCase):
         subprocess.run(["git", "init", "-q", str(self.project)], check=True)
         state = self.project / ".trellis" / "state"
         files = {
-            "iris/specflows/sf/specs/a-single-spec.md": False,
-            "iris/specflows/sf/chat.md": True,
-            "iris/specflows/sf/assignments/T/scout-assignment-r1.md": True,
-            "ben/workitems/wi/plans/plan.md": False,
-            "ben/workitems/wi/chat.md": True,
+            "spec/specflows/sf/specs/a-single-spec.md": False,
+            "spec/specflows/sf/chat.md": True,
+            "spec/specflows/sf/assignments/T/scout-assignment-r1.md": True,
+            "build/workitems/wi/plans/plan.md": False,
+            "build/workitems/wi/chat.md": True,
             "registry.sqlite3": True,
             "handoffs/chat.md": True,
         }
@@ -439,14 +439,14 @@ class RealTemplateTests(unittest.TestCase):
         names = {p.name for p in files}
         self.assertIn("design-conformance-lens.md", names)
         self.assertIn("browser-guide.md", names)
-        ben = project / ".trellis/agents/ben"
-        planner = (ben / ".claude/agents/planner.md").read_text()
+        build = project / ".trellis/agents/build"
+        planner = (build / ".claude/agents/planner.md").read_text()
         self.assertIn("model: sonnet", planner)
         self.assertIn("mcp__serena__", planner)
-        self.assertIn(str(project / "repo" / "RUNTIME.md"), (ben / "CLAUDE.md").read_text())
-        mcp = json.loads((ben / ".mcp.json").read_text())
+        self.assertIn(str(project / "repo" / "RUNTIME.md"), (build / "CLAUDE.md").read_text())
+        mcp = json.loads((build / ".mcp.json").read_text())
         self.assertIn("serena", mcp["mcpServers"])
-        settings = json.loads((ben / ".claude/settings.json").read_text())
+        settings = json.loads((build / ".claude/settings.json").read_text())
         command = settings["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
         self.assertIn(f"{REAL_PLUGIN_ROOT}/server", command)
         self.assertIn(f'--project "{project}"', command)
@@ -455,10 +455,10 @@ class RealTemplateTests(unittest.TestCase):
         project = self.render(self.OFF, docs=False)
         files = self.assert_clean(project)
         self.assertNotIn("design-conformance-lens.md", {p.name for p in files})
-        ben = project / ".trellis/agents/ben"
-        self.assertNotIn("mcp__serena__", (ben / ".claude/agents/planner.md").read_text())
-        self.assertNotIn("# Project Instructions", (ben / "CLAUDE.md").read_text())
-        mcp = json.loads((ben / ".mcp.json").read_text())
+        build = project / ".trellis/agents/build"
+        self.assertNotIn("mcp__serena__", (build / ".claude/agents/planner.md").read_text())
+        self.assertNotIn("# Project Instructions", (build / "CLAUDE.md").read_text())
+        mcp = json.loads((build / ".mcp.json").read_text())
         self.assertEqual(list(mcp["mcpServers"]), ["trellis"])
 
     def test_every_tool_the_templates_name_exists(self) -> None:

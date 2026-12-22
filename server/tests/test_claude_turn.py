@@ -46,8 +46,8 @@ class ClaudeTurnTests(unittest.TestCase):
 
     def test_slug_replaces_every_non_alphanumeric(self) -> None:
         self.assertEqual(
-            project_slug(Path("/work/my-project/.trellis/agents/ben")),
-            "-work-my-project--trellis-agents-ben",
+            project_slug(Path("/work/my-project/.trellis/agents/build")),
+            "-work-my-project--trellis-agents-build",
         )
         self.assertEqual(
             session_transcript_path(Path("/p"), Path("/a/b_c.d"), "sid"),

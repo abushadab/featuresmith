@@ -28,9 +28,9 @@ def _render(project: Path) -> Path:
 
 def test_deep_mode_matches_the_proven_setup(tmp_path):
     agents = _render(_project(tmp_path, "mode: deep\n"))
-    assert _front(agents / "ben/.claude/agents/plan_reviewer.md")["effort"] == "high"
-    assert _front(agents / "ben/.claude/agents/implementation_engineer.md")["model"] == "sonnet"
-    for name in ("sunny", "iris", "ben"):
+    assert _front(agents / "build/.claude/agents/plan_reviewer.md")["effort"] == "high"
+    assert _front(agents / "build/.claude/agents/implementation_engineer.md")["model"] == "sonnet"
+    for name in ("lead", "spec", "build"):
         settings = json.loads((agents / name / ".claude/settings.json").read_text())
         assert (settings["model"], settings["effortLevel"]) == ("opus", "medium")
 
@@ -40,9 +40,9 @@ def test_saver_mode_has_no_opus_high_and_overrides_win(tmp_path):
     for md in agents.glob("*/.claude/agents/*.md"):
         fm = _front(md)
         assert not (fm["model"] == "opus" and fm["effort"] == "high"), md.name
-    assert _front(agents / "ben/.claude/agents/independent_final_validator.md")["model"] == "opus"
-    assert _front(agents / "iris/.claude/agents/reconciliation_advisor.md")["effort"] == "medium"
-    assert _front(agents / "iris/.claude/agents/scout.md")["model"] == "haiku"
-    assert _front(agents / "ben/.claude/agents/planner.md")["effort"] == "low"
-    ben = json.loads((agents / "ben/.claude/settings.json").read_text())
-    assert (ben["model"], ben["effortLevel"]) == ("opus", "medium")
+    assert _front(agents / "build/.claude/agents/independent_final_validator.md")["model"] == "opus"
+    assert _front(agents / "spec/.claude/agents/reconciliation_advisor.md")["effort"] == "medium"
+    assert _front(agents / "spec/.claude/agents/scout.md")["model"] == "haiku"
+    assert _front(agents / "build/.claude/agents/planner.md")["effort"] == "low"
+    build = json.loads((agents / "build/.claude/settings.json").read_text())
+    assert (build["model"], build["effortLevel"]) == ("opus", "medium")

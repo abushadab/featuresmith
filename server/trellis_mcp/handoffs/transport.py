@@ -42,7 +42,7 @@ def _handoff_lock():
 def _initial_chat_markdown() -> str:
     return """# Cross-Agent Handoffs
 
-Readable Sunny, Iris, and Ben handoff thread.
+Readable lead, spec and build handoff thread.
 
 ---
 """

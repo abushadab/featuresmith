@@ -1,6 +1,6 @@
 """PostToolUse hook on the Agent tool: register each workflow subagent in the slot registry.
 
-Run as ``trellis hook register-subagent --agent <sunny|iris|ben> --project <dir>``.
+Run as ``trellis hook register-subagent --agent <lead|spec|build> --project <dir>``.
 
 It reads the hook input from stdin and takes:
 - the agent ID from ``tool_response.agentId``;
@@ -26,7 +26,7 @@ from .paths import Paths
 
 # subagent_type (hyphens and underscores are equivalent) -> registry role slug.
 DEFAULT_ROLES: dict[str, dict[str, str]] = {
-    "ben": {
+    "build": {
         "planner": "planner",
         "plan_reviewer": "plan_reviewer",
         "implementation_engineer": "implementation_engineer",
@@ -34,7 +34,7 @@ DEFAULT_ROLES: dict[str, dict[str, str]] = {
         "independent_final_validator": "independent_final_validator",
         "investigator": "investigator",
     },
-    "iris": {
+    "spec": {
         "scout": "scout",
         "researcher": "researcher",
         "general_advisor": "advisor",
@@ -44,7 +44,7 @@ DEFAULT_ROLES: dict[str, dict[str, str]] = {
         "spec_writer": "spec_writer",
         "spec_reviewer": "spec_reviewer",
     },
-    "sunny": {},
+    "lead": {},
 }
 ROLES_FILE = "roles.json"
 
@@ -98,7 +98,7 @@ def parse_slot(prompt: str) -> tuple[str, str, str | None]:
 def register_from_event(agent: str, project_dir: Path, event: dict[str, Any]) -> bool:
     """Register the subagent in ``event``. Returns False when it is not a workflow role."""
     if agent not in ORCHESTRATORS:
-        raise HookFailure("the hook must be configured with `sunny`, `iris` or `ben` as its agent.")
+        raise HookFailure("the hook must be configured with `lead`, `spec` or `build` as its agent.")
     if event.get("tool_name") != "Agent":
         return False
     tool_input = event.get("tool_input") or {}

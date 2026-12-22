@@ -21,7 +21,7 @@ stage: pre_production             # pre_production | production.
                                   # pre_production means no backward-compatibility work.
 
 git:
-  branch_prefix: ben/             # Ben's integration branch per workitem, e.g. ben/<workitem-id>.
+  branch_prefix: build/             # the build agent's integration branch per workitem, e.g. build/<workitem-id>.
   work_branch_prefix: work/       # The engineer's working branch prefix.
   commit_name: null               # Commit author name for agent commits. Null = use git config.
   commit_email: null              # Commit author email. Null = use git config.
@@ -39,10 +39,10 @@ mode: saver                       # saver (default) = cost saving: every Opus ro
 models: {}                        # Optional per-role model overrides on top of the mode,
                                   # e.g. {implementation_engineer: sonnet, spec-writer: opus}.
 efforts: {}                       # Optional per-role effort overrides (low | medium | high | xhigh | max),
-                                  # e.g. {ben: medium}. Roles and main agents (sunny, iris, ben) both work.
+                                  # e.g. {build: medium}. Roles and main agents (lead, spec, build) both work.
 
-sunny:
-  autonomy: technical             # technical = Sunny decides technical and process questions;
+lead:
+  autonomy: technical             # technical = the lead agent decides technical and process questions;
                                   #   product, safety and data questions go to you.
                                   # none = every decision goes to you.
   usage_threshold: 75             # Percent of the 5-hour usage window. At this level the usage watcher

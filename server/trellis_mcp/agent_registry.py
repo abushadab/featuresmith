@@ -10,7 +10,7 @@ from . import settings
 from .agent_context import evaluate_subagent_context, normalize_agent_id
 from .timeutil import now_iso
 
-ORCHESTRATORS = frozenset({"ben", "sunny", "iris"})
+ORCHESTRATORS = frozenset({"build", "lead", "spec"})
 SLOT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
 ROLE_RE = re.compile(r"^[a-z][a-z0-9_]{0,80}$")
 SCHEMA_VERSION = 1

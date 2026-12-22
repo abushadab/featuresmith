@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-AGENT_NAMES = ("sunny", "iris", "ben")
+AGENT_NAMES = ("lead", "spec", "build")
 
 
 @dataclass(frozen=True)
@@ -55,32 +55,32 @@ class Paths:
         return self.handoffs_root / "chat.md"
 
     @property
-    def sunny_root(self) -> Path:
-        return self.state_dir / "sunny"
+    def lead_root(self) -> Path:
+        return self.state_dir / "lead"
 
     @property
     def intents_root(self) -> Path:
-        return self.sunny_root / "intents"
+        return self.lead_root / "intents"
 
     @property
     def sessions_root(self) -> Path:
-        return self.sunny_root / "sessions"
+        return self.lead_root / "sessions"
 
     @property
-    def iris_root(self) -> Path:
-        return self.state_dir / "iris"
+    def spec_root(self) -> Path:
+        return self.state_dir / "spec"
 
     @property
     def specflows_root(self) -> Path:
-        return self.iris_root / "specflows"
+        return self.spec_root / "specflows"
 
     @property
-    def ben_root(self) -> Path:
-        return self.state_dir / "ben"
+    def build_root(self) -> Path:
+        return self.state_dir / "build"
 
     @property
     def workitems_root(self) -> Path:
-        return self.ben_root / "workitems"
+        return self.build_root / "workitems"
 
     def named(self, name: str) -> Path:
         """Resolve a ``{{path:name}}`` template name, without the agent argument."""
@@ -105,6 +105,6 @@ agents/
 **/settings.local.json
 state/**
 !state/**/
-!state/iris/specflows/*/specs/**
-!state/ben/workitems/*/plans/**
+!state/spec/specflows/*/specs/**
+!state/build/workitems/*/plans/**
 """

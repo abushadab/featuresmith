@@ -28,8 +28,8 @@ DONE = """Finished the spec.
 ## Turn Status
 Status: done
 Summary: Wrote the spec and had it reviewed.
-Artifacts: /p/.trellis/state/iris/specflows/sf/specs/a-single-spec.md
-/p/.trellis/state/iris/specflows/sf/reviews/r1.md
+Artifacts: /p/.trellis/state/spec/specflows/sf/specs/a-single-spec.md
+/p/.trellis/state/spec/specflows/sf/reviews/r1.md
 """
 
 DECISION = """I need two answers.
@@ -59,8 +59,8 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(
             parsed["artifacts"],
             [
-                "/p/.trellis/state/iris/specflows/sf/specs/a-single-spec.md",
-                "/p/.trellis/state/iris/specflows/sf/reviews/r1.md",
+                "/p/.trellis/state/spec/specflows/sf/specs/a-single-spec.md",
+                "/p/.trellis/state/spec/specflows/sf/reviews/r1.md",
             ],
         )
 
@@ -98,7 +98,7 @@ class SessionTestCase(ProjectTestCase):
         self.fake = FakeClaude(self.root / "fake", self.projects_root)
         self.settings = dataclasses.replace(self.settings, claude_executable=str(self.fake.executable))
         settings_module.configure(self.settings)
-        for agent in ("iris", "ben", "sunny"):
+        for agent in ("spec", "build", "lead"):
             self.paths.agent_root(agent).mkdir(parents=True)
         self.store = SessionStore(self.paths, str(self.fake.executable))
         self.addCleanup(self.stop_everything)
@@ -131,7 +131,7 @@ class SessionTestCase(ProjectTestCase):
 class SessionStoreTests(SessionTestCase):
     def test_start_runs_claude_detached_with_the_documented_flags(self) -> None:
         self.fake.set_responses([{"final": DONE}])
-        started = self.store.start("iris", "Write the spec.", "Spec for exports", priority=60)
+        started = self.store.start("spec", "Write the spec.", "Spec for exports", priority=60)
         session_id = started["session_id"]
         self.assertEqual(started["status"], "running")
         self.assertEqual(started["priority"], 60)
@@ -139,7 +139,7 @@ class SessionStoreTests(SessionTestCase):
         self.assertEqual(record["status"], "idle")
 
         (call,) = self.fake.invocations()
-        self.assertEqual(call["cwd"], str(self.paths.agent_root("iris")))
+        self.assertEqual(call["cwd"], str(self.paths.agent_root("spec")))
         self.assertEqual(call["prompt"], "Write the spec.")
         self.assertEqual(call["session_id"], session_id)
         self.assertFalse(call["resumed"])
@@ -152,12 +152,12 @@ class SessionStoreTests(SessionTestCase):
         saved = json.loads((self.paths.sessions_root / f"{session_id}.json").read_text())
         for key in ("agent", "label", "priority", "pid", "status", "log_path", "created"):
             self.assertIn(key, saved)
-        self.assertEqual(saved["agent"], "iris")
+        self.assertEqual(saved["agent"], "spec")
         self.assertTrue(Path(saved["log_path"]).is_file())
 
     def test_the_process_has_its_own_session_so_it_outlives_the_server(self) -> None:
         self.fake.set_responses([{"sleep": 30, "final": DONE}])
-        record = self.store.start("ben", "Go.", "Slow work")
+        record = self.store.start("build", "Go.", "Slow work")
         pid = record["pid"]
         self.assertTrue(process_alive(pid, process_start_ticks(pid)))
         self.assertEqual(os.getsid(pid), pid)  # session leader: not in this process's session
@@ -166,9 +166,9 @@ class SessionStoreTests(SessionTestCase):
 
     def test_a_fresh_store_object_sees_a_session_started_by_another(self) -> None:
         self.fake.set_responses([{"final": DONE}])
-        session_id = self.store.start("iris", "Go.", "x")["session_id"]
+        session_id = self.store.start("spec", "Go.", "x")["session_id"]
         other = SessionStore(self.paths, "unused")
-        self.assertEqual(other.get(session_id)["agent"], "iris")
+        self.assertEqual(other.get(session_id)["agent"], "spec")
         deadline = time.monotonic() + 20
         while other.get(session_id)["status"] == "running" and time.monotonic() < deadline:
             time.sleep(0.05)
@@ -178,7 +178,7 @@ class SessionStoreTests(SessionTestCase):
         self.fake.set_responses(
             [{"final": "## Turn Status\nStatus: in_progress\nSummary: first\n", "extra_results": [DONE]}]
         )
-        session_id = self.store.start("iris", "Go.", "x")["session_id"]
+        session_id = self.store.start("spec", "Go.", "x")["session_id"]
         record = self.wait_finished(session_id)
         result = self.store.final(record)
         self.assertEqual(result["turn_status"]["status"], "done")
@@ -189,12 +189,12 @@ class SessionStoreTests(SessionTestCase):
             [{"is_error": True, "final": "boom"}, {"no_result": True}, {"final": DONE, "exit_code": 3}]
         )
         for _ in range(3):
-            session_id = self.store.start("ben", "Go.", "x")["session_id"]
+            session_id = self.store.start("build", "Go.", "x")["session_id"]
             self.assertEqual(self.wait_finished(session_id)["status"], "failed" if _ < 2 else "idle")
 
     def test_resume_uses_the_same_session_and_refuses_while_running(self) -> None:
         self.fake.set_responses([{"final": DONE}, {"sleep": 30, "final": DONE}])
-        session_id = self.store.start("ben", "Go.", "x")["session_id"]
+        session_id = self.store.start("build", "Go.", "x")["session_id"]
         self.wait_finished(session_id)
         resumed = self.store.resume(session_id, "Continue.")
         self.assertEqual(resumed["status"], "running")
@@ -209,7 +209,7 @@ class SessionStoreTests(SessionTestCase):
 
     def test_pause_signals_only_the_recorded_pid_and_resume_is_allowed_after(self) -> None:
         self.fake.set_responses([{"sleep": 30, "final": DONE}, {"final": DONE}])
-        started = self.store.start("iris", "Go.", "x")
+        started = self.store.start("spec", "Go.", "x")
         pid = started["pid"]
         self.wait_invocations(1)
         paused = self.store.pause(started["session_id"], resume_after="2030-01-01T00:00:00+00:00")
@@ -227,7 +227,7 @@ class SessionStoreTests(SessionTestCase):
 
     def test_pause_refuses_idle_sessions_and_never_signals_a_recycled_pid(self) -> None:
         self.fake.set_responses([{"final": DONE}])
-        session_id = self.store.start("iris", "Go.", "x")["session_id"]
+        session_id = self.store.start("spec", "Go.", "x")["session_id"]
         self.wait_finished(session_id)
         with self.assertRaisesRegex(SessionError, "not running"):
             self.store.pause(session_id)
@@ -246,13 +246,13 @@ class SessionStoreTests(SessionTestCase):
 
     def test_set_priority_and_validation(self) -> None:
         self.fake.set_responses([{"final": DONE}])
-        session_id = self.store.start("iris", "Go.", "x")["session_id"]
+        session_id = self.store.start("spec", "Go.", "x")["session_id"]
         self.assertEqual(self.store.set_priority(session_id, 10)["priority"], 10)
         self.assertEqual(self.store.get(session_id)["priority"], 10)
         for call in (
-            lambda: self.store.start("sunny", "Go.", "x"),
-            lambda: self.store.start("iris", " ", "x"),
-            lambda: self.store.start("iris", "Go.", " "),
+            lambda: self.store.start("lead", "Go.", "x"),
+            lambda: self.store.start("spec", " ", "x"),
+            lambda: self.store.start("spec", "Go.", " "),
             lambda: self.store.get("not-a-uuid"),
             lambda: self.store.get("00000000-0000-4000-8000-000000000000"),
             lambda: self.store.resume(session_id, " "),
@@ -261,9 +261,9 @@ class SessionStoreTests(SessionTestCase):
                 call()
 
     def test_missing_agent_root_is_a_clear_error(self) -> None:
-        self.paths.agent_root("ben").rmdir()
+        self.paths.agent_root("build").rmdir()
         with self.assertRaisesRegex(SessionError, "trellis render"):
-            self.store.start("ben", "Go.", "x")
+            self.store.start("build", "Go.", "x")
 
 
 class SessionToolTests(SessionTestCase):
@@ -272,7 +272,7 @@ class SessionToolTests(SessionTestCase):
 
     def test_tools_round_trip(self) -> None:
         self.fake.set_responses([{"final": DECISION}])
-        started = self.call(session_tools.start_session, "ben", "Go.", "Ship it", 70)
+        started = self.call(session_tools.start_session, "build", "Go.", "Ship it", 70)
         self.assertTrue(started["ok"], started)
         session_id = started["session_id"]
         self.wait_finished(session_id)
@@ -286,7 +286,7 @@ class SessionToolTests(SessionTestCase):
             },
             {
                 "session_id": session_id,
-                "agent": "ben",
+                "agent": "build",
                 "label": "Ship it",
                 "priority": 70,
                 "status": "idle",
@@ -309,7 +309,7 @@ class SessionToolTests(SessionTestCase):
 
     def test_running_sessions_report_a_note_instead_of_a_result(self) -> None:
         self.fake.set_responses([{"sleep": 30, "final": DONE}])
-        session_id = self.call(session_tools.start_session, "iris", "Go.", "Slow")["session_id"]
+        session_id = self.call(session_tools.start_session, "spec", "Go.", "Slow")["session_id"]
         self.wait_invocations(1)
         result = self.call(session_tools.read_session_result, session_id)
         self.assertEqual(result["status"], "running")
@@ -323,9 +323,9 @@ class SessionToolTests(SessionTestCase):
     def test_tool_schemas(self) -> None:
         from trellis_mcp.server import create_mcp
 
-        tools = {t.name: t for t in asyncio.run(create_mcp("sunny").list_tools())}
+        tools = {t.name: t for t in asyncio.run(create_mcp("lead").list_tools())}
         start = tools["start_session"].parameters
-        self.assertEqual(start["properties"]["agent"]["enum"], ["iris", "ben"])
+        self.assertEqual(start["properties"]["agent"]["enum"], ["spec", "build"])
         self.assertEqual(start["properties"]["priority"]["default"], 50)
         self.assertEqual(sorted(start["required"]), ["agent", "label", "prompt"])
         for name in ("resume_session", "read_session_result", "set_session_priority", "pause_session"):

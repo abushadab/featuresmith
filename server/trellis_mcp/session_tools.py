@@ -1,4 +1,4 @@
-"""Sunny's session tools: start, resume, inspect and pause headless Iris and Ben sessions."""
+"""The lead agent's session tools: start, resume, inspect and pause headless spec and build sessions."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from . import settings
 from .sessions import SessionError, SessionStore, store_from_settings
 
 SessionAgent = Annotated[
-    Literal["iris", "ben"],
-    Field(description="Which agent to run: iris (specification) or ben (execution)."),
+    Literal["spec", "build"],
+    Field(description="Which agent to run: spec (specification) or build (execution)."),
 ]
 Prompt = Annotated[
     str,
@@ -65,7 +65,7 @@ async def start_session(
     label: Label,
     priority: Priority = 50,
 ) -> dict[str, Any]:
-    """Start a headless Iris or Ben session in the background and return its session_id.
+    """Start a headless spec or build session in the background and return its session_id.
 
     The process survives this server exiting. Use `trellis wait` to be woken when its turn ends,
     then read_session_result.

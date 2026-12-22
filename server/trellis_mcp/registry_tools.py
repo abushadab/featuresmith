@@ -10,8 +10,8 @@ from .agent_context import evaluate_subagent_context
 from .agent_registry import evaluate_subagent_slot, register_subagent_slot
 
 Orchestrator = Annotated[
-    Literal["ben", "sunny", "iris"],
-    Field(description="Orchestrator that owns the workflow slot: ben, sunny, or iris."),
+    Literal["build", "lead", "spec"],
+    Field(description="Orchestrator that owns the workflow slot: build, lead, or spec."),
 ]
 WorkflowId = Annotated[
     str,

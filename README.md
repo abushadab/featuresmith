@@ -43,7 +43,7 @@ Requirements: `claude`, `git`, `uv`, and optionally `npx` for Playwright. Linux 
 ## Daily use
 
 ```bash
-cd .trellis/agents/sunny && claude
+cd .trellis/agents/lead && claude
 ```
 
 Describe what you want to Sunny. `/trellis:init` marks the project's git root as a trusted workspace
@@ -65,7 +65,7 @@ Settings live in `.trellis/config.yml`. Every key, with a comment, is in
 | `tools.serena`, `tools.playwright` | Optional MCP tools |
 | `mode` | `saver` (default, cost saving) or `deep` (high intelligence), see below |
 | `models`, `efforts` | Per-role model and effort overrides on top of the mode |
-| `sunny.autonomy`, `sunny.usage_threshold` | What Sunny may decide alone, and the usage pause level |
+| `lead.autonomy`, `lead.usage_threshold` | What Sunny may decide alone, and the usage pause level |
 
 After editing the config, run `/trellis:update`.
 
@@ -86,19 +86,19 @@ After editing the config, run `/trellis:update`.
 <project>/.trellis/
   config.yml                  your settings
   .gitignore                  written by Trellis
-  agents/{sunny,iris,ben}/    rendered prompts, settings and .mcp.json; one working folder per agent
+  agents/{lead,spec,build}/    rendered prompts, settings and .mcp.json; one working folder per agent
   state/                      registry, handoff chat, intents, specflows (specs/), workitems (plans/)
 ```
 
 ## Committed and ignored
 
 Commit `.trellis/config.yml` and `.trellis/.gitignore`. Also committed are specs
-(`state/iris/specflows/*/specs/`) and plans (`state/ben/workitems/*/plans/`). Everything else is ignored:
+(`state/spec/specflows/*/specs/`) and plans (`state/build/workitems/*/plans/`). Everything else is ignored:
 `agents/` is rendered per machine (it holds absolute paths), and the rest of `state/` is runtime data.
 
 ## Usage watcher
 
-Sunny can watch your 5-hour Claude usage window. When usage reaches `sunny.usage_threshold` (default 75
+Sunny can watch your 5-hour Claude usage window. When usage reaches `lead.usage_threshold` (default 75
 percent), the lowest-priority running session is paused; Sunny resumes it after the window resets. The
 watcher reads your Claude Code login token to ask Anthropic for usage numbers. If no readable token exists
 (for example a macOS keychain login), it reports `usage: unavailable` and stays off.

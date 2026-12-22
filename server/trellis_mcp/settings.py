@@ -51,7 +51,7 @@ class Settings:
             claude_projects_root=config.claude_projects_root,
             context_window_tokens=config.context_window_tokens,
             claude_executable=config.claude_executable,
-            usage_threshold=config.sunny.usage_threshold,
+            usage_threshold=config.lead.usage_threshold,
         )
 
     @classmethod

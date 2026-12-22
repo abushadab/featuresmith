@@ -1,0 +1,27 @@
+# Lead agent: the user talks to it in an interactive claude session.
+# Parts directories live under prompt-src/. The main agent's parts dir (prompt-src/lead/)
+# renders to CLAUDE.md. The lead agent has no subagent roles in v1.
+agent: lead
+main: lead
+guidance_dir: guidance
+style_doc: prompt-src/STYLE.md
+
+roles: []
+
+# Shared parts (prompt-src/_shared/<name>.md). The lead agent's parts are self-contained, so none are required.
+required_shared:
+  lead: []
+
+# Pointer sections the renderer appends (DESIGN section 4). The main prompt carries its own
+# product_doc block (prompt-src/lead/01-...), so it lists project_instructions only.
+pointers:
+  project_instructions: [lead]
+  product_doc: []
+  runtime_guide: []
+
+shared_guidance: []
+
+# Rendered settings template (the renderer fills {{path:...}} and {{config:...}} in it).
+settings: ../../settings/lead.json
+
+conditional_guidance: []

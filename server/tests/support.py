@@ -38,14 +38,14 @@ class ProjectTestCase(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.addCleanup(settings_module.configure, None)
 
-    def ben(self, relative: str) -> str:
-        """Absolute path of a Ben state file written as `workitems/...`."""
-        return str(self.paths.ben_root / relative)
+    def build(self, relative: str) -> str:
+        """Absolute path of a build state file written as `workitems/...`."""
+        return str(self.paths.build_root / relative)
 
-    def iris(self, relative: str) -> str:
-        """Absolute path of an Iris state file written as `specflows/...`."""
-        return str(self.paths.iris_root / relative)
+    def spec(self, relative: str) -> str:
+        """Absolute path of a spec state file written as `specflows/...`."""
+        return str(self.paths.spec_root / relative)
 
-    def sunny(self, relative: str) -> str:
-        """Absolute path of a Sunny state file written as `intents/...`."""
-        return str(self.paths.sunny_root / relative)
+    def lead(self, relative: str) -> str:
+        """Absolute path of a lead state file written as `intents/...`."""
+        return str(self.paths.lead_root / relative)

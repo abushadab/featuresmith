@@ -1,4 +1,4 @@
-"""Helpers shared by the Ben, Iris, Sunny and handoff transports.
+"""Helpers shared by the build, spec, lead and handoff transports.
 
 The four transports keep their own validators and tool surface; everything
 that was copy-pasted between them (chat parsing, header rendering, locking,
@@ -198,7 +198,7 @@ class WorkflowStore:
     """A directory of ``<id>/`` workflow folders (workitems, specflows or intents)."""
 
     def __init__(self, label: str, id_label: str, root_getter) -> None:
-        self.label = label  # e.g. "Ben workitem"
+        self.label = label  # e.g. "Build workitem"
         self.id_label = id_label  # e.g. "workitem_id"
         self._root_getter = root_getter
 

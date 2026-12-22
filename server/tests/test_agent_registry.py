@@ -34,7 +34,7 @@ class AgentRegistryTests(ProjectTestCase):
         compacted: bool = False,
     ) -> None:
         """Write a warm-cache Claude subagent transcript using total_tokens of context."""
-        subagents = self.projects_root / "-agents-ben" / "session-1" / "subagents"
+        subagents = self.projects_root / "-agents-build" / "session-1" / "subagents"
         subagents.mkdir(parents=True, exist_ok=True)
         at = datetime.now(UTC) - timedelta(minutes=5)
         records: list[dict[str, object]] = [
@@ -66,7 +66,7 @@ class AgentRegistryTests(ProjectTestCase):
     @staticmethod
     def _slot() -> dict[str, str]:
         return {
-            "orchestrator": "ben",
+            "orchestrator": "build",
             "workflow_id": "runtime-config-substrate-r1",
             "task_id": "S2",
             "role": "planner",
@@ -103,7 +103,7 @@ class AgentRegistryTests(ProjectTestCase):
         self._write_rollout(agent_id, 620_000)
 
         async def scenario():
-            async with Client(create_mcp("ben")) as client:
+            async with Client(create_mcp("build")) as client:
                 registered = await client.call_tool(
                     "register_subagent",
                     {
@@ -156,7 +156,7 @@ class AgentRegistryTests(ProjectTestCase):
         self._write_rollout(agent_id, 110_000)
 
         async def scenario():
-            async with Client(create_mcp("ben")) as client:
+            async with Client(create_mcp("build")) as client:
                 registered = await client.call_tool(
                     "register_subagent", {**self._slot(), "agent_id": agent_id}
                 )
@@ -195,7 +195,7 @@ class AgentRegistryTests(ProjectTestCase):
         self.assertEqual(
             subagent_registration(agent_id),
             {
-                "orchestrator": "ben",
+                "orchestrator": "build",
                 "workflow_id": "runtime-config-substrate-r1",
                 "task_id": "S2",
                 "role": "planner",
@@ -375,7 +375,7 @@ class AgentRegistryTests(ProjectTestCase):
 
     def test_hyphenated_and_underscored_roles_are_the_same_slot(self) -> None:
         agent_id = "019f4a00-0000-7000-8000-000000000031"
-        slot = {"orchestrator": "iris", "workflow_id": "wf", "task_id": "T1"}
+        slot = {"orchestrator": "spec", "workflow_id": "wf", "task_id": "T1"}
         register_subagent_slot(**slot, role="spec-writer", agent_id=agent_id)
         self.assertEqual(subagent_registration(agent_id)["role"], "spec_writer")
         other = "019f4a00-0000-7000-8000-000000000032"
@@ -392,7 +392,7 @@ class AgentRegistryTests(ProjectTestCase):
 
 class ClaudeAgentRegistryTests(ProjectTestCase):
     def _write_transcript(self, agent_id: str, minutes_ago: float) -> None:
-        subagents = self.projects_root / "-agents-ben" / "session-1" / "subagents"
+        subagents = self.projects_root / "-agents-build" / "session-1" / "subagents"
         subagents.mkdir(parents=True, exist_ok=True)
         at = datetime.now(UTC) - timedelta(minutes=minutes_ago)
         record = {
@@ -412,7 +412,7 @@ class ClaudeAgentRegistryTests(ProjectTestCase):
 
     def _register_and_check(self, agent_id: str) -> dict[str, object]:
         slot = {
-            "orchestrator": "ben",
+            "orchestrator": "build",
             "workflow_id": "wi-1",
             "task_id": "S1",
             "role": "planner",

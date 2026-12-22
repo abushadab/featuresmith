@@ -167,14 +167,14 @@ class UsageFetchTests(UsageTestCase):
 class WaitTests(SessionTestCase):
     def test_wait_returns_when_a_named_session_ends_and_prints_its_status(self) -> None:
         self.fake.set_responses([{"final": DONE}])
-        session_id = self.store.start("iris", "Go.", "x")["session_id"]
+        session_id = self.store.start("spec", "Go.", "x")["session_id"]
         out = io.StringIO()
         self.assertEqual(wait_for_sessions(self.store, [session_id], interval=0.05, timeout=30, out=out), 0)
         self.assertEqual(out.getvalue(), f"{session_id} Status: done\n")
 
     def test_wait_without_a_status_block_says_so(self) -> None:
         self.fake.set_responses([{"final": "no block"}])
-        session_id = self.store.start("iris", "Go.", "x")["session_id"]
+        session_id = self.store.start("spec", "Go.", "x")["session_id"]
         out = io.StringIO()
         wait_for_sessions(self.store, [session_id], interval=0.05, timeout=30, out=out)
         self.assertEqual(out.getvalue(), f"{session_id} Status: none (session idle)\n")
@@ -184,15 +184,15 @@ class WaitTests(SessionTestCase):
         self.assertEqual(wait_for_sessions(self.store, [], out=out), 0)
         self.assertEqual(out.getvalue(), "no running sessions\n")
         self.fake.set_responses([{"sleep": 30, "final": DONE}, {"final": DONE}])
-        self.store.start("iris", "Slow.", "slow")
-        quick = self.store.start("ben", "Quick.", "quick")["session_id"]
+        self.store.start("spec", "Slow.", "slow")
+        quick = self.store.start("build", "Quick.", "quick")["session_id"]
         out = io.StringIO()
         wait_for_sessions(self.store, [], interval=0.05, timeout=30, out=out)
         self.assertTrue(out.getvalue().startswith(quick) or "Status:" in out.getvalue())
 
     def test_wait_times_out_and_unknown_ids_fail(self) -> None:
         self.fake.set_responses([{"sleep": 30, "final": DONE}])
-        session_id = self.store.start("iris", "Slow.", "slow")["session_id"]
+        session_id = self.store.start("spec", "Slow.", "slow")["session_id"]
         out = io.StringIO()
         ticks = iter(range(0, 1000, 5))
         self.assertEqual(
@@ -221,8 +221,8 @@ class WaitTests(SessionTestCase):
             __import__("trellis_mcp.paths", fromlist=["Paths"]).Paths.for_project(project),
             str(self.fake.executable),
         )
-        store.paths.agent_root("iris").mkdir(parents=True)
-        session_id = store.start("iris", "Go.", "x")["session_id"]
+        store.paths.agent_root("spec").mkdir(parents=True)
+        session_id = store.start("spec", "Go.", "x")["session_id"]
         result = subprocess.run(
             [
                 sys.executable,
@@ -269,7 +269,7 @@ class WatchUsageTests(UsageTestCase):
     def start_running(self, *priorities: int) -> list[str]:
         self.fake.set_responses([{"sleep": 30, "final": DONE}] * len(priorities))
         ids = [
-            self.store.start("ben" if i % 2 else "iris", "Go.", f"s{i}", p)["session_id"]
+            self.store.start("build" if i % 2 else "spec", "Go.", f"s{i}", p)["session_id"]
             for i, p in enumerate(priorities)
         ]
         self.wait_invocations(len(priorities))
@@ -382,13 +382,13 @@ class WatchUsageTests(UsageTestCase):
         self.server.payload = usage_payload(88, self.resets)
         project = write_project(
             self.root / "cli",
-            f"project_name: Example\nclaude_executable: {self.fake.executable}\nsunny: {{usage_threshold: 80}}\n",
+            f"project_name: Example\nclaude_executable: {self.fake.executable}\nlead: {{usage_threshold: 80}}\n",
         )
         paths = Paths.for_project(project)
-        paths.agent_root("ben").mkdir(parents=True)
+        paths.agent_root("build").mkdir(parents=True)
         store = SessionStore(paths, str(self.fake.executable))
         self.fake.set_responses([{"sleep": 30, "final": DONE}])
-        session_id = store.start("ben", "Go.", "x")["session_id"]
+        session_id = store.start("build", "Go.", "x")["session_id"]
         self.wait_invocations(1)
         env = {**os.environ, "CLAUDE_CONFIG_DIR": str(self.claude_dir)}
         result = subprocess.run(

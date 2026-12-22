@@ -1,17 +1,17 @@
 from __future__ import annotations
 
-from .ben.transport import (
-    append_ben_chat,
-    count_ben_chats,
-    create_ben_implementation_engineer_assignment,
-    create_ben_investigator_assignment,
-    create_ben_planner_assignment,
-    create_ben_workitem,
-    handoff_ben_to_iris,
-    read_ben_chats,
+from .build.transport import (
+    append_build_chat,
+    count_build_chats,
+    create_build_implementation_engineer_assignment,
+    create_build_investigator_assignment,
+    create_build_planner_assignment,
+    create_build_workitem,
+    handoff_build_to_spec,
+    read_build_chats,
 )
 from .handoff_tools import append_handoff, count_handoffs, read_handoffs
-from .iris.tools import IRIS_TOOL_FUNCTIONS, handoff_to_ben
+from .spec.tools import SPEC_TOOL_FUNCTIONS, handoff_to_build
 from .registry_tools import check_subagent_context, check_subagent_slot, register_subagent
 from .session_tools import (
     list_sessions,
@@ -21,25 +21,25 @@ from .session_tools import (
     set_session_priority,
     start_session,
 )
-from .sunny.transport import (
-    append_sunny_chat,
-    count_sunny_chats,
-    create_sunny_intent,
-    handoff_sunny_to_iris,
-    read_sunny_chats,
+from .lead.transport import (
+    append_lead_chat,
+    count_lead_chats,
+    create_lead_intent,
+    handoff_lead_to_spec,
+    read_lead_chats,
 )
 
-AGENTS = ("sunny", "iris", "ben")
+AGENTS = ("lead", "spec", "build")
 
-BEN_BASE_TOOL_FUNCTIONS = [
-    create_ben_workitem,
-    create_ben_planner_assignment,
-    create_ben_implementation_engineer_assignment,
-    create_ben_investigator_assignment,
-    handoff_ben_to_iris,
-    append_ben_chat,
-    count_ben_chats,
-    read_ben_chats,
+BUILD_BASE_TOOL_FUNCTIONS = [
+    create_build_workitem,
+    create_build_planner_assignment,
+    create_build_implementation_engineer_assignment,
+    create_build_investigator_assignment,
+    handoff_build_to_spec,
+    append_build_chat,
+    count_build_chats,
+    read_build_chats,
 ]
 
 HANDOFF_TOOL_FUNCTIONS = [
@@ -48,8 +48,8 @@ HANDOFF_TOOL_FUNCTIONS = [
     read_handoffs,
 ]
 
-# Iris reads the shared handoff thread but posts only through handoff_to_ben.
-IRIS_HANDOFF_TOOL_FUNCTIONS = [
+# The spec agent reads the shared handoff thread but posts only through handoff_to_build.
+SPEC_HANDOFF_TOOL_FUNCTIONS = [
     count_handoffs,
     read_handoffs,
 ]
@@ -78,18 +78,18 @@ SESSION_TOOL_FUNCTIONS = [
     pause_session,
 ]
 
-SUNNY_BASE_TOOL_FUNCTIONS = [
-    create_sunny_intent,
-    handoff_sunny_to_iris,
-    append_sunny_chat,
-    count_sunny_chats,
-    read_sunny_chats,
+LEAD_BASE_TOOL_FUNCTIONS = [
+    create_lead_intent,
+    handoff_lead_to_spec,
+    append_lead_chat,
+    count_lead_chats,
+    read_lead_chats,
 ] + SESSION_TOOL_FUNCTIONS
 
 TOOLSETS = {
-    "ben": BEN_BASE_TOOL_FUNCTIONS + HANDOFF_TOOL_FUNCTIONS + GLOBAL_TOOL_FUNCTIONS,
-    "sunny": SUNNY_BASE_TOOL_FUNCTIONS + HANDOFF_TOOL_FUNCTIONS + GLOBAL_TOOL_FUNCTIONS,
-    "iris": (IRIS_TOOL_FUNCTIONS + IRIS_HANDOFF_TOOL_FUNCTIONS + [handoff_to_ben] + GLOBAL_TOOL_FUNCTIONS),
+    "build": BUILD_BASE_TOOL_FUNCTIONS + HANDOFF_TOOL_FUNCTIONS + GLOBAL_TOOL_FUNCTIONS,
+    "lead": LEAD_BASE_TOOL_FUNCTIONS + HANDOFF_TOOL_FUNCTIONS + GLOBAL_TOOL_FUNCTIONS,
+    "spec": (SPEC_TOOL_FUNCTIONS + SPEC_HANDOFF_TOOL_FUNCTIONS + [handoff_to_build] + GLOBAL_TOOL_FUNCTIONS),
 }
 
 

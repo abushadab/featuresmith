@@ -15,7 +15,7 @@ cd <plugin_root>/server && uv run --extra test pytest -q   # the test suite
 
 | Command | What it does |
 | --- | --- |
-| `trellis serve --agent {sunny,iris,ben} --project DIR` | stdio MCP server for one agent. The server is built in `main()`; importing the package starts nothing. Logs go to stderr only. |
+| `trellis serve --agent {lead,spec,build} --project DIR` | stdio MCP server for one agent. The server is built in `main()`; importing the package starts nothing. Logs go to stderr only. |
 | `trellis render --project DIR [--check] [--agent A ...] [--templates DIR] [--plugin-root DIR]` | Renders the templates into `DIR/.trellis/agents/`. `--check` writes nothing and exits 1 when any output is stale. Exit 2 is a render error. |
 | `trellis hook register-subagent --agent A --project DIR` | PostToolUse hook on the `Agent` tool: reads the event on stdin, registers the subagent in `.trellis/state/registry.sqlite3`. Exit 2 (message on stderr) when registration fails. |
 | `trellis doctor [--project DIR]` | Checks `claude`, `uv`, `git`, `npx`, the config, whether `trellis usage` can read an OAuth token, the rendered files and whether they match the templates. |
@@ -74,8 +74,8 @@ like `{{...}}` afterwards is an error.
 Every agent template directory needs one. Unknown keys are errors.
 
 ```yaml
-agent: ben                      # must equal the directory name
-main: ben                       # parts directory under prompt-src/ rendered to CLAUDE.md (default: agent)
+agent: build                      # must equal the directory name
+main: build                       # parts directory under prompt-src/ rendered to CLAUDE.md (default: agent)
 guidance_dir: guidance          # directory under the agent template copied to .trellis/agents/<agent>/guidance/
 style_doc: prompt-src/STYLE.md  # for editors only; never rendered
 
@@ -89,8 +89,8 @@ required_shared:                # parts directory -> shared parts it must includ
                                 # {{if}}/{{else}} pair may be listed; only one may survive rendering
 
 pointers:                       # pointer type -> prompts (main agent name or role names) that get the section
-  project_instructions: [ben, planner]   # "Read <files> completely ..." for the files that exist
-  runtime_guide: [ben]                   # only when runtime_guide is set and exists
+  project_instructions: [build, planner]   # "Read <files> completely ..." for the files that exist
+  runtime_guide: [build]                   # only when runtime_guide is set and exists
   product_doc: [planner]                 # only when product_doc is set and exists
                                          # a missing type means no prompt gets it; `all` means every prompt
 
@@ -103,7 +103,7 @@ conditional_guidance:           # guidance files rendered only when the flag is 
   - path: guidance/spec-reviewer/design-conformance-lens.md   # relative to this manifest's directory
     flag: design_authority
 
-settings: ../../settings/ben.json   # settings template (default: templates/settings/<agent>.json)
+settings: ../../settings/build.json   # settings template (default: templates/settings/<agent>.json)
 ```
 
 Outputs under `<project>/.trellis/agents/<agent>/`: `CLAUDE.md`, `.claude/agents/<name>.md`,
@@ -119,15 +119,15 @@ Files it no longer produces under `.claude/agents/` and `guidance/` are deleted;
 All tools return absolute paths. Every agent also gets `register_subagent`, `check_subagent_slot`,
 `check_subagent_context`.
 
-- **ben**: `create_ben_workitem`, `create_ben_planner_assignment`, `create_ben_implementation_engineer_assignment`,
-  `create_ben_investigator_assignment`, `handoff_ben_to_iris`, `append_ben_chat`, `count_ben_chats`,
-  `read_ben_chats`, `append_handoff`, `count_handoffs`, `read_handoffs`.
-- **sunny**: `create_sunny_intent`, `create_sunny_discovery_assignment`, `create_sunny_intent_writer_assignment`,
-  `create_sunny_review_assignment`, `handoff_sunny_to_iris`, `append_sunny_chat`, `count_sunny_chats`,
-  `read_sunny_chats`, `append_handoff`, `count_handoffs`, `read_handoffs`.
-- **iris**: `create_specflow`, `create_{scout,research,advisor,spec_writer,spec_reviewer}_assignment`,
+- **build**: `create_build_workitem`, `create_build_planner_assignment`, `create_build_implementation_engineer_assignment`,
+  `create_build_investigator_assignment`, `handoff_build_to_spec`, `append_build_chat`, `count_build_chats`,
+  `read_build_chats`, `append_handoff`, `count_handoffs`, `read_handoffs`.
+- **lead**: `create_lead_intent`, `handoff_lead_to_spec`, `append_lead_chat`, `count_lead_chats`,
+  `read_lead_chats`, `start_session`, `resume_session`, `list_sessions`, `read_session_result`,
+  `set_session_priority`, `pause_session`, `append_handoff`, `count_handoffs`, `read_handoffs`.
+- **spec**: `create_specflow`, `create_{scout,research,advisor,spec_writer,spec_reviewer}_assignment`,
   `get_{scout,research,advisor,spec_writer,spec_reviewer}_assignment`, `append_chat`, `count_chats`,
-  `read_chats`, `append_assignment_log`, `read_assignment_log`, `count_handoffs`, `read_handoffs`, `handoff_to_ben`.
+  `read_chats`, `append_assignment_log`, `read_assignment_log`, `count_handoffs`, `read_handoffs`, `handoff_to_build`.
 
 Spec review lenses: `general`, `product`, `risk`, `overengineering`, and `design_conformance` (accepted only
 when `design_authority` is set). Advisor primary lenses: `security_authority`, `runtime_implementability`,
@@ -138,12 +138,12 @@ Path arguments are absolute. The legacy forms relative to an agent's state direc
 (`plan_output_path`, `implementation_summary_path`, the planner pointer, a previous spec output path).
 Chat timestamps are ISO 8601 with the machine's local offset.
 
-## Sessions (Sunny)
+## Sessions (the lead agent)
 
 `start_session` runs `claude -p <prompt> --session-id <uuid> --output-format stream-json --verbose
 --permission-mode bypassPermissions` from `.trellis/agents/<agent>/` with
 `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` and stdin `/dev/null`; `resume_session` uses `--resume <id>`.
 The process is detached (`start_new_session=True`, output in files) and outlives the MCP server. State is
-`state/sunny/sessions/<id>.json` plus `<id>/turn-<n>.jsonl`. Status comes from the live PID (matched by
+`state/lead/sessions/<id>.json` plus `<id>/turn-<n>.jsonl`. Status comes from the live PID (matched by
 process start time, never by name) and the last `result` event of the stream; one run can emit several,
 the last is final. `pause_session` sends SIGINT to that exact PID only.

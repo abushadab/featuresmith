@@ -40,7 +40,7 @@ def contains_secret(text: str) -> bool:
 def validate_secret_hostile(text: str, field: str, subject: str) -> None:
     """Raise ValueError when ``text`` appears to contain a raw secret.
 
-    ``subject`` names what is being written, for example ``"Ben workitem files"``.
+    ``subject`` names what is being written, for example ``"Build workitem files"``.
     """
     if contains_secret(text):
         raise ValueError(f"{field} appears to contain a raw secret; redact it before writing {subject}")

@@ -32,9 +32,9 @@ class CliTests(unittest.TestCase):
 
     def test_parser_accepts_the_documented_commands(self) -> None:
         parser = build_parser()
-        self.assertEqual(parser.parse_args(["serve", "--agent", "iris", "--project", "."]).agent, "iris")
+        self.assertEqual(parser.parse_args(["serve", "--agent", "spec", "--project", "."]).agent, "spec")
         self.assertTrue(parser.parse_args(["render", "--project", ".", "--check"]).check)
-        args = parser.parse_args(["hook", "register-subagent", "--agent", "ben", "--project", "."])
+        args = parser.parse_args(["hook", "register-subagent", "--agent", "build", "--project", "."])
         self.assertEqual((args.command, args.hook_name), ("hook", "register-subagent"))
         self.assertEqual(parser.parse_args(["doctor", "--project", "."]).command, "doctor")
         with self.assertRaises(SystemExit):
@@ -45,7 +45,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(main(argv + ["--check"]), 1)
         self.assertEqual(main(argv), 0)
         self.assertEqual(main(argv + ["--check"]), 0)
-        (self.project / ".trellis/agents/ben/CLAUDE.md").write_text("changed")
+        (self.project / ".trellis/agents/build/CLAUDE.md").write_text("changed")
         self.assertEqual(main(argv + ["--check"]), 1)
 
     def test_render_errors_exit_2(self) -> None:
@@ -67,14 +67,14 @@ class CliTests(unittest.TestCase):
         by_name = {c.name: c for c in checks}
         self.assertNotEqual(by_name["config"].status, FAIL)
         self.assertEqual(by_name["render --check"].status, "ok")
-        self.assertEqual(by_name["rendered ben"].status, "ok")
+        self.assertEqual(by_name["rendered build"].status, "ok")
         self.assertIn(code, (0, 1))
 
     def test_doctor_flags_missing_config_and_stale_render(self) -> None:
         from trellis_mcp.doctor import FAIL, WARN, run_doctor
 
         main(["render", "--project", str(self.project), "--plugin-root", str(self.plugin)])
-        (self.project / ".trellis/agents/ben/CLAUDE.md").write_text("changed")
+        (self.project / ".trellis/agents/build/CLAUDE.md").write_text("changed")
         stale = {c.name: c for c in run_doctor(self.project, plugin_root=str(self.plugin))}
         self.assertEqual(stale["render --check"].status, WARN)
         (self.project / ".trellis/config.yml").unlink()
@@ -85,7 +85,7 @@ class CliTests(unittest.TestCase):
         empty = self.root / "empty"
         empty.mkdir()
         result = subprocess.run(
-            [sys.executable, "-m", "trellis_mcp.cli", "serve", "--agent", "ben", "--project", str(empty)],
+            [sys.executable, "-m", "trellis_mcp.cli", "serve", "--agent", "build", "--project", str(empty)],
             capture_output=True,
             text=True,
             timeout=60,
@@ -103,7 +103,7 @@ class CliTests(unittest.TestCase):
                 "hook",
                 "register-subagent",
                 "--agent",
-                "ben",
+                "build",
                 "--project",
                 str(self.project),
             ],
@@ -130,23 +130,23 @@ class CliTests(unittest.TestCase):
             )
             async with Client(transport) as client:
                 names = [tool.name for tool in await client.list_tools()]
-                if agent == "ben":
+                if agent == "build":
                     result = await client.call_tool(
-                        "create_ben_workitem",
+                        "create_build_workitem",
                         {"workitem_id": "smoke-test", "title": "Smoke", "scope_body": "Scope."},
                     )
                     self.assertTrue(result.data["ok"], result.data)
                     self.assertEqual(
                         result.data["workitem_dir"],
-                        str(self.project / ".trellis/state/ben/workitems/smoke-test"),
+                        str(self.project / ".trellis/state/build/workitems/smoke-test"),
                     )
                 return names
 
         (self.project / ".trellis/config.yml").write_text("project_name: Example\n")
-        for agent in ("ben", "iris", "sunny"):
+        for agent in ("build", "spec", "lead"):
             with self.subTest(agent=agent):
                 self.assertEqual(asyncio.run(tool_names(agent)), [f.__name__ for f in TOOLSETS[agent]])
-        chat = self.project / ".trellis/state/ben/workitems/smoke-test/chat.md"
+        chat = self.project / ".trellis/state/build/workitems/smoke-test/chat.md"
         self.assertIn("**Project:** Example", chat.read_text())
 
     def test_importing_the_server_has_no_side_effects(self) -> None:

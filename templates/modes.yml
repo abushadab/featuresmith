@@ -2,9 +2,9 @@
 # `mode` in .trellis/config.yml picks a column; `models:` and `efforts:` override single roles.
 # saver (default): every Opus role at medium effort. deep: the original setup, with high effort on reviews and advisors.
 deep:
-  sunny: {model: opus, effort: medium}
-  iris: {model: opus, effort: medium}
-  ben: {model: opus, effort: medium}
+  lead: {model: opus, effort: medium}
+  spec: {model: opus, effort: medium}
+  build: {model: opus, effort: medium}
   scout: {model: sonnet, effort: medium}
   researcher: {model: sonnet, effort: high}
   assignment-engineer: {model: opus, effort: medium}
@@ -20,9 +20,9 @@ deep:
   independent_final_validator: {model: opus, effort: high}
   investigator: {model: opus, effort: high}
 saver:
-  sunny: {model: opus, effort: medium}
-  iris: {model: opus, effort: medium}
-  ben: {model: opus, effort: medium}
+  lead: {model: opus, effort: medium}
+  spec: {model: opus, effort: medium}
+  build: {model: opus, effort: medium}
   scout: {model: sonnet, effort: medium}
   researcher: {model: sonnet, effort: high}
   assignment-engineer: {model: opus, effort: medium}

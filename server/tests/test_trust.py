@@ -256,7 +256,7 @@ class SessionTrustTests(SessionTestCase):
         self.fake.set_responses([{"final": DONE}, {"final": DONE}])
         file = self.config_dir / ".claude.json"
         self.assertFalse(file.exists())
-        session_id = self.store.start("iris", "Go.", "x")["session_id"]
+        session_id = self.store.start("spec", "Go.", "x")["session_id"]
         self.assertTrue(json.loads(file.read_text())["projects"][str(self.project)]["hasTrustDialogAccepted"])
         self.wait_finished(session_id)
         file.write_text(json.dumps({"projects": {}}))  # trust revoked in the meantime
@@ -268,7 +268,7 @@ class SessionTrustTests(SessionTestCase):
         (self.config_dir / ".claude.json").write_text("{ broken")
         with mock.patch.object(trust_module.time, "sleep"):
             with self.assertRaisesRegex(SessionError, "not valid JSON.*trust dialog"):
-                self.store.start("iris", "Go.", "x")
+                self.store.start("spec", "Go.", "x")
         self.assertEqual(self.fake.invocations(), [])
         self.assertEqual(self.store.all(), [])
 
@@ -279,7 +279,7 @@ class SessionTrustTests(SessionTestCase):
 
         (self.config_dir / ".claude.json").write_text("{ broken")
         with mock.patch.object(trust_module.time, "sleep"):
-            result = asyncio.run(session_tools.start_session("ben", "Go.", "x"))
+            result = asyncio.run(session_tools.start_session("build", "Go.", "x"))
         self.assertFalse(result["ok"])
         self.assertIn("trust", result["error"])
 

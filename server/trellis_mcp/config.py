@@ -31,7 +31,7 @@ KNOWN_KEYS = {
     "models",
     "mode",
     "efforts",
-    "sunny",
+    "lead",
     "claude_projects_root",
     "context_window_tokens",
     "claude_executable",
@@ -48,7 +48,7 @@ class ConfigError(ValueError):
 
 @dataclass(frozen=True)
 class GitConfig:
-    branch_prefix: str = "ben/"
+    branch_prefix: str = "build/"
     work_branch_prefix: str = "work/"
     commit_name: str | None = None
     commit_email: str | None = None
@@ -62,7 +62,7 @@ class ToolsConfig:
 
 
 @dataclass(frozen=True)
-class SunnyConfig:
+class LeadConfig:
     autonomy: str = "technical"
     usage_threshold: int = 75
 
@@ -84,7 +84,7 @@ class TrellisConfig:
     models: dict[str, str] = field(default_factory=dict)
     mode: str = "saver"
     efforts: dict[str, str] = field(default_factory=dict)
-    sunny: SunnyConfig = field(default_factory=SunnyConfig)
+    lead: LeadConfig = field(default_factory=LeadConfig)
     claude_projects_root: Path | None = None
     context_window_tokens: int | None = None
     claude_executable: str = "claude"
@@ -175,9 +175,9 @@ class TrellisConfig:
             "models": dict(self.models),
             "mode": self.mode,
             "efforts": dict(self.efforts),
-            "sunny": {
-                "autonomy": self.sunny.autonomy,
-                "usage_threshold": self.sunny.usage_threshold,
+            "lead": {
+                "autonomy": self.lead.autonomy,
+                "usage_threshold": self.lead.usage_threshold,
             },
         }
         for part in key.split("."):
@@ -264,13 +264,13 @@ def parse_config(data: Any, project_dir: Path) -> TrellisConfig:
     serena_url = _opt_str(tools_raw, "serena_url")
     tools = ToolsConfig(serena=serena, serena_url=serena_url, playwright=str(playwright))
 
-    sunny_raw = _mapping(data, "sunny")
-    autonomy = sunny_raw.get("autonomy", "technical")
-    _expect(autonomy in AUTONOMY_MODES, "sunny.autonomy must be technical or none")
-    threshold = sunny_raw.get("usage_threshold", 75)
+    lead_raw = _mapping(data, "lead")
+    autonomy = lead_raw.get("autonomy", "technical")
+    _expect(autonomy in AUTONOMY_MODES, "lead.autonomy must be technical or none")
+    threshold = lead_raw.get("usage_threshold", 75)
     _expect(
         isinstance(threshold, int) and not isinstance(threshold, bool) and 1 <= threshold <= 100,
-        "sunny.usage_threshold must be an integer from 1 to 100",
+        "lead.usage_threshold must be an integer from 1 to 100",
     )
 
     models_raw = _mapping(data, "models")
@@ -323,7 +323,7 @@ def parse_config(data: Any, project_dir: Path) -> TrellisConfig:
         models=dict(models_raw),
         mode=mode,
         efforts=dict(efforts_raw),
-        sunny=SunnyConfig(autonomy=autonomy, usage_threshold=threshold),
+        lead=LeadConfig(autonomy=autonomy, usage_threshold=threshold),
         claude_projects_root=Path(projects_raw).expanduser() if projects_raw else None,
         context_window_tokens=window,
         claude_executable=executable.strip() if executable else "claude",

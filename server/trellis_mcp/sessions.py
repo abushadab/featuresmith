@@ -1,7 +1,7 @@
-"""Headless Iris and Ben sessions driven by Sunny (DESIGN section 10).
+"""Headless spec and build sessions driven by the lead agent (DESIGN section 10).
 
 A session is a series of ``claude -p`` turns that share one Claude session id. Each turn is a
-detached process; the record in ``state/sunny/sessions/<id>.json`` says which one is current.
+detached process; the record in ``state/lead/sessions/<id>.json`` says which one is current.
 The status comes from the recorded PID plus the stream-json log, so any process (the MCP
 server, ``trellis wait``, ``trellis watch-usage``) can answer it without talking to the others.
 """
@@ -26,7 +26,7 @@ from .tools_path import resolve_executable
 from .trust import TrustError, ensure_trusted, explain_failure, trust_roots
 from .workflow_common import file_lock
 
-LAUNCHABLE_AGENTS = ("iris", "ben")
+LAUNCHABLE_AGENTS = ("spec", "build")
 RUNNING, IDLE, PAUSED, FAILED = "running", "idle", "paused", "failed"
 TURN_STATUSES = ("done", "needs_decision", "blocked", "handed_off", "in_progress")
 SESSION_ID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -263,7 +263,7 @@ class SessionStore:
 
     def start(self, agent: str, prompt: str, label: str, priority: int = 50) -> dict[str, Any]:
         if agent not in LAUNCHABLE_AGENTS:
-            raise SessionError("agent must be 'iris' or 'ben'")
+            raise SessionError("agent must be 'spec' or 'build'")
         if not prompt.strip():
             raise SessionError("prompt must not be empty")
         if not label.strip():

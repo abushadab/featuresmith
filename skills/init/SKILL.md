@@ -53,7 +53,7 @@ exist, likely docs such as `docs/`, `README.md`, a `Makefile` or `package.json` 
    - Runtime guide: how to run, test and seed the app locally.
    - Design authority: a UI spec or design lab path or URL. Setting it turns on the design review lens.
 5. Stage: `pre_production` (default; no backward-compatibility work) or `production`.
-6. Git: Ben's branch prefix (default `ben/`), working branch prefix (default `work/`), and the commit
+6. Git: Ben's branch prefix (default `build/`), working branch prefix (default `work/`), and the commit
    identity for agent commits (default: use git config; show the current `git config user.name` and
    `user.email`).
 7. `commit_specs` (default yes): whether Iris commits specs and Ben commits plans.
@@ -105,7 +105,7 @@ the trust state.
 Summarize in a few lines: what was written, the doctor result, and how to start (re-run `trellis doctor` after the trust step so its report matches):
 
 ```bash
-cd .trellis/agents/sunny && claude
+cd .trellis/agents/lead && claude
 ```
 
 Tell the user:

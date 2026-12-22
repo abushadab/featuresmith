@@ -10,7 +10,7 @@ Re-render the Trellis agent folders for this project. Run it after the plugin is
 `.trellis/config.yml` is edited. The plugin lives at `${CLAUDE_PLUGIN_ROOT}`.
 
 1. Find the project directory and keep it for every command below. The session may be running in
-   `.trellis/agents/sunny`, so never use `$PWD` directly:
+   `.trellis/agents/lead`, so never use `$PWD` directly:
 
    ```bash
    PROJECT="$(git rev-parse --show-toplevel)"
@@ -39,7 +39,7 @@ Re-render the Trellis agent folders for this project. Run it after the plugin is
    ```
 
 5. Report the result in a few lines. A running Sunny session keeps the old prompts until it is restarted
-   (`cd .trellis/agents/sunny && claude`). Iris and Ben pick up the new files the next time Sunny starts or
+   (`cd .trellis/agents/lead && claude`). Iris and Ben pick up the new files the next time Sunny starts or
    resumes them.
 
 Never read, edit or delete anything under `.trellis/state/`. Never push.

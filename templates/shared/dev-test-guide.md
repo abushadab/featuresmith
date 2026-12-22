@@ -57,7 +57,7 @@ Bind runtime evidence to the exact implementation commit. Record which account, 
 
 - Preserve unrelated user changes.
 - Do not rewrite shared history or rebase shared branches.
-- Do not push, pull, fetch, merge, open pull requests, or change remotes. Sunny asks the user for those.
+- Do not push, pull, fetch, merge, open pull requests, or change remotes. The lead agent asks the user for those.
 - Follow the repository's commit rules (for example sign-off requirements) when its instructions state them.
 
 ## Destructive Operations
