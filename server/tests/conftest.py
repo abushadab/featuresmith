@@ -23,6 +23,6 @@ def bare_executable_names(request, monkeypatch):
     """Render output must not depend on where this machine keeps uv; tools_path has its own tests."""
     if request.node.module.__name__.endswith("test_tools_path"):
         return
-    import trellis_mcp.render as render
+    import featuresmith_mcp.render as render
 
     monkeypatch.setattr(render, "resolve_executable", lambda name: name)

@@ -73,7 +73,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "{{path:trellis_cmd}} hook register-subagent --agent spec --project \"{{path:project_dir}}\""
+            "command": "{{path:featuresmith_cmd}} hook register-subagent --agent spec --project \"{{path:project_dir}}\""
           }
         ]
       }

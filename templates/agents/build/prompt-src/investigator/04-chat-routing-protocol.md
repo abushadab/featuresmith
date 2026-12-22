@@ -2,7 +2,7 @@
 
 ### Channel rules
 
-{{shared:trellis-chat}}
+{{shared:featuresmith-chat}}
 
 ### Use a current result
 

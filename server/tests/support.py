@@ -1,4 +1,4 @@
-"""Shared test setup: a temporary Trellis project with configured settings."""
+"""Shared test setup: a temporary Featuresmith project with configured settings."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from trellis_mcp import settings as settings_module
-from trellis_mcp.paths import Paths
-from trellis_mcp.settings import Settings
+from featuresmith_mcp import settings as settings_module
+from featuresmith_mcp.paths import Paths
+from featuresmith_mcp.settings import Settings
 
 
 class ProjectTestCase(unittest.TestCase):

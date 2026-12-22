@@ -1,4 +1,4 @@
-from trellis_mcp.sessions import parse_decisions, parse_turn_status
+from featuresmith_mcp.sessions import parse_decisions, parse_turn_status
 
 
 FENCED = """Done.

@@ -2,7 +2,7 @@
 
 ### Shared chat
 
-{{shared:trellis-chat}}
+{{shared:featuresmith-chat}}
 
 ### Launch
 

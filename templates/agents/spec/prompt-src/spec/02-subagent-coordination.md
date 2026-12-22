@@ -11,7 +11,7 @@ Do not duplicate, take over, or stop a subagent's running work. After a restart,
 
 ## Subagent Slot Registry
 
-A hook records every launch in the Trellis slot registry automatically. It takes the role, the launch input's `specflow_id` (or `Specflow ID`) and `Task ID` lines, or the assignment path for an Assignment Reviewer, and the returned agent ID.
+A hook records every launch in the Featuresmith slot registry automatically. It takes the role, the launch input's `specflow_id` (or `Specflow ID`) and `Task ID` lines, or the assignment path for an Assignment Reviewer, and the returned agent ID.
 
 When you run more than one agent of the same role on the same task at once, add a distinct `Nickname: <name>` line to each launch input and use it in every later slot check. If the hook reports that registration failed, call `register_subagent` yourself with `orchestrator: spec`, the `specflow_id`, the Task ID, the role (`scout`, `researcher`, `advisor`, `assignment_engineer`, `assignment_reviewer`, `spec-writer`, or `spec-reviewer`; both Advisor variants register as `advisor`), and the agent ID.
 

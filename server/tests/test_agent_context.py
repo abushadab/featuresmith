@@ -8,8 +8,8 @@ from pathlib import Path
 
 from support import ProjectTestCase
 
-from trellis_mcp.agent_context import context_window_tokens, evaluate_subagent_context
-from trellis_mcp.registry_tools import check_subagent_context
+from featuresmith_mcp.agent_context import context_window_tokens, evaluate_subagent_context
+from featuresmith_mcp.registry_tools import check_subagent_context
 
 
 class AgentContextTests(ProjectTestCase):
@@ -149,7 +149,7 @@ class AgentContextTests(ProjectTestCase):
     def test_unconfigured_window_measures_a_subagent_against_200k(self) -> None:
         import dataclasses
 
-        from trellis_mcp import settings as settings_module
+        from featuresmith_mcp import settings as settings_module
 
         settings_module.configure(dataclasses.replace(self.settings, context_window_tokens=None))
         self._write_transcript([self._request(1, cached=100_000, model="claude-sonnet-5-5")])

@@ -1,4 +1,4 @@
-"""Load and validate ``<project>/.trellis/config.yml`` (DESIGN section 3)."""
+"""Load and validate ``<project>/.featuresmith/config.yml`` (DESIGN section 3)."""
 
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ class LeadConfig:
 
 
 @dataclass(frozen=True)
-class TrellisConfig:
+class FeaturesmithConfig:
     project_dir: Path
     project_name: str
     repo_root: Path
@@ -230,7 +230,7 @@ def _mapping(data: dict[str, Any], key: str) -> dict[str, Any]:
     return value
 
 
-def parse_config(data: Any, project_dir: Path) -> TrellisConfig:
+def parse_config(data: Any, project_dir: Path) -> FeaturesmithConfig:
     _expect(isinstance(data, dict), "config.yml must contain a mapping at the top level")
     project_dir = Path(project_dir).expanduser().resolve()
 
@@ -307,7 +307,7 @@ def parse_config(data: Any, project_dir: Path) -> TrellisConfig:
         "claude_executable must be a non-empty string or null",
     )
 
-    return TrellisConfig(
+    return FeaturesmithConfig(
         project_dir=project_dir,
         project_name=name.strip(),
         repo_root=repo_root,
@@ -337,11 +337,11 @@ def _prefix(raw: dict[str, Any], key: str, default: str) -> str:
     return value
 
 
-def load_config(project_dir: str | Path) -> TrellisConfig:
+def load_config(project_dir: str | Path) -> FeaturesmithConfig:
     project = Path(project_dir).expanduser().resolve()
     path = Paths(project).config_path
     if not path.is_file():
-        raise ConfigError(f"No Trellis config at {path}. Run /trellis:init first.")
+        raise ConfigError(f"No Featuresmith config at {path}. Run /featuresmith:init first.")
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as exc:

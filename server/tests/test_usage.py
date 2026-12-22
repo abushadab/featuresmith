@@ -15,12 +15,12 @@ from unittest import mock
 from fixture_templates import write_project
 from test_sessions import DONE, SessionTestCase
 
-from trellis_mcp import usage as usage_module
-from trellis_mcp.cli import main
-from trellis_mcp.doctor import OK, WARN, run_doctor
-from trellis_mcp.paths import Paths
-from trellis_mcp.sessions import SessionStore
-from trellis_mcp.usage import (
+from featuresmith_mcp import usage as usage_module
+from featuresmith_mcp.cli import main
+from featuresmith_mcp.doctor import OK, WARN, run_doctor
+from featuresmith_mcp.paths import Paths
+from featuresmith_mcp.sessions import SessionStore
+from featuresmith_mcp.usage import (
     UsageUnavailable,
     describe,
     fetch_usage,
@@ -122,7 +122,7 @@ class UsageFetchTests(UsageTestCase):
         self.assertTrue(lines[1].startswith("7-day: 12% used, resets "))
 
     def test_unusable_payloads_are_errors(self) -> None:
-        from trellis_mcp.usage import UsageError
+        from featuresmith_mcp.usage import UsageError
 
         for payload in ([], {}, {"five_hour": {"utilization": "high"}}):
             with self.subTest(payload=payload):
@@ -153,8 +153,8 @@ class UsageFetchTests(UsageTestCase):
         self.assertNotIn(TOKEN, out.getvalue())
 
     def test_doctor_reports_whether_usage_can_read_a_token(self) -> None:
-        (self.project / ".trellis").mkdir(exist_ok=True)
-        (self.project / ".trellis" / "config.yml").write_text("project_name: Example\n")
+        (self.project / ".featuresmith").mkdir(exist_ok=True)
+        (self.project / ".featuresmith" / "config.yml").write_text("project_name: Example\n")
         check = {c.name: c for c in run_doctor(self.project)}["usage token"]
         self.assertEqual(check.status, WARN)
         self.assertIn("usage: unavailable", check.detail)
@@ -207,7 +207,7 @@ class WaitTests(SessionTestCase):
             1,
         )
         self.assertEqual(out.getvalue(), "timeout\n")
-        from trellis_mcp.sessions import SessionError
+        from featuresmith_mcp.sessions import SessionError
 
         with self.assertRaises(SessionError):
             wait_for_sessions(self.store, ["00000000-0000-4000-8000-000000000000"], out=io.StringIO())
@@ -218,7 +218,7 @@ class WaitTests(SessionTestCase):
         )
         self.fake.set_responses([{"final": DONE}])
         store = SessionStore(
-            __import__("trellis_mcp.paths", fromlist=["Paths"]).Paths.for_project(project),
+            __import__("featuresmith_mcp.paths", fromlist=["Paths"]).Paths.for_project(project),
             str(self.fake.executable),
         )
         store.paths.agent_root("spec").mkdir(parents=True)
@@ -227,7 +227,7 @@ class WaitTests(SessionTestCase):
             [
                 sys.executable,
                 "-m",
-                "trellis_mcp.cli",
+                "featuresmith_mcp.cli",
                 "wait",
                 "--project",
                 str(project),
@@ -301,7 +301,7 @@ class WatchUsageTests(UsageTestCase):
     def test_it_pauses_only_by_the_recorded_pid(self) -> None:
         first, second = self.start_running(10, 10)
         record = self.store.get(second)
-        with mock.patch("trellis_mcp.sessions.os.kill") as kill:
+        with mock.patch("featuresmith_mcp.sessions.os.kill") as kill:
             self.watch(self.usage(99))
         kill.assert_called_once_with(record["pid"], signal.SIGINT)
         os.kill(record["pid"], signal.SIGKILL)  # the mocked kill left it alive
@@ -361,7 +361,7 @@ class WatchUsageTests(UsageTestCase):
         self.assertEqual((code, out), (0, "usage: unavailable"))
 
     def test_fetch_errors_are_retried(self) -> None:
-        from trellis_mcp.usage import UsageError
+        from featuresmith_mcp.usage import UsageError
 
         (only,) = self.start_running(50)
         results = iter([UsageError("flaky"), self.usage(80)])
@@ -395,7 +395,7 @@ class WatchUsageTests(UsageTestCase):
             [
                 sys.executable,
                 "-m",
-                "trellis_mcp.cli",
+                "featuresmith_mcp.cli",
                 "watch-usage",
                 "--project",
                 str(project),
@@ -419,7 +419,7 @@ class WatchUsageTests(UsageTestCase):
             [
                 sys.executable,
                 "-m",
-                "trellis_mcp.cli",
+                "featuresmith_mcp.cli",
                 "usage",
                 "--project",
                 str(project),

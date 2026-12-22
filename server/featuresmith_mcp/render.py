@@ -1,7 +1,7 @@
-"""Render the Trellis templates into a project (DESIGN sections 2, 4 and 8).
+"""Render the Featuresmith templates into a project (DESIGN sections 2, 4 and 8).
 
 ``templates/agents/<agent>/prompt-src`` becomes
-``<project>/.trellis/agents/<agent>/CLAUDE.md`` plus ``.claude/agents/<role>.md``;
+``<project>/.featuresmith/agents/<agent>/CLAUDE.md`` plus ``.claude/agents/<role>.md``;
 ``guidance/`` is copied, ``templates/settings/<agent>.json`` becomes
 ``.claude/settings.json`` and ``.mcp.json`` is written for the agent.
 """
@@ -20,7 +20,7 @@ from typing import Any
 
 import yaml
 
-from .config import ConfigError, TrellisConfig, load_config
+from .config import ConfigError, FeaturesmithConfig, load_config
 from .paths import AGENT_NAMES, GITIGNORE_TEXT, Paths
 from .tools_path import resolve_executable
 
@@ -78,9 +78,9 @@ def find_plugin_root(explicit: str | Path | None = None) -> Path:
         if (candidate / "templates").is_dir() and (candidate / "server" / "pyproject.toml").is_file():
             return candidate
     if explicit:
-        raise RenderError(f"{Path(explicit)} is not a Trellis plugin root (no templates/ and server/)")
+        raise RenderError(f"{Path(explicit)} is not a Featuresmith plugin root (no templates/ and server/)")
     raise RenderError(
-        "Cannot find the Trellis plugin root. Pass --plugin-root <dir> (the directory that "
+        "Cannot find the Featuresmith plugin root. Pass --plugin-root <dir> (the directory that "
         "holds server/ and templates/)."
     )
 
@@ -90,7 +90,7 @@ def find_plugin_root(explicit: str | Path | None = None) -> Path:
 
 @dataclass
 class RenderContext:
-    config: TrellisConfig
+    config: FeaturesmithConfig
     plugin_root: Path
     templates_root: Path
     escape: Escape = _identity
@@ -108,8 +108,8 @@ class RenderContext:
         return self.plugin_root / "server"
 
     @property
-    def trellis_cmd(self) -> str:
-        return f"{shlex.quote(resolve_executable('uv'))} run --quiet --project {shlex.quote(str(self.server_dir))} trellis"
+    def featuresmith_cmd(self) -> str:
+        return f"{shlex.quote(resolve_executable('uv'))} run --quiet --project {shlex.quote(str(self.server_dir))} featuresmith"
 
     def with_escape(self, escape: Escape) -> RenderContext:
         clone = RenderContext(self.config, self.plugin_root, self.templates_root, escape)
@@ -123,8 +123,8 @@ class RenderContext:
             return str(self.plugin_root)
         if name == "server_dir":
             return str(self.server_dir)
-        if name == "trellis_cmd":
-            return self.trellis_cmd
+        if name == "featuresmith_cmd":
+            return self.featuresmith_cmd
         if ":" in name:
             kind, _, arg = name.partition(":")
             if kind in ("agent_root", "guidance") and arg in AGENT_NAMES:
@@ -504,7 +504,7 @@ def expand_shared(
     return expanded
 
 
-def pointer_sections(target_name: str, manifest: Manifest, config: TrellisConfig) -> str:
+def pointer_sections(target_name: str, manifest: Manifest, config: FeaturesmithConfig) -> str:
     """Config-driven "Read X completely before ..." sections for one prompt."""
 
     def selected(key: str) -> bool:
@@ -609,14 +609,14 @@ def render_settings(agent: str, ctx: RenderContext, path: Path) -> bytes:
 
 def render_mcp_json(agent: str, ctx: RenderContext) -> bytes:
     servers: dict[str, Any] = {
-        "trellis": {
+        "featuresmith": {
             "command": resolve_executable("uv"),
             "args": [
                 "run",
                 "--quiet",
                 "--project",
                 str(ctx.server_dir),
-                "trellis",
+                "featuresmith",
                 "serve",
                 "--agent",
                 agent,
@@ -633,11 +633,11 @@ def render_mcp_json(agent: str, ctx: RenderContext) -> bytes:
 
 
 def render_start_script(ctx: RenderContext) -> bytes:
-    """``.trellis/start``: run claude from the lead agent's folder, where its settings and .mcp.json are."""
+    """``.featuresmith/start``: run claude from the lead agent's folder, where its settings and .mcp.json are."""
     claude = shlex.quote(resolve_executable(ctx.config.claude_executable))
     return (
         "#!/bin/sh\n"
-        "# Written by `trellis render`. Starts the agent; arguments go to claude.\n"
+        "# Written by `featuresmith render`. Starts the agent; arguments go to claude.\n"
         f'cd "$(dirname "$0")/agents/lead" && exec {claude} "$@"\n'
     ).encode()
 
@@ -747,7 +747,7 @@ def render_project(
     templates_root: str | Path | None = None,
     agents: list[str] | None = None,
     check: bool = False,
-    config: TrellisConfig | None = None,
+    config: FeaturesmithConfig | None = None,
 ) -> RenderReport:
     try:
         config = config or load_config(project_dir)
@@ -765,7 +765,7 @@ def render_project(
         raise RenderError(f"No templates for: {', '.join(unknown)}")
 
     plans = [plan_agent(agent, ctx) for agent in chosen]
-    gitignore = config.paths.trellis_dir / ".gitignore"
+    gitignore = config.paths.featuresmith_dir / ".gitignore"
     all_files: dict[Path, bytes] = {gitignore: GITIGNORE_TEXT.encode("utf-8")}
     for plan in plans:
         all_files.update(plan.files)

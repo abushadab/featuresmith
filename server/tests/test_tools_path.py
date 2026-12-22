@@ -1,7 +1,7 @@
 import os
 import stat
 
-from trellis_mcp.tools_path import resolve_executable
+from featuresmith_mcp.tools_path import resolve_executable
 
 
 def test_finds_tool_in_fallback_dir_when_path_is_minimal(tmp_path, monkeypatch):

@@ -56,7 +56,7 @@ SETTINGS = {
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "{{path:trellis_cmd}} hook register-subagent --agent build --project {{path:project_dir}}",
+                        "command": "{{path:featuresmith_cmd}} hook register-subagent --agent build --project {{path:project_dir}}",
                     }
                 ],
             }
@@ -116,8 +116,8 @@ def write_templates(root: Path) -> Path:
 
 def write_project(root: Path, config_yaml: str | None = None, *, docs: bool = False) -> Path:
     project = root / "project"
-    (project / ".trellis").mkdir(parents=True)
-    (project / ".trellis" / "config.yml").write_text(
+    (project / ".featuresmith").mkdir(parents=True)
+    (project / ".featuresmith" / "config.yml").write_text(
         config_yaml if config_yaml is not None else "project_name: Example\n", encoding="utf-8"
     )
     if docs:

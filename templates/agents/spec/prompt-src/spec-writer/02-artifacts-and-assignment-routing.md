@@ -10,7 +10,7 @@ If the target has unexpected changes that the assigned revision does not explain
 
 ## Getting Your Assignment
 
-{{shared:trellis-tools}}
+{{shared:featuresmith-tools}}
 
 The launch message contains only `specflow_id`, Task ID, and Task Name. Call `get_spec_writer_assignment(specflow_id, task_id)` and open the assignment it returns. The lookup decides the route, mode, round, assignment path, and output path. The assignment file defines the goal, assigned inputs, boundaries, acceptance evidence needs, and revision instructions.
 

@@ -36,14 +36,14 @@ roles:
 # exactly once through {{shared:<name>}}. A shared part that sits inside an
 # {{if:...}} block still counts as included.
 required_shared:
-  spec: [authority, trellis-tools, writing, design-authority]
-  assignment-engineer: [authority, trellis-tools, communication, writing, mvp-context]
+  spec: [authority, featuresmith-tools, writing, design-authority]
+  assignment-engineer: [authority, featuresmith-tools, communication, writing, mvp-context]
   assignment-reviewer: [authority, communication, writing, mvp-context]
-  advisor: [authority, trellis-tools, serena, communication, writing, packet-artifact, assignment-check]
-  researcher: [authority, trellis-tools, serena, communication, writing, packet-artifact, assignment-check, repo-orientation]
-  scout: [authority, trellis-tools, serena, communication, writing, packet-artifact, assignment-check, repo-orientation]
-  spec-reviewer: [authority, trellis-tools, serena, communication, writing, packet-artifact, smallest-option, scope-gate, design-authority]
-  spec-writer: [authority, trellis-tools, serena, communication, writing, packet-artifact, smallest-option, scope-gate, design-authority]
+  advisor: [authority, featuresmith-tools, serena, communication, writing, packet-artifact, assignment-check]
+  researcher: [authority, featuresmith-tools, serena, communication, writing, packet-artifact, assignment-check, repo-orientation]
+  scout: [authority, featuresmith-tools, serena, communication, writing, packet-artifact, assignment-check, repo-orientation]
+  spec-reviewer: [authority, featuresmith-tools, serena, communication, writing, packet-artifact, smallest-option, scope-gate, design-authority]
+  spec-writer: [authority, featuresmith-tools, serena, communication, writing, packet-artifact, smallest-option, scope-gate, design-authority]
 
 # Pointer sections the renderer appends (DESIGN section 4). Roles not listed get none.
 # The main prompt carries its own product_doc sentence (prompt-src/spec/01-...), so it

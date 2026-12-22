@@ -17,7 +17,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-BACKUP_SUFFIX = ".trellis-bak"
+BACKUP_SUFFIX = ".featuresmith-bak"
 KEY = "hasTrustDialogAccepted"
 
 
@@ -198,7 +198,7 @@ def ensure_trusted(roots: list[Path], path: Path | None = None) -> TrustReport:
             time.sleep(0.2)  # a concurrent Claude Code write replaced ours; apply once more
     raise TrustError(
         f"Could not record workspace trust in {target}: another process kept overwriting it. "
-        "Close other Claude Code sessions and run `trellis trust` again."
+        "Close other Claude Code sessions and run `featuresmith trust` again."
     )
 
 

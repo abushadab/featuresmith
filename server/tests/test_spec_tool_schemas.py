@@ -5,7 +5,7 @@ import unittest
 
 from support import ProjectTestCase
 
-from trellis_mcp.server import create_mcp
+from featuresmith_mcp.server import create_mcp
 
 
 class SpecToolSchemaTests(ProjectTestCase):

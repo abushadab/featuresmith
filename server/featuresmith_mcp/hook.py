@@ -1,6 +1,6 @@
 """PostToolUse hook on the Agent tool: register each workflow subagent in the slot registry.
 
-Run as ``trellis hook register-subagent --agent <lead|spec|build> --project <dir>``.
+Run as ``featuresmith hook register-subagent --agent <lead|spec|build> --project <dir>``.
 
 It reads the hook input from stdin and takes:
 - the agent ID from ``tool_response.agentId``;

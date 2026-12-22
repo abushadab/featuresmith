@@ -1,4 +1,4 @@
-"""The ``trellis`` command line."""
+"""The ``featuresmith`` command line."""
 
 from __future__ import annotations
 
@@ -16,15 +16,15 @@ def _project(value: str) -> Path:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="trellis", description="Trellis: one agent that takes a feature from idea to tested code."
+        prog="featuresmith", description="Featuresmith: one agent that takes a feature from idea to tested code."
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
     serve = sub.add_parser("serve", help="run the stdio MCP server for one agent")
     serve.add_argument("--agent", required=True, choices=AGENT_NAMES)
-    serve.add_argument("--project", required=True, type=_project, help="project directory (holds .trellis/)")
+    serve.add_argument("--project", required=True, type=_project, help="project directory (holds .featuresmith/)")
 
-    render = sub.add_parser("render", help="render the templates into <project>/.trellis/agents/")
+    render = sub.add_parser("render", help="render the templates into <project>/.featuresmith/agents/")
     render.add_argument("--project", type=_project, default=Path.cwd())
     render.add_argument("--check", action="store_true", help="report stale files without writing")
     render.add_argument(
@@ -84,7 +84,7 @@ def _serve(args: argparse.Namespace) -> int:
     try:
         settings = Settings.for_project(args.project)
     except ConfigError as exc:
-        print(f"trellis serve: {exc}", file=sys.stderr)
+        print(f"featuresmith serve: {exc}", file=sys.stderr)
         return 1
     serve(args.agent, settings)
     return 0
@@ -102,7 +102,7 @@ def _render(args: argparse.Namespace) -> int:
             check=args.check,
         )
     except RenderError as exc:
-        print(f"trellis render: {exc}", file=sys.stderr)
+        print(f"featuresmith render: {exc}", file=sys.stderr)
         return 2
     for line in report.summaries:
         print(line)
@@ -110,7 +110,7 @@ def _render(args: argparse.Namespace) -> int:
         for path in report.stale:
             print(f"STALE {path}")
         if report.stale:
-            print("Run `trellis render` to regenerate.")
+            print("Run `featuresmith render` to regenerate.")
             return 1
         print(f"OK {len(report.unchanged)} file(s) up to date")
         return 0
@@ -143,12 +143,12 @@ def _trust(args: argparse.Namespace) -> int:
     try:
         config = load_config(args.project)
     except ConfigError as exc:
-        print(f"trellis trust: {exc}", file=sys.stderr)
+        print(f"featuresmith trust: {exc}", file=sys.stderr)
         return 2
     try:
         report = ensure_trusted(trust_roots(config.project_dir, config.repo_root))
     except TrustError as exc:
-        print(f"trellis trust: {explain_failure(exc, config.project_dir)}", file=sys.stderr)
+        print(f"featuresmith trust: {explain_failure(exc, config.project_dir)}", file=sys.stderr)
         return 1
     for line in report.lines():
         print(line)
@@ -166,7 +166,7 @@ def _wait(args: argparse.Namespace) -> int:
             store, args.session, interval=args.interval, timeout=args.timeout, out=sys.stdout
         )
     except (ConfigError, SessionError) as exc:
-        print(f"trellis wait: {exc}", file=sys.stderr)
+        print(f"featuresmith wait: {exc}", file=sys.stderr)
         return 2
 
 
@@ -191,11 +191,11 @@ def _watch_usage(args: argparse.Namespace) -> int:
     try:
         store, config = _store(args.project)
     except ConfigError as exc:
-        print(f"trellis watch-usage: {exc}", file=sys.stderr)
+        print(f"featuresmith watch-usage: {exc}", file=sys.stderr)
         return 2
     threshold = args.threshold if args.threshold is not None else config.lead.usage_threshold
     if not 1 <= threshold <= 100:
-        print("trellis watch-usage: --threshold must be from 1 to 100", file=sys.stderr)
+        print("featuresmith watch-usage: --threshold must be from 1 to 100", file=sys.stderr)
         return 2
     from .usage import fetch_usage
 

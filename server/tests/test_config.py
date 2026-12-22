@@ -6,9 +6,9 @@ from pathlib import Path
 
 from fixture_templates import write_project
 
-from trellis_mcp.config import ConfigError, load_config, parse_config
-from trellis_mcp.paths import GITIGNORE_TEXT, Paths
-from trellis_mcp.settings import Settings
+from featuresmith_mcp.config import ConfigError, load_config, parse_config
+from featuresmith_mcp.paths import GITIGNORE_TEXT, Paths
+from featuresmith_mcp.settings import Settings
 
 
 class ConfigTests(unittest.TestCase):
@@ -39,7 +39,7 @@ class ConfigTests(unittest.TestCase):
             parse_config(["x"], self.root)
 
     def test_missing_file_points_at_init(self) -> None:
-        with self.assertRaisesRegex(ConfigError, "/trellis:init"):
+        with self.assertRaisesRegex(ConfigError, "/featuresmith:init"):
             load_config(self.root)
 
     def test_invalid_values_are_rejected(self) -> None:

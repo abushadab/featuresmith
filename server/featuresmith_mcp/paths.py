@@ -1,4 +1,4 @@
-"""Fixed on-disk layout of a Trellis project (DESIGN section 2).
+"""Fixed on-disk layout of a Featuresmith project (DESIGN section 2).
 
 Every location is derived from the project directory, so the MCP server, the
 hook and the renderer always agree without environment variables.
@@ -21,20 +21,20 @@ class Paths:
         return cls(Path(project_dir).expanduser().resolve())
 
     @property
-    def trellis_dir(self) -> Path:
-        return self.project_dir / ".trellis"
+    def featuresmith_dir(self) -> Path:
+        return self.project_dir / ".featuresmith"
 
     @property
     def config_path(self) -> Path:
-        return self.trellis_dir / "config.yml"
+        return self.featuresmith_dir / "config.yml"
 
     @property
     def start_script(self) -> Path:
-        return self.trellis_dir / "start"
+        return self.featuresmith_dir / "start"
 
     @property
     def agents_dir(self) -> Path:
-        return self.trellis_dir / "agents"
+        return self.featuresmith_dir / "agents"
 
     def agent_root(self, agent: str) -> Path:
         return self.agents_dir / agent
@@ -44,7 +44,7 @@ class Paths:
 
     @property
     def state_dir(self) -> Path:
-        return self.trellis_dir / "state"
+        return self.featuresmith_dir / "state"
 
     @property
     def registry_path(self) -> Path:
@@ -90,7 +90,7 @@ class Paths:
         """Resolve a ``{{path:name}}`` template name, without the agent argument."""
         table = {
             "project_dir": self.project_dir,
-            "trellis_dir": self.trellis_dir,
+            "featuresmith_dir": self.featuresmith_dir,
             "state_dir": self.state_dir,
             "specflows_root": self.specflows_root,
             "workitems_root": self.workitems_root,
@@ -103,7 +103,7 @@ class Paths:
 
 
 GITIGNORE_TEXT = """\
-# Managed by `trellis render`. Rendered prompts and runtime state are
+# Managed by `featuresmith render`. Rendered prompts and runtime state are
 # per-machine; specs and plans are the committed record of the workflow.
 agents/
 /start

@@ -6,7 +6,7 @@ Write only to the assignment's `Advice Packet Path`. It must be under `{{path:sp
 
 ## Getting Your Assignment
 
-{{shared:trellis-tools}}
+{{shared:featuresmith-tools}}
 
 The launch message contains only `specflow_id`, Task ID, and Task Name. Call `get_advisor_assignment(specflow_id, task_id)` and open the assignment file it returns. The assignment file defines:
 

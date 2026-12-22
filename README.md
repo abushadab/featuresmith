@@ -1,4 +1,4 @@
-# Trellis
+# Featuresmith
 
 **One agent that takes a feature from idea to tested code.**
 
@@ -8,7 +8,7 @@ subagents to plan, build, review and test. You get a finished branch to look at.
 The agent that writes the code never approves it. The agents never push on their own: you decide what
 goes out.
 
-Trellis is a Claude Code plugin that adds this to any git repository.
+Featuresmith is a Claude Code plugin that adds this to any git repository.
 
 ## How it works
 
@@ -41,34 +41,34 @@ and `build`.
 Inside Claude Code:
 
 ```text
-/plugin marketplace add abushadab/trellis
-/plugin install trellis@trellis
+/plugin marketplace add abushadab/featuresmith
+/plugin install featuresmith@featuresmith
 ```
 
 Then, in the project you want to use it in (a git repository):
 
 ```text
-/trellis:init
+/featuresmith:init
 ```
 
-Init checks your tools, asks a few questions with detected defaults, writes `.trellis/config.yml`,
-renders the agent folders and runs `trellis doctor`.
+Init checks your tools, asks a few questions with detected defaults, writes `.featuresmith/config.yml`,
+renders the agent folders and runs `featuresmith doctor`.
 
 Requirements: `claude`, `git`, `uv`, and optionally `npx` for Playwright. Linux and macOS.
 
 ## Daily use
 
 ```bash
-.trellis/start
+.featuresmith/start
 ```
 
 Run it from the project root, then describe what you want. It starts `claude` in the agent's folder, where its
-settings and `.mcp.json` are; extra arguments go to `claude`. `/trellis:init` marks the project's git root as a trusted workspace
-(`trellis trust`) so the headless sessions the agent starts keep the rendered permissions; there is no dialog to accept.
+settings and `.mcp.json` are; extra arguments go to `claude`. `/featuresmith:init` marks the project's git root as a trusted workspace
+(`featuresmith trust`) so the headless sessions the agent starts keep the rendered permissions; there is no dialog to accept.
 
 ## Config
 
-Settings live in `.trellis/config.yml`. Every key, with a comment, is in
+Settings live in `.featuresmith/config.yml`. Every key, with a comment, is in
 [`templates/config.example.yml`](templates/config.example.yml). The main ones:
 
 | Key | Meaning |
@@ -84,7 +84,7 @@ Settings live in `.trellis/config.yml`. Every key, with a comment, is in
 | `models`, `efforts` | Per-role model and effort overrides on top of the mode |
 | `lead.autonomy`, `lead.usage_threshold` | What the agent may decide alone, and the usage pause level |
 
-After editing the config, run `/trellis:update`.
+After editing the config, run `/featuresmith:update`.
 
 ### Modes
 
@@ -95,14 +95,14 @@ After editing the config, run `/trellis:update`.
 | implementation_engineer, researcher | Sonnet high | Sonnet high |
 | scout | Sonnet medium | Sonnet medium |
 
-`saver` never runs Opus at high effort; `deep` is the original setup that the workflow was proven with. Switch by setting `mode` and running `/trellis:update`; running sessions keep their old setting until they are started again.
+`saver` never runs Opus at high effort; `deep` is the original setup that the workflow was proven with. Switch by setting `mode` and running `/featuresmith:update`; running sessions keep their old setting until they are started again.
 
 ## Folder layout
 
 ```text
-<project>/.trellis/
+<project>/.featuresmith/
   config.yml                  your settings
-  .gitignore                  written by Trellis
+  .gitignore                  written by Featuresmith
   start                       starts the agent (rendered)
   agents/{lead,spec,build}/   rendered prompts, settings and .mcp.json; one working folder per agent
   state/                      registry, handoff chat, intents, specflows (specs/), workitems (plans/)
@@ -110,7 +110,7 @@ After editing the config, run `/trellis:update`.
 
 ## Committed and ignored
 
-Commit `.trellis/config.yml` and `.trellis/.gitignore`. Also committed are specs
+Commit `.featuresmith/config.yml` and `.featuresmith/.gitignore`. Also committed are specs
 (`state/spec/specflows/*/specs/`) and plans (`state/build/workitems/*/plans/`). Everything else is ignored:
 `agents/` and `start` are rendered per machine (they hold absolute paths), and the rest of `state/` is runtime data.
 
@@ -133,31 +133,31 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
   settings deny these, along with `gh`, force pushes, `git reset --hard`, `git clean` and `git stash`.
 - Only the agent you talk to can reach a remote, and only when you ask. It asks before any push, pull
   request, or deletion of branches or data.
-- Trellis writes no plugin-level hooks or MCP servers. Everything is rendered per project and can be
-  inspected under `.trellis/agents/`.
+- Featuresmith writes no plugin-level hooks or MCP servers. Everything is rendered per project and can be
+  inspected under `.featuresmith/agents/`.
 
 ## Updating
 
 ```text
-/plugin marketplace update trellis
-/plugin update trellis@trellis
-/trellis:update
+/plugin marketplace update featuresmith
+/plugin update featuresmith@featuresmith
+/featuresmith:update
 ```
 
-`/trellis:update` re-renders the agent folders and runs the health check. It never touches `state/`.
+`/featuresmith:update` re-renders the agent folders and runs the health check. It never touches `state/`.
 Restart the agent afterward.
 
 ## Known limitations
 
 - The git deny rules are a guardrail against accidental remote or destructive commands, not a sandbox. They cover the common spellings (including `git -C`, global options and an absolute path to `git`), but a determined agent could still find another route.
-- `trellis trust` rewrites `~/.claude.json`. If Claude Code writes that file at the same moment, the concurrent change can be lost. Trust is written once per project, so run `/trellis:init` while no other Claude sessions are busy.
+- `featuresmith trust` rewrites `~/.claude.json`. If Claude Code writes that file at the same moment, the concurrent change can be lost. Trust is written once per project, so run `/featuresmith:init` while no other Claude sessions are busy.
 
 ## Development
 
 ```bash
 cd server && uv run --extra test pytest -q                                  # tests
-uv run --quiet --project ./server trellis render --project <dir> --plugin-root "$PWD" --check   # is the render current?
-uv run --quiet --project ./server trellis doctor --project <dir>
+uv run --quiet --project ./server featuresmith render --project <dir> --plugin-root "$PWD" --check   # is the render current?
+uv run --quiet --project ./server featuresmith doctor --project <dir>
 claude plugin validate .
 ```
 

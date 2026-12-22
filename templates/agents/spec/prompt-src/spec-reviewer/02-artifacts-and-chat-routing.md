@@ -6,7 +6,7 @@ Write only to the assignment's `Review Packet Path`. It must be under `{{path:sp
 
 ## Getting Your Assignment
 
-{{shared:trellis-tools}}
+{{shared:featuresmith-tools}}
 
 Use `append_chat(specflow_id, author, message)` only for the short pointer to your review packet. The publication guide defines the author and message format.
 

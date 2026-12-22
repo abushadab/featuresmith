@@ -13,10 +13,10 @@ from pathlib import Path
 from fake_claude import FakeClaude
 from support import ProjectTestCase
 
-from trellis_mcp import session_tools
-from trellis_mcp import settings as settings_module
-from trellis_mcp.claude_turn import process_alive, process_start_ticks
-from trellis_mcp.sessions import (
+from featuresmith_mcp import session_tools
+from featuresmith_mcp import settings as settings_module
+from featuresmith_mcp.claude_turn import process_alive, process_start_ticks
+from featuresmith_mcp.sessions import (
     SessionError,
     SessionStore,
     parse_decisions,
@@ -28,8 +28,8 @@ DONE = """Finished the spec.
 ## Turn Status
 Status: done
 Summary: Wrote the spec and had it reviewed.
-Artifacts: /p/.trellis/state/spec/specflows/sf/specs/a-single-spec.md
-/p/.trellis/state/spec/specflows/sf/reviews/r1.md
+Artifacts: /p/.featuresmith/state/spec/specflows/sf/specs/a-single-spec.md
+/p/.featuresmith/state/spec/specflows/sf/reviews/r1.md
 """
 
 DECISION = """I need two answers.
@@ -59,8 +59,8 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(
             parsed["artifacts"],
             [
-                "/p/.trellis/state/spec/specflows/sf/specs/a-single-spec.md",
-                "/p/.trellis/state/spec/specflows/sf/reviews/r1.md",
+                "/p/.featuresmith/state/spec/specflows/sf/specs/a-single-spec.md",
+                "/p/.featuresmith/state/spec/specflows/sf/reviews/r1.md",
             ],
         )
 
@@ -262,7 +262,7 @@ class SessionStoreTests(SessionTestCase):
 
     def test_missing_agent_root_is_a_clear_error(self) -> None:
         self.paths.agent_root("build").rmdir()
-        with self.assertRaisesRegex(SessionError, "trellis render"):
+        with self.assertRaisesRegex(SessionError, "featuresmith render"):
             self.store.start("build", "Go.", "x")
 
 
@@ -321,7 +321,7 @@ class SessionToolTests(SessionTestCase):
         self.assertEqual(paused["status"], "paused")
 
     def test_tool_schemas(self) -> None:
-        from trellis_mcp.server import create_mcp
+        from featuresmith_mcp.server import create_mcp
 
         tools = {t.name: t for t in asyncio.run(create_mcp("lead").list_tools())}
         start = tools["start_session"].parameters

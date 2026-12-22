@@ -3,4 +3,4 @@ description: "{{config:project_name}} planner: turns approved specs, clear work 
 model: opus
 effort: medium
 omitClaudeMd: true
-tools: Read, Bash, Write, Edit, mcp__trellis__read_build_chats, mcp__trellis__append_build_chat{{if:serena}}, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__get_diagnostics_for_file{{/if}}
+tools: Read, Bash, Write, Edit, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat{{if:serena}}, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__get_diagnostics_for_file{{/if}}

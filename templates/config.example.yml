@@ -1,4 +1,4 @@
-# Trellis project config. Copy to <project>/.trellis/config.yml (/trellis:init does this for you).
+# Featuresmith project config. Copy to <project>/.featuresmith/config.yml (/featuresmith:init does this for you).
 # Relative paths in product_doc, runtime_guide, design_authority and project_instructions are
 # read against repo_root. repo_root itself is read against the project directory.
 

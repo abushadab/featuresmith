@@ -11,8 +11,8 @@ from pathlib import Path
 import yaml
 from fixture_templates import write_project, write_templates
 
-from trellis_mcp.config import parse_config
-from trellis_mcp.render import (
+from featuresmith_mcp.config import parse_config
+from featuresmith_mcp.render import (
     RenderContext,
     RenderError,
     process_conditionals,
@@ -58,7 +58,7 @@ class ConditionalTests(unittest.TestCase):
         self.assertEqual(self.render(text, playwright=True), "")
 
     def test_blank_line_runs_collapse_outside_code_fences(self) -> None:
-        from trellis_mcp.render import tidy_blank_lines
+        from featuresmith_mcp.render import tidy_blank_lines
 
         text = "a\n\n\n\nb\n```\nx\n\n\ny\n```\nc\n"
         self.assertEqual(tidy_blank_lines(text), "a\n\nb\n```\nx\n\n\ny\n```\nc\n")
@@ -104,10 +104,10 @@ class ValueTests(unittest.TestCase):
         self.assertEqual(out[2], str(self.project / "PRODUCT.md"))
         self.assertEqual(out[3], str(self.project))
         self.assertEqual(out[5], str(self.root / "plugin"))
-        self.assertTrue(out[6].endswith(".trellis/state/handoffs/chat.md"))
-        self.assertTrue(out[7].endswith(".trellis/agents/build"))
-        self.assertTrue(out[8].endswith(".trellis/agents/spec/guidance"))
-        self.assertTrue(out[9].endswith(".trellis/state/spec/specflows"))
+        self.assertTrue(out[6].endswith(".featuresmith/state/handoffs/chat.md"))
+        self.assertTrue(out[7].endswith(".featuresmith/agents/build"))
+        self.assertTrue(out[8].endswith(".featuresmith/agents/spec/guidance"))
+        self.assertTrue(out[9].endswith(".featuresmith/state/spec/specflows"))
         self.assertTrue(all(part.startswith("/") for part in out[3:]))
 
     def test_unknown_or_unset_values_are_errors(self) -> None:
@@ -144,7 +144,7 @@ class FixtureRenderTests(unittest.TestCase):
         self.plugin = self.root / "plugin"
         self.templates = write_templates(self.plugin)
         self.project = write_project(self.root, self.CONFIG, docs=True)
-        self.out = self.project / ".trellis" / "agents" / "build"
+        self.out = self.project / ".featuresmith" / "agents" / "build"
 
     def render(self, **kwargs):
         return render_project(self.project, plugin_root=self.plugin, **kwargs)
@@ -154,7 +154,7 @@ class FixtureRenderTests(unittest.TestCase):
         self.assertTrue(report.written)
         main = (self.out / "CLAUDE.md").read_text()
         self.assertIn("# Build agent for Example", main)
-        self.assertIn(f"`{self.project}/.trellis/state`", main)
+        self.assertIn(f"`{self.project}/.featuresmith/state`", main)
         self.assertIn("Pre-production: no compatibility work.", main)
         self.assertNotIn("Production: keep", main)
         self.assertIn("Write plainly for Example.", main)
@@ -192,20 +192,20 @@ class FixtureRenderTests(unittest.TestCase):
         command = settings["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
         self.assertEqual(
             command,
-            f"uv run --quiet --project {self.plugin}/server trellis hook register-subagent --agent build --project {self.project}",
+            f"uv run --quiet --project {self.plugin}/server featuresmith hook register-subagent --agent build --project {self.project}",
         )
         mcp = json.loads((self.out / ".mcp.json").read_text())
-        args = mcp["mcpServers"]["trellis"]["args"]
-        self.assertEqual(args[4:], ["trellis", "serve", "--agent", "build", "--project", str(self.project)])
+        args = mcp["mcpServers"]["featuresmith"]["args"]
+        self.assertEqual(args[4:], ["featuresmith", "serve", "--agent", "build", "--project", str(self.project)])
         self.assertEqual(args[:4], ["run", "--quiet", "--project", f"{self.plugin}/server"])
         self.assertEqual(mcp["mcpServers"]["serena"], {"type": "http", "url": "http://127.0.0.1:1/mcp"})
         roles = json.loads((self.out / "roles.json").read_text())
         self.assertEqual(roles, {"general_advisor": "general_advisor"})  # not a default for build
-        self.assertEqual((self.project / ".trellis" / ".gitignore").read_text()[:19], "# Managed by `trell")
+        self.assertEqual((self.project / ".featuresmith" / ".gitignore").read_text()[:19], "# Managed by `featu")
 
     def test_additional_directories_include_a_separate_repo_root(self) -> None:
         (self.project / "code").mkdir()
-        (self.project / ".trellis" / "config.yml").write_text("project_name: X\nrepo_root: code\n")
+        (self.project / ".featuresmith" / "config.yml").write_text("project_name: X\nrepo_root: code\n")
         self.render()
         settings = json.loads((self.out / ".claude" / "settings.json").read_text())
         self.assertEqual(
@@ -214,7 +214,7 @@ class FixtureRenderTests(unittest.TestCase):
         )
 
     def test_flags_off_drop_the_optional_pieces(self) -> None:
-        (self.project / ".trellis" / "config.yml").write_text(
+        (self.project / ".featuresmith" / "config.yml").write_text(
             "project_name: Example\nstage: production\ntools: {playwright: false}\n"
         )
         self.render()
@@ -229,7 +229,7 @@ class FixtureRenderTests(unittest.TestCase):
         self.assertFalse((self.out / "guidance" / "design.md").exists())
         self.assertFalse((self.out / "guidance" / "testing" / "browser.md").exists())
         mcp = json.loads((self.out / ".mcp.json").read_text())
-        self.assertEqual(list(mcp["mcpServers"]), ["trellis"])
+        self.assertEqual(list(mcp["mcpServers"]), ["featuresmith"])
 
     def test_check_mode_reports_stale_files_and_does_not_write(self) -> None:
         stale = self.render(check=True)
@@ -266,7 +266,7 @@ class FixtureRenderTests(unittest.TestCase):
     def test_a_shared_part_in_a_dead_branch_still_counts_as_included(self) -> None:
         # planner requires both `serena` and `lookups`; only one survives rendering.
         self.render()
-        (self.project / ".trellis" / "config.yml").write_text("project_name: X\n")
+        (self.project / ".featuresmith" / "config.yml").write_text("project_name: X\n")
         self.render()
         planner = (self.out / ".claude" / "agents" / "planner.md").read_text()
         self.assertIn("Use grep for lookups.", planner)
@@ -315,17 +315,17 @@ class FixtureRenderTests(unittest.TestCase):
         self.assertEqual(roles, {"general_advisor": "general_advisor", "planner_x": "planner_x"})
 
     def test_serena_without_a_url_is_an_error(self) -> None:
-        (self.project / ".trellis" / "config.yml").write_text("project_name: X\ntools: {serena: true}\n")
+        (self.project / ".featuresmith" / "config.yml").write_text("project_name: X\ntools: {serena: true}\n")
         with self.assertRaisesRegex(RenderError, "serena_url"):
             self.render()
 
     def test_missing_config_is_a_render_error(self) -> None:
-        (self.project / ".trellis" / "config.yml").unlink()
-        with self.assertRaisesRegex(RenderError, "/trellis:init"):
+        (self.project / ".featuresmith" / "config.yml").unlink()
+        with self.assertRaisesRegex(RenderError, "/featuresmith:init"):
             self.render()
 
     def test_plugin_root_must_hold_templates_and_server(self) -> None:
-        with self.assertRaisesRegex(RenderError, "not a Trellis plugin root"):
+        with self.assertRaisesRegex(RenderError, "not a Featuresmith plugin root"):
             render_project(self.project, plugin_root=self.root)
 
     def test_templates_override_and_agent_filter(self) -> None:
@@ -342,7 +342,7 @@ class FixtureRenderTests(unittest.TestCase):
             self.skipTest("git not available")
         self.render()
         subprocess.run(["git", "init", "-q", str(self.project)], check=True)
-        state = self.project / ".trellis" / "state"
+        state = self.project / ".featuresmith" / "state"
         files = {
             "spec/specflows/sf/specs/a-single-spec.md": False,
             "spec/specflows/sf/chat.md": True,
@@ -373,7 +373,7 @@ class FixtureRenderTests(unittest.TestCase):
                     str(self.project),
                     "check-ignore",
                     "-q",
-                    str(self.project / ".trellis/config.yml"),
+                    str(self.project / ".featuresmith/config.yml"),
                 ]
             ).returncode,
             0,
@@ -382,7 +382,7 @@ class FixtureRenderTests(unittest.TestCase):
     def test_fixture_style_notes_are_not_rendered(self) -> None:
         self.render()
         # STYLE.md mentions `{{if:...}}` and must not reach any output.
-        for path in (self.project / ".trellis").rglob("*"):
+        for path in (self.project / ".featuresmith").rglob("*"):
             if path.is_file():
                 self.assertNotIn("{{if:...}}", path.read_text(errors="ignore"), path)
 
@@ -417,7 +417,7 @@ class RealTemplateTests(unittest.TestCase):
         return project
 
     def assert_clean(self, project: Path) -> list[Path]:
-        files = [p for p in (project / ".trellis").rglob("*") if p.is_file()]
+        files = [p for p in (project / ".featuresmith").rglob("*") if p.is_file()]
         self.assertGreater(len(files), 20)
         for path in files:
             # The plugin checkout path is machine-specific and legitimately appears in commands.
@@ -439,7 +439,7 @@ class RealTemplateTests(unittest.TestCase):
         names = {p.name for p in files}
         self.assertIn("design-conformance-lens.md", names)
         self.assertIn("browser-guide.md", names)
-        build = project / ".trellis/agents/build"
+        build = project / ".featuresmith/agents/build"
         planner = (build / ".claude/agents/planner.md").read_text()
         self.assertIn("model: sonnet", planner)
         self.assertIn("mcp__serena__", planner)
@@ -455,20 +455,20 @@ class RealTemplateTests(unittest.TestCase):
         project = self.render(self.OFF, docs=False)
         files = self.assert_clean(project)
         self.assertNotIn("design-conformance-lens.md", {p.name for p in files})
-        build = project / ".trellis/agents/build"
+        build = project / ".featuresmith/agents/build"
         self.assertNotIn("mcp__serena__", (build / ".claude/agents/planner.md").read_text())
         self.assertNotIn("# Project Instructions", (build / "CLAUDE.md").read_text())
         mcp = json.loads((build / ".mcp.json").read_text())
-        self.assertEqual(list(mcp["mcpServers"]), ["trellis"])
+        self.assertEqual(list(mcp["mcpServers"]), ["featuresmith"])
 
     def test_every_tool_the_templates_name_exists(self) -> None:
-        from trellis_mcp.tools import TOOLSETS
+        from featuresmith_mcp.tools import TOOLSETS
 
         known = {f.__name__ for toolset in TOOLSETS.values() for f in toolset}
         used: set[str] = set()
         for path in (REAL_PLUGIN_ROOT / "templates").rglob("*"):
             if path.is_file():
-                used |= set(re.findall(r"mcp__trellis__([a-z_]+)", path.read_text(errors="ignore")))
+                used |= set(re.findall(r"mcp__featuresmith__([a-z_]+)", path.read_text(errors="ignore")))
         self.assertEqual(used - known, set())
 
     def test_no_forbidden_words_ship_in_the_templates(self) -> None:

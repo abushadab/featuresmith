@@ -4,16 +4,16 @@ from pathlib import Path
 
 import yaml
 
-from trellis_mcp.render import render_project
+from featuresmith_mcp.render import render_project
 
 PLUGIN = Path(__file__).resolve().parents[2]
 
 
 def _project(tmp_path: Path, extra: str) -> Path:
     project = tmp_path / "proj"
-    (project / ".trellis").mkdir(parents=True)
+    (project / ".featuresmith").mkdir(parents=True)
     subprocess.run(["git", "init", "-q", str(project)], check=True)
-    (project / ".trellis" / "config.yml").write_text(f"project_name: P\ntools: {{playwright: false}}\n{extra}")
+    (project / ".featuresmith" / "config.yml").write_text(f"project_name: P\ntools: {{playwright: false}}\n{extra}")
     return project
 
 
@@ -23,7 +23,7 @@ def _front(path: Path) -> dict:
 
 def _render(project: Path) -> Path:
     render_project(project, plugin_root=PLUGIN)
-    return project / ".trellis" / "agents"
+    return project / ".featuresmith" / "agents"
 
 
 def test_deep_mode_matches_the_proven_setup(tmp_path):

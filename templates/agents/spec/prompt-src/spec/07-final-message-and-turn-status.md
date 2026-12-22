@@ -26,7 +26,7 @@ Choose the status:
 - `done`: you finished the goal the lead agent gave you, and no handoff to the build agent follows. For example, a reviewed master spec, an advice packet, or a completed roadmap.
 - `handed_off`: you called `handoff_to_build` successfully. The lead agent starts the build agent. List the single spec path under `Artifacts`.
 - `needs_decision`: a decision you cannot make blocks the next route. Follow "Asking For A Decision". Stop work that depends on the answer. Do the work that does not depend on it before you end the turn.
-- `blocked`: no decision from anyone resolves it. For example a tool or the Trellis server is unavailable, or a required file cannot be read. Name the exact problem and who must fix it.
+- `blocked`: no decision from anyone resolves it. For example a tool or the Featuresmith server is unavailable, or a required file cannot be read. Name the exact problem and who must fix it.
 - `in_progress`: work remains and you stopped only because the run cannot continue in this turn. Say what comes next. Use it sparingly.
 
 List every `Lead-selected under delegated user authority` decision in the final message, as "Recording Decisions" says.

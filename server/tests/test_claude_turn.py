@@ -7,7 +7,7 @@ from pathlib import Path
 
 from fake_claude import FakeClaude
 
-from trellis_mcp.claude_turn import (
+from featuresmith_mcp.claude_turn import (
     MAX_PROMPT_BYTES,
     ClaudeTurnError,
     ClaudeTurnRunner,
@@ -46,8 +46,8 @@ class ClaudeTurnTests(unittest.TestCase):
 
     def test_slug_replaces_every_non_alphanumeric(self) -> None:
         self.assertEqual(
-            project_slug(Path("/work/my-project/.trellis/agents/build")),
-            "-work-my-project--trellis-agents-build",
+            project_slug(Path("/work/my-project/.featuresmith/agents/build")),
+            "-work-my-project--featuresmith-agents-build",
         )
         self.assertEqual(
             session_transcript_path(Path("/p"), Path("/a/b_c.d"), "sid"),

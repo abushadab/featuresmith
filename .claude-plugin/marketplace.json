@@ -1,12 +1,12 @@
 {
-  "name": "trellis",
-  "description": "Trellis: one agent that takes a feature from idea to tested code",
+  "name": "featuresmith",
+  "description": "Featuresmith: one agent that takes a feature from idea to tested code",
   "owner": {
     "name": "Abu Shadab"
   },
   "plugins": [
     {
-      "name": "trellis",
+      "name": "featuresmith",
       "source": "./",
       "description": "One agent that takes a feature from idea to tested code, in any git repository: it asks what it needs, writes the spec, and runs its own subagents to plan, build, review and test."
     }

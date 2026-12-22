@@ -1,12 +1,12 @@
 ---
 name: init
-description: Set up Trellis, one agent that takes a feature from idea to tested code, in the current git project. Interviews the user, writes .trellis/config.yml, renders the agent folders and runs the health check.
+description: Set up Featuresmith, one agent that takes a feature from idea to tested code, in the current git project. Interviews the user, writes .featuresmith/config.yml, renders the agent folders and runs the health check.
 disable-model-invocation: true
 ---
 
-# /trellis:init
+# /featuresmith:init
 
-Set up Trellis in the project that Claude Code is running in. Work through the steps in order.
+Set up Featuresmith in the project that Claude Code is running in. Work through the steps in order.
 Keep the interview short: offer a detected default for every question and accept "ok" or "defaults".
 Use the AskUserQuestion tool when it is available, otherwise ask in plain text. Ask related
 questions together in one round.
@@ -25,7 +25,7 @@ command -v npx
 ```
 
 - Not a git repository: stop and tell the user to run `git init` (or start Claude Code in the repo), then rerun.
-- `claude` missing: stop. Trellis runs its spec and build sessions with `claude -p`.
+- `claude` missing: stop. Featuresmith runs its spec and build sessions with `claude -p`.
 - `uv` or `uvx` missing: stop and point to https://docs.astral.sh/uv/ for installation.
 - `npx` missing: continue. Playwright stays off in `auto` mode; say so.
 
@@ -34,11 +34,11 @@ to set up at the top level instead (recommended) and `cd` there for the remainin
 
 ## 2. Existing config
 
-If `.trellis/config.yml` already exists, show its project name and stage and ask whether to keep it.
+If `.featuresmith/config.yml` already exists, show its project name and stage and ask whether to keep it.
 Never overwrite it without an explicit yes.
 
-- Keep: skip steps 3 and 4 and go to step 5. (If the user only wants to re-render, `/trellis:update` does that.)
-- Overwrite: copy the old file to `.trellis/config.yml.bak` first, then continue.
+- Keep: skip steps 3 and 4 and go to step 5. (If the user only wants to re-render, `/featuresmith:update` does that.)
+- Overwrite: copy the old file to `.featuresmith/config.yml.bak` first, then continue.
 
 ## 3. Interview
 
@@ -70,14 +70,14 @@ warn the user so a typo is caught now.
 ## 4. Write the config
 
 Read `${CLAUDE_PLUGIN_ROOT}/templates/config.example.yml`, apply the answers, and write
-`.trellis/config.yml`. Keep the template's comments. Use YAML `null` for unset optional values.
+`.featuresmith/config.yml`. Keep the template's comments. Use YAML `null` for unset optional values.
 Show the final file to the user.
 
 ## 5. Render and check
 
 ```bash
-uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" trellis render --project "$PWD" --plugin-root "${CLAUDE_PLUGIN_ROOT}"
-uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" trellis doctor --project "$PWD"
+uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" featuresmith render --project "$PWD" --plugin-root "${CLAUDE_PLUGIN_ROOT}"
+uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" featuresmith doctor --project "$PWD"
 ```
 
 The first run downloads dependencies and can take a minute. On a render error (exit 2), show the message
@@ -91,21 +91,21 @@ ignore `permissions.additionalDirectories` and the allow rules. Do not ask the u
 straight after rendering:
 
 ```bash
-uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" trellis trust --project "$PWD"
+uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" featuresmith trust --project "$PWD"
 ```
 
 It records `hasTrustDialogAccepted` for the project's git root, and for `repo_root`'s git root when that is a
 different repository, in `~/.claude.json` (or `$CLAUDE_CONFIG_DIR/.claude.json`). It changes only that key,
 keeps a one-time backup next to the file, and is safe to repeat. Show its output in one line. If it fails
-(exit 1), show the message and continue: the agent retries it before every session, and `trellis doctor` reports
+(exit 1), show the message and continue: the agent retries it before every session, and `featuresmith doctor` reports
 the trust state.
 
 ## 7. Finish
 
-Summarize in a few lines: what was written, the doctor result, and how to start (re-run `trellis doctor` after the trust step so its report matches):
+Summarize in a few lines: what was written, the doctor result, and how to start (re-run `featuresmith doctor` after the trust step so its report matches):
 
 ```bash
-.trellis/start
+.featuresmith/start
 ```
 
 It is run from the project root, in a terminal.
@@ -113,8 +113,8 @@ It is run from the project root, in a terminal.
 Tell the user:
 
 - They talk to one agent. It runs the spec and build work itself.
-- Suggest committing `.trellis/config.yml` and `.trellis/.gitignore`. Do not commit for them unless asked.
+- Suggest committing `.featuresmith/config.yml` and `.featuresmith/.gitignore`. Do not commit for them unless asked.
   Rendered agent folders and runtime state stay ignored, apart from specs and plans.
-- After a plugin update or a config edit, run `/trellis:update`.
+- After a plugin update or a config edit, run `/featuresmith:update`.
 
-Never push, and never touch `.trellis/state/`.
+Never push, and never touch `.featuresmith/state/`.

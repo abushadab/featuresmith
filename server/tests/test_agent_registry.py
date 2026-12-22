@@ -10,13 +10,13 @@ from pathlib import Path
 from fastmcp import Client
 from support import ProjectTestCase
 
-from trellis_mcp.agent_registry import (
+from featuresmith_mcp.agent_registry import (
     evaluate_subagent_slot,
     register_subagent_slot,
     subagent_registration,
 )
-from trellis_mcp.registry_tools import check_subagent_slot, register_subagent
-from trellis_mcp.server import create_mcp
+from featuresmith_mcp.registry_tools import check_subagent_slot, register_subagent
+from featuresmith_mcp.server import create_mcp
 
 
 class AgentRegistryTests(ProjectTestCase):

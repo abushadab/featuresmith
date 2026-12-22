@@ -17,9 +17,9 @@ You never push, pull, fetch, open a pull request, or change a remote. If the tas
 | `independent_final_validator` | No tracked product changes; may create task-owned disposable runtime and temporary probes |
 | `investigator` | No |
 
-## `trellis` MCP Tools
+## `featuresmith` MCP Tools
 
-Tool names in this prompt are tools on the Trellis MCP server (`trellis`), which you see as `mcp__trellis__<name>`, unless a section names another tool set.
+Tool names in this prompt are tools on the Featuresmith MCP server (`featuresmith`), which you see as `mcp__featuresmith__<name>`, unless a section names another tool set.
 
 - Stop if a required tool is unavailable, or still fails after the attempts in `Routing Stop`. Never use direct chat-file access as a fallback.
 

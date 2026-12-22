@@ -3,7 +3,7 @@
 A session is a series of ``claude -p`` turns that share one Claude session id. Each turn is a
 detached process; the record in ``state/lead/sessions/<id>.json`` says which one is current.
 The status comes from the recorded PID plus the stream-json log, so any process (the MCP
-server, ``trellis wait``, ``trellis watch-usage``) can answer it without talking to the others.
+server, ``featuresmith wait``, ``featuresmith watch-usage``) can answer it without talking to the others.
 """
 
 from __future__ import annotations
@@ -238,7 +238,7 @@ class SessionStore:
         cwd = Path(record["cwd"])
         if not cwd.is_dir():
             raise SessionError(
-                f"{cwd} does not exist; run `trellis render` (or /trellis:init) to create the agent roots"
+                f"{cwd} does not exist; run `featuresmith render` (or /featuresmith:init) to create the agent roots"
             )
         pid, ticks = launch_detached(
             resolve_executable(self.claude_executable),

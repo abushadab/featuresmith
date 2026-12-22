@@ -12,11 +12,18 @@ from fixture_templates import write_project
 from support import ProjectTestCase
 from test_sessions import DONE, SessionTestCase
 
-from trellis_mcp import trust as trust_module
-from trellis_mcp.cli import main
-from trellis_mcp.doctor import FAIL, OK, WARN, run_doctor
-from trellis_mcp.sessions import SessionError
-from trellis_mcp.trust import TrustError, claude_json_path, ensure_trusted, git_root, trust_roots, trust_state
+from featuresmith_mcp import trust as trust_module
+from featuresmith_mcp.cli import main
+from featuresmith_mcp.doctor import FAIL, OK, WARN, run_doctor
+from featuresmith_mcp.sessions import SessionError
+from featuresmith_mcp.trust import (
+    TrustError,
+    claude_json_path,
+    ensure_trusted,
+    git_root,
+    trust_roots,
+    trust_state,
+)
 
 
 class TrustFileTests(ProjectTestCase):
@@ -65,7 +72,7 @@ class TrustFileTests(ProjectTestCase):
     def test_one_time_backup_of_the_original(self) -> None:
         original_text = json.dumps(self.original())
         self.file.write_text(original_text)
-        backup = self.config_dir / ".claude.json.trellis-bak"
+        backup = self.config_dir / ".claude.json.featuresmith-bak"
         first = ensure_trusted([self.repo])
         self.assertEqual(first.backup, backup)
         self.assertEqual(backup.read_text(), original_text)
@@ -99,7 +106,7 @@ class TrustFileTests(ProjectTestCase):
         ensure_trusted([self.repo])
         self.assertEqual(self.file.stat().st_mode & 0o777, 0o600)
         self.assertEqual(
-            sorted(p.name for p in self.config_dir.iterdir()), [".claude.json", ".claude.json.trellis-bak"]
+            sorted(p.name for p in self.config_dir.iterdir()), [".claude.json", ".claude.json.featuresmith-bak"]
         )
 
     def test_a_symlinked_file_stays_a_symlink(self) -> None:
@@ -228,13 +235,13 @@ class TrustCommandTests(ProjectTestCase):
         self.assertIn("trust dialog", err)
 
     def test_missing_config_exits_2(self) -> None:
-        (self.app / ".trellis" / "config.yml").unlink()
+        (self.app / ".featuresmith" / "config.yml").unlink()
         self.assertEqual(self.run_main("trust", "--project", str(self.app))[0], 2)
 
     def test_doctor_reports_the_trust_state(self) -> None:
         check = {c.name: c for c in run_doctor(self.app)}["workspace trust"]
         self.assertEqual(check.status, WARN)
-        self.assertIn("trellis trust", check.detail)
+        self.assertIn("featuresmith trust", check.detail)
         self.run_main("trust", "--project", str(self.app))
         check = {c.name: c for c in run_doctor(self.app)}["workspace trust"]
         self.assertEqual(check.status, OK)
@@ -275,7 +282,7 @@ class SessionTrustTests(SessionTestCase):
     def test_the_tool_returns_the_error(self) -> None:
         import asyncio
 
-        from trellis_mcp import session_tools
+        from featuresmith_mcp import session_tools
 
         (self.config_dir / ".claude.json").write_text("{ broken")
         with mock.patch.object(trust_module.time, "sleep"):

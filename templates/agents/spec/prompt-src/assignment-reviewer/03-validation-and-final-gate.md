@@ -40,7 +40,7 @@ Report a finding only when you can fill all four Findings fields in the Output b
 
 ## Log Your Verdict
 
-Before you return, call the Trellis tool `append_assignment_log` once:
+Before you return, call the Featuresmith tool `append_assignment_log` once:
 
 - `specflow_id`: from the assignment path (`specflows/<specflow-id>/assignments/...`);
 - `author`: `Assignment Reviewer`;

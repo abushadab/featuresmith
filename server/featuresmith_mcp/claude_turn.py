@@ -1,7 +1,7 @@
 """Run one unattended agent turn as a non-interactive ``claude -p`` subprocess.
 
 The process runs in the agent's rendered root directory
-(`.trellis/agents/<agent>/`), so that directory's CLAUDE.md, .mcp.json and
+(`.featuresmith/agents/<agent>/`), so that directory's CLAUDE.md, .mcp.json and
 .claude/settings.json select the model, MCP servers, hooks and denies. Nothing here passes --model, --mcp-config or --settings (the smoke test
 adds its own isolation flags through ``extra_args``).
 """

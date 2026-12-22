@@ -5,7 +5,7 @@ Running the spec agent and the build agent uses up the user's 5-hour usage windo
 - When any session is running and no watcher is, start one in the background (`run_in_background`):
 
 ```text
-{{path:trellis_cmd}} watch-usage --project "{{path:project_dir}}" --threshold {{config:lead.usage_threshold}}
+{{path:featuresmith_cmd}} watch-usage --project "{{path:project_dir}}" --threshold {{config:lead.usage_threshold}}
 ```
 
 - If it prints `usage: unavailable`, usage cannot be read on this machine. Tell the user once. Do not start it again.

@@ -1,4 +1,4 @@
-- Read and append the shared build chat only through the `trellis` MCP tools `read_build_chats` and `append_build_chat`. For `append_build_chat`, set `author` to your role name.
+- Read and append the shared build chat only through the `featuresmith` MCP tools `read_build_chats` and `append_build_chat`. For `append_build_chat`, set `author` to your role name.
 - If either tool is unavailable or fails, stop and report it in your final reply.
 - Never read or edit `{{path:workitems_root}}/<workitem-id>/chat.md` directly, and never use file tools as a chat fallback.
 - Use shared chat only for input and result pointers. Detailed input and output stay in the linked artifacts.

@@ -2,7 +2,7 @@
 
 ### Channel Rules
 
-{{shared:trellis-chat}}
+{{shared:featuresmith-chat}}
 
 ### Challenge Target
 

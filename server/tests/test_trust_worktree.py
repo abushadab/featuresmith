@@ -1,6 +1,6 @@
 import subprocess
 
-from trellis_mcp.trust import trust_roots
+from featuresmith_mcp.trust import trust_roots
 
 
 def _git(*args, cwd):

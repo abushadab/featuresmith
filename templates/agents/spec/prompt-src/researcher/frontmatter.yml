@@ -3,7 +3,7 @@ description: "The spec agent's researcher: answers bounded specflow research que
 model: sonnet
 effort: high
 omitClaudeMd: true
-tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__trellis__get_research_assignment, mcp__trellis__append_chat{{if:serena}}, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations{{/if}}{{if:playwright}}, mcp__playwright__*{{/if}}
+tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_research_assignment, mcp__featuresmith__append_chat{{if:serena}}, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations{{/if}}{{if:playwright}}, mcp__playwright__*{{/if}}
 {{if:playwright}}mcpServers:
   - playwright:
       type: stdio

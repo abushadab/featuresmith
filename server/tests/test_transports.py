@@ -9,8 +9,8 @@ from pathlib import Path
 from fastmcp import Client
 from support import ProjectTestCase
 
-from trellis_mcp import settings as settings_module
-from trellis_mcp.build.transport import (
+from featuresmith_mcp import settings as settings_module
+from featuresmith_mcp.build.transport import (
     append_build_chat,
     count_build_chats,
     create_build_implementation_engineer_assignment,
@@ -20,21 +20,21 @@ from trellis_mcp.build.transport import (
     handoff_build_to_spec,
     read_build_chats,
 )
-from trellis_mcp.handoffs.transport import (
+from featuresmith_mcp.handoffs.transport import (
     append_handoff_chat,
     count_handoff_chats,
     read_handoff_chats,
 )
-from trellis_mcp.lead.transport import (
+from featuresmith_mcp.lead.transport import (
     append_lead_chat,
     count_lead_chats,
     create_lead_intent,
     handoff_lead_to_spec,
     read_lead_chats,
 )
-from trellis_mcp.server import create_mcp
-from trellis_mcp.spec import tools as spec_tools
-from trellis_mcp.spec.transport import (
+from featuresmith_mcp.server import create_mcp
+from featuresmith_mcp.spec import tools as spec_tools
+from featuresmith_mcp.spec.transport import (
     append_spec_assignment_log,
     append_spec_chat,
     count_spec_chats,
@@ -53,7 +53,7 @@ from trellis_mcp.spec.transport import (
     read_spec_assignment_log,
     read_spec_chats,
 )
-from trellis_mcp.tools import TOOLSETS
+from featuresmith_mcp.tools import TOOLSETS
 
 
 class WorkflowTransportTests(ProjectTestCase):
@@ -559,7 +559,7 @@ class WorkflowTransportTests(ProjectTestCase):
         self.assertIn("raw secret", append["error"])
 
     def test_state_layout_is_derived_from_the_project_directory(self) -> None:
-        state = self.project / ".trellis" / "state"
+        state = self.project / ".featuresmith" / "state"
         self.assertEqual(self.paths.state_dir, state)
         self.assertEqual(self.paths.workitems_root, state / "build" / "workitems")
         self.assertEqual(self.paths.specflows_root, state / "spec" / "specflows")

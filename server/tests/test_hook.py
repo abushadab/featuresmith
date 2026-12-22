@@ -7,10 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from trellis_mcp import settings as settings_module
-from trellis_mcp.agent_registry import subagent_registration
-from trellis_mcp.hook import parse_slot, role_map, run
-from trellis_mcp.paths import Paths
+from featuresmith_mcp import settings as settings_module
+from featuresmith_mcp.agent_registry import subagent_registration
+from featuresmith_mcp.hook import parse_slot, role_map, run
+from featuresmith_mcp.paths import Paths
 
 AGENT_ID = "a1b2c3d4e5f6a7b8c"
 
@@ -76,12 +76,12 @@ class RegisterSubagentHookTests(unittest.TestCase):
 
     def test_assignment_path_alone_identifies_the_slot_with_absolute_or_relative_paths(self) -> None:
         for path in (
-            "Read /x/.trellis/state/spec/specflows/sf-9/assignments/T9/spec-reviewer-assignment-r1.md",
+            "Read /x/.featuresmith/state/spec/specflows/sf-9/assignments/T9/spec-reviewer-assignment-r1.md",
             "Read specflows/sf-9/assignments/T9/spec-reviewer-assignment-r1.md",
         ):
             self.assertEqual(parse_slot(path)[:2], ("sf-9", "T9"))
         self.assertEqual(
-            parse_slot("see /p/.trellis/state/build/workitems/wi-2/assignments/S3/x.md")[:2], ("wi-2", "S3")
+            parse_slot("see /p/.featuresmith/state/build/workitems/wi-2/assignments/S3/x.md")[:2], ("wi-2", "S3")
         )
 
     def test_other_subagents_and_tools_are_ignored(self) -> None:

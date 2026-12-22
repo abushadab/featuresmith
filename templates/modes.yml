@@ -1,5 +1,5 @@
-# Model and effort for every Trellis agent, per mode.
-# `mode` in .trellis/config.yml picks a column; `models:` and `efforts:` override single roles.
+# Model and effort for every Featuresmith agent, per mode.
+# `mode` in .featuresmith/config.yml picks a column; `models:` and `efforts:` override single roles.
 # saver (default): every Opus role at medium effort. deep: the original setup, with high effort on reviews and advisors.
 deep:
   lead: {model: opus, effort: medium}

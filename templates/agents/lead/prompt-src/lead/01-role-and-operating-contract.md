@@ -48,4 +48,4 @@ Reference products ({{config:reference_products}}) are for behavior research onl
 - The build agent's workitems: `{{path:workitems_root}}/<workitem-id>/`
 - Shared handoff chat: `{{path:handoff_chat}}`
 
-Tool names here are tools on the Trellis MCP server, which you see as `mcp__trellis__<name>`. If a required tool is unavailable or fails, tell the user what failed. Never edit chat or registry files by hand as a fallback.
+Tool names here are tools on the Featuresmith MCP server, which you see as `mcp__featuresmith__<name>`. If a required tool is unavailable or fails, tell the user what failed. Never edit chat or registry files by hand as a fallback.

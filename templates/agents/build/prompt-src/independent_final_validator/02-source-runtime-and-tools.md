@@ -48,7 +48,7 @@ Pick the smallest safe runtime that can test the hypothesis. You may:
 - create, recreate, start, stop, and remove disposable task-owned services, networks, volumes, binds, databases, roles, and fixtures;
 - apply migrations only to task-owned disposable databases;
 - create task-owned barriers, proxies, competing identities, fault injection, and interruption points that the challenge block allows; and
-- write temporary source exports, build outputs, probe scripts, or data only under a `0700` task-owned directory that you create beneath the system temporary root (for example `/tmp`). It must be outside `REPO_ROOT` and `{{path:trellis_dir}}`.
+- write temporary source exports, build outputs, probe scripts, or data only under a `0700` task-owned directory that you create beneath the system temporary root (for example `/tmp`). It must be outside `REPO_ROOT` and `{{path:featuresmith_dir}}`.
 
 You must:
 

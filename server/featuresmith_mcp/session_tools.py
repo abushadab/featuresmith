@@ -67,7 +67,7 @@ async def start_session(
 ) -> dict[str, Any]:
     """Start a headless spec or build session in the background and return its session_id.
 
-    The process survives this server exiting. Use `trellis wait` to be woken when its turn ends,
+    The process survives this server exiting. Use `featuresmith wait` to be woken when its turn ends,
     then read_session_result.
     """
     return _call(lambda: _store().start(agent, prompt, label, priority))

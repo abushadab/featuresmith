@@ -1,4 +1,4 @@
-"""``trellis doctor``: check the machine, the config and the rendered files."""
+"""``featuresmith doctor``: check the machine, the config and the rendered files."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import ConfigError, TrellisConfig, load_config
+from .config import ConfigError, FeaturesmithConfig, load_config
 from .paths import AGENT_NAMES, Paths
 from .render import RenderError, render_project
 
@@ -35,7 +35,7 @@ def _tool(name: str, *, required: bool, why: str) -> Check:
 def _claude_check() -> Check:
     found = shutil.which("claude")
     if not found:
-        return Check(FAIL, "claude", "not on PATH (Trellis runs its spec and build sessions through it)")
+        return Check(FAIL, "claude", "not on PATH (Featuresmith runs its spec and build sessions through it)")
     try:
         result = subprocess.run([found, "--version"], capture_output=True, text=True, timeout=20)
         version = (
@@ -48,7 +48,7 @@ def _claude_check() -> Check:
     return Check(OK, "claude", f"{found} {version}".strip())
 
 
-def _trust_check(config: TrellisConfig) -> Check:
+def _trust_check(config: FeaturesmithConfig) -> Check:
     from .trust import TrustError, claude_json_path, trust_roots, trust_state
 
     roots = trust_roots(config.project_dir, config.repo_root)
@@ -63,7 +63,7 @@ def _trust_check(config: TrellisConfig) -> Check:
         WARN,
         "workspace trust",
         f"not trusted in {claude_json_path()}: {', '.join(missing)}; "
-        f"run `trellis trust --project {config.project_dir}` (sessions the agent starts do it automatically)",
+        f"run `featuresmith trust --project {config.project_dir}` (sessions the agent starts do it automatically)",
     )
 
 
@@ -72,13 +72,13 @@ def _usage_check() -> Check:
 
     if token_available():
         return Check(
-            OK, "usage token", f"`trellis usage` can read the OAuth token in {config_dir()}/.credentials.json"
+            OK, "usage token", f"`featuresmith usage` can read the OAuth token in {config_dir()}/.credentials.json"
         )
     return Check(
         WARN,
         "usage token",
         f"no OAuth token readable in {config_dir()}/.credentials.json (for example a keychain login); "
-        "`trellis usage` prints `usage: unavailable` and the usage watcher stays off",
+        "`featuresmith usage` prints `usage: unavailable` and the usage watcher stays off",
     )
 
 
@@ -95,7 +95,7 @@ def _git_repo(path: Path) -> bool:
     return result.returncode == 0
 
 
-def _config_checks(config: TrellisConfig) -> list[Check]:
+def _config_checks(config: FeaturesmithConfig) -> list[Check]:
     checks = [Check(OK, "config", str(config.paths.config_path))]
     if config.unknown_keys:
         checks.append(Check(WARN, "config keys", "unknown keys ignored: " + ", ".join(config.unknown_keys)))
@@ -118,12 +118,12 @@ def _config_checks(config: TrellisConfig) -> list[Check]:
     return checks
 
 
-def _rendered_checks(config: TrellisConfig, plugin_root: str | None, templates: str | None) -> list[Check]:
+def _rendered_checks(config: FeaturesmithConfig, plugin_root: str | None, templates: str | None) -> list[Check]:
     paths = config.paths
     checks: list[Check] = []
     present = [a for a in AGENT_NAMES if paths.agent_root(a).is_dir()]
     if not present:
-        return [Check(WARN, "rendered files", "none yet; run `trellis render` (/trellis:init does this)")]
+        return [Check(WARN, "rendered files", "none yet; run `featuresmith render` (/featuresmith:init does this)")]
     for agent in present:
         root = paths.agent_root(agent)
         missing = [
@@ -144,10 +144,10 @@ def _rendered_checks(config: TrellisConfig, plugin_root: str | None, templates: 
             checks.append(Check(OK, "render --check", "rendered files match the templates"))
         else:
             checks.append(
-                Check(WARN, "render --check", f"{len(report.stale)} file(s) stale; run `trellis render`")
+                Check(WARN, "render --check", f"{len(report.stale)} file(s) stale; run `featuresmith render`")
             )
-    if not (paths.trellis_dir / ".gitignore").is_file():
-        checks.append(Check(WARN, ".trellis/.gitignore", "missing; run `trellis render`"))
+    if not (paths.featuresmith_dir / ".gitignore").is_file():
+        checks.append(Check(WARN, ".featuresmith/.gitignore", "missing; run `featuresmith render`"))
     return checks
 
 
@@ -156,8 +156,8 @@ def run_doctor(
 ) -> list[Check]:
     checks = [Check(OK, "python", sys.version.split()[0])]
     checks.append(_claude_check())
-    checks.append(_tool("uv", required=True, why="runs the Trellis server"))
-    checks.append(_tool("uvx", required=True, why="runs the Trellis server and hooks"))
+    checks.append(_tool("uv", required=True, why="runs the Featuresmith server"))
+    checks.append(_tool("uvx", required=True, why="runs the Featuresmith server and hooks"))
     checks.append(_tool("git", required=True, why="the agents commit through git"))
     checks.append(_tool("npx", required=False, why="Playwright browser testing is skipped without it"))
 

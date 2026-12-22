@@ -33,7 +33,7 @@ def create_mcp(agent: str, settings: settings_module.Settings | None = None) -> 
         settings_module.configure(settings)
     project = settings_module.get().project_name
     server = FastMCP(
-        name=f"trellis-{agent}",
+        name=f"featuresmith-{agent}",
         instructions=AGENT_INSTRUCTIONS[agent].format(project=project),
     )
     register_tools(server, agent)

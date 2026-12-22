@@ -13,8 +13,8 @@ from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 from fixture_templates import write_project, write_templates
 
-from trellis_mcp.cli import build_parser, main
-from trellis_mcp.tools import TOOLSETS
+from featuresmith_mcp.cli import build_parser, main
+from featuresmith_mcp.tools import TOOLSETS
 
 SERVER_DIR = Path(__file__).resolve().parents[1]
 
@@ -45,11 +45,11 @@ class CliTests(unittest.TestCase):
         self.assertEqual(main(argv + ["--check"]), 1)
         self.assertEqual(main(argv), 0)
         self.assertEqual(main(argv + ["--check"]), 0)
-        (self.project / ".trellis/agents/build/CLAUDE.md").write_text("changed")
+        (self.project / ".featuresmith/agents/build/CLAUDE.md").write_text("changed")
         self.assertEqual(main(argv + ["--check"]), 1)
 
     def test_render_errors_exit_2(self) -> None:
-        (self.project / ".trellis/config.yml").unlink()
+        (self.project / ".featuresmith/config.yml").unlink()
         self.assertEqual(
             main(["render", "--project", str(self.project), "--plugin-root", str(self.plugin)]), 2
         )
@@ -61,7 +61,7 @@ class CliTests(unittest.TestCase):
         (self.project / "code").mkdir(exist_ok=True)
         code = main(["doctor", "--project", str(self.project), "--plugin-root", str(self.plugin)])
         # claude/uv/git may be missing on a bare machine; the config and render checks must pass.
-        from trellis_mcp.doctor import FAIL, run_doctor
+        from featuresmith_mcp.doctor import FAIL, run_doctor
 
         checks = run_doctor(self.project, plugin_root=str(self.plugin))
         by_name = {c.name: c for c in checks}
@@ -71,13 +71,13 @@ class CliTests(unittest.TestCase):
         self.assertIn(code, (0, 1))
 
     def test_doctor_flags_missing_config_and_stale_render(self) -> None:
-        from trellis_mcp.doctor import FAIL, WARN, run_doctor
+        from featuresmith_mcp.doctor import FAIL, WARN, run_doctor
 
         main(["render", "--project", str(self.project), "--plugin-root", str(self.plugin)])
-        (self.project / ".trellis/agents/build/CLAUDE.md").write_text("changed")
+        (self.project / ".featuresmith/agents/build/CLAUDE.md").write_text("changed")
         stale = {c.name: c for c in run_doctor(self.project, plugin_root=str(self.plugin))}
         self.assertEqual(stale["render --check"].status, WARN)
-        (self.project / ".trellis/config.yml").unlink()
+        (self.project / ".featuresmith/config.yml").unlink()
         missing = {c.name: c for c in run_doctor(self.project, plugin_root=str(self.plugin))}
         self.assertEqual(missing["config"].status, FAIL)
 
@@ -85,13 +85,13 @@ class CliTests(unittest.TestCase):
         empty = self.root / "empty"
         empty.mkdir()
         result = subprocess.run(
-            [sys.executable, "-m", "trellis_mcp.cli", "serve", "--agent", "build", "--project", str(empty)],
+            [sys.executable, "-m", "featuresmith_mcp.cli", "serve", "--agent", "build", "--project", str(empty)],
             capture_output=True,
             text=True,
             timeout=60,
         )
         self.assertEqual(result.returncode, 1)
-        self.assertIn("/trellis:init", result.stderr)
+        self.assertIn("/featuresmith:init", result.stderr)
         self.assertEqual(result.stdout, "")  # stdout belongs to the MCP protocol
 
     def test_hook_subcommand_reads_stdin_and_exits_2_on_failure(self) -> None:
@@ -99,7 +99,7 @@ class CliTests(unittest.TestCase):
             [
                 sys.executable,
                 "-m",
-                "trellis_mcp.cli",
+                "featuresmith_mcp.cli",
                 "hook",
                 "register-subagent",
                 "--agent",
@@ -125,7 +125,7 @@ class CliTests(unittest.TestCase):
         async def tool_names(agent: str) -> list[str]:
             transport = StdioTransport(
                 command=sys.executable,
-                args=["-m", "trellis_mcp.cli", "serve", "--agent", agent, "--project", str(self.project)],
+                args=["-m", "featuresmith_mcp.cli", "serve", "--agent", agent, "--project", str(self.project)],
                 env={**os.environ},
             )
             async with Client(transport) as client:
@@ -138,20 +138,20 @@ class CliTests(unittest.TestCase):
                     self.assertTrue(result.data["ok"], result.data)
                     self.assertEqual(
                         result.data["workitem_dir"],
-                        str(self.project / ".trellis/state/build/workitems/smoke-test"),
+                        str(self.project / ".featuresmith/state/build/workitems/smoke-test"),
                     )
                 return names
 
-        (self.project / ".trellis/config.yml").write_text("project_name: Example\n")
+        (self.project / ".featuresmith/config.yml").write_text("project_name: Example\n")
         for agent in ("build", "spec", "lead"):
             with self.subTest(agent=agent):
                 self.assertEqual(asyncio.run(tool_names(agent)), [f.__name__ for f in TOOLSETS[agent]])
-        chat = self.project / ".trellis/state/build/workitems/smoke-test/chat.md"
+        chat = self.project / ".featuresmith/state/build/workitems/smoke-test/chat.md"
         self.assertIn("**Project:** Example", chat.read_text())
 
     def test_importing_the_server_has_no_side_effects(self) -> None:
         code = (
-            "import trellis_mcp.server, trellis_mcp.tools, trellis_mcp.settings as s;"
+            "import featuresmith_mcp.server, featuresmith_mcp.tools, featuresmith_mcp.settings as s;"
             "import sys;"
             "assert s._current is None;"
             "print('ok')"

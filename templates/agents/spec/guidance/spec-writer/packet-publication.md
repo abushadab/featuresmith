@@ -67,7 +67,7 @@ For a scope-escalation block, also add:
 ## Git Commit
 
 {{if:commit_specs}}
-Use one short, stable `<short-scope>` slug for chat authorship. The Git repository is the one that contains `{{path:project_dir}}`. There is no separate specflows repository, and the project's `.trellis/.gitignore` already excludes specs from its ignore rules.
+Use one short, stable `<short-scope>` slug for chat authorship. The Git repository is the one that contains `{{path:project_dir}}`. There is no separate specflows repository, and the project's `.featuresmith/.gitignore` already excludes specs from its ignore rules.
 
 Stage only the assigned spec file, with `git add -- <spec-file>`. Never stage another path or change ignore rules. In the commands below, `<spec-file>` is the spec path relative to the repository root.
 
@@ -77,7 +77,7 @@ Other writers and the build agent's planner publish to the same repository, poss
 
 ```bash
 REPO="{{path:project_dir}}"
-flock -w 600 "$(git -C "$REPO" rev-parse --path-format=absolute --git-common-dir)/trellis-publication.lock" bash -c '
+flock -w 600 "$(git -C "$REPO" rev-parse --path-format=absolute --git-common-dir)/featuresmith-publication.lock" bash -c '
 set -e
 REPO="{{path:project_dir}}"
 git -C "$REPO" add -- <spec-file>
@@ -96,11 +96,11 @@ Add no `Signed-off-by` trailer.
 
 If the wait times out, try again. Never delete the lock file.
 
-`commit_specs: true` in the project's Trellis config is the user's authorization for this spec commit. Make it without asking. This does not cover push, pull, fetch, or PRs.
+`commit_specs: true` in the project's Featuresmith config is the user's authorization for this spec commit. Make it without asking. This does not cover push, pull, fetch, or PRs.
 
 Do not commit other files, push, amend, bypass hooks, or force a failed commit. If staging holds any other path, or the commit fails, report it in your final reply and do not post the chat pointer.
 {{else}}
-Do not commit. Leave the spec file at its assigned path; the user's Trellis config does not authorize spec commits.
+Do not commit. Leave the spec file at its assigned path; the user's Featuresmith config does not authorize spec commits.
 {{/if}}
 
 ## Chat Pointer

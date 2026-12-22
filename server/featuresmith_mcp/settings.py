@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from .config import TrellisConfig, default_claude_projects_root, load_config
+from .config import FeaturesmithConfig, default_claude_projects_root, load_config
 from .paths import Paths
 
 MAX_AUTHOR_LENGTH = 100
@@ -42,7 +42,7 @@ class Settings:
         return self.claude_projects_root or default_claude_projects_root()
 
     @classmethod
-    def from_config(cls, config: TrellisConfig) -> Settings:
+    def from_config(cls, config: FeaturesmithConfig) -> Settings:
         return cls(
             paths=config.paths,
             project_name=config.project_name,
@@ -75,5 +75,5 @@ def configure(settings: Settings | None) -> None:
 
 def get() -> Settings:
     if _current is None:
-        raise RuntimeError("Trellis settings are not configured; start the server through `trellis serve`")
+        raise RuntimeError("Featuresmith settings are not configured; start the server through `featuresmith serve`")
     return _current
