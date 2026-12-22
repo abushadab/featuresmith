@@ -317,3 +317,53 @@ fn a_server_ends_cleanly_when_its_client_goes_away() {
         assert_eq!((done.status.code(), error.as_str()), (Some(0), ""));
     }
 }
+
+/// Processes running in `folder`.
+#[cfg(target_os = "linux")]
+fn running_in(folder: &std::path::Path) -> Vec<u32> {
+    std::fs::read_dir("/proc")
+        .expect("proc")
+        .flatten()
+        .filter_map(|entry| entry.file_name().to_str()?.parse().ok())
+        .filter(|pid| std::fs::read_link(format!("/proc/{pid}/cwd")).is_ok_and(|cwd| cwd == folder))
+        .collect()
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn a_session_that_cannot_be_recorded_is_stopped() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let sandbox = rendered("sessions-unrecorded");
+    let mut server = sandbox.server("lead");
+    let started = start(&mut server, "first");
+    let id = started["session_id"].as_str().expect("id").to_string();
+    wait_until("the first turn to end", || {
+        let result = answer(&server.call("read_session_result", json!({"session_id": id})));
+        result["status"] != "running"
+    });
+
+    let root = record_path(&sandbox, &id);
+    let root = root.parent().expect("sessions folder");
+    let mode = |mode| std::fs::set_permissions(root, std::fs::Permissions::from_mode(mode));
+    mode(0o555).expect("read-only");
+    write(&sandbox.root.join("fake/1.sleep"), "30\n");
+    let resumed = server.call("resume_session", json!({"session_id": id, "message": "on"}));
+    mode(0o755).expect("writable again");
+
+    let folder = sandbox.project.join(".featuresmith/agents/spec");
+    // The kill is immediate; give the system a moment to take the process away.
+    std::thread::sleep(std::time::Duration::from_millis(300));
+    let left = running_in(&folder);
+    for pid in &left {
+        let pid = i32::try_from(*pid)
+            .ok()
+            .and_then(rustix::process::Pid::from_raw);
+        let _ = rustix::process::kill_process(pid.expect("pid"), rustix::process::Signal::KILL);
+    }
+    assert!(left.is_empty(), "still running: {left:?}");
+    assert!(
+        resumed.to_string().contains("so it was stopped"),
+        "{resumed}"
+    );
+}

@@ -66,6 +66,14 @@ pub fn interrupt(pid: u32) -> Result<()> {
         .map_err(|e| Error::new(format!("Cannot signal process {pid}: {e}")))
 }
 
+/// End exactly this process at once; for one that was started a moment ago and cannot be kept.
+pub fn kill(pid: u32) -> Result<()> {
+    let target = i32::try_from(pid).ok().and_then(Pid::from_raw);
+    let target = target.ok_or_else(|| Error::new(format!("Invalid process id {pid}")))?;
+    kill_process(target, Signal::KILL)
+        .map_err(|e| Error::new(format!("Cannot signal process {pid}: {e}")))
+}
+
 /// Start `command` in its own session, with no stdin and its output in two files. It outlives the
 /// caller; while the caller lives a thread reaps it.
 pub fn spawn_detached(

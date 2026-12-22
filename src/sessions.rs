@@ -362,6 +362,24 @@ impl Store {
         Ok(())
     }
 
+    /// Record a turn that just started. A process nothing knows of must not keep running.
+    fn write_launched(&self, record: &mut Record) -> Outcome<()> {
+        let Err(error) = self.write(record) else {
+            return Ok(());
+        };
+        let pid = record.pid().filter(|_| record.alive());
+        let stopped = pid.is_some_and(|pid| process::kill(pid).is_ok());
+        let what = if stopped {
+            "it was stopped"
+        } else {
+            "it could not be stopped"
+        };
+        Err(SessionError::Launch(Error::new(format!(
+            "Claude started (pid {}), but the session could not be recorded, so {what}: {error}",
+            record.int("pid")
+        ))))
+    }
+
     pub fn start(
         &self,
         agent: &str,
@@ -401,7 +419,7 @@ impl Store {
         let mut record = Record(fields);
         let lock = self.lock()?;
         self.launch(&mut record, prompt, false)?;
-        self.write(&mut record)?;
+        self.write_launched(&mut record)?;
         drop(lock);
         Ok(self.public(&record, true))
     }
@@ -420,7 +438,7 @@ impl Store {
             .into());
         }
         self.launch(&mut record, message, true)?;
-        self.write(&mut record)?;
+        self.write_launched(&mut record)?;
         drop(lock);
         Ok(self.public(&record, true))
     }
