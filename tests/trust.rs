@@ -150,6 +150,20 @@ fn a_file_that_cannot_be_read_as_expected_is_never_overwritten() {
         );
         assert_eq!(fs::read_to_string(&file).expect("read"), content);
     }
+    // The doctor reports a broken file as a problem.
+    write(&file, "{ broken");
+    let checked = finish(
+        sandbox
+            .command(PROGRAM)
+            .args(["doctor", "--project"])
+            .arg(&sandbox.project),
+        "",
+    );
+    assert!(
+        text(&checked.stdout).contains("[FAIL] workspace trust: "),
+        "{}",
+        text(&checked.stdout)
+    );
 }
 
 #[test]

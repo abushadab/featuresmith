@@ -355,6 +355,30 @@ fn equal_priorities_pause_the_most_recent_and_it_waits_for_the_reset() {
 }
 
 #[test]
+fn it_wakes_for_the_reset_however_long_the_interval_is() {
+    let sandbox = rendered("watch-wake", "");
+    log_in(&sandbox);
+    let mut server = sandbox.server("lead");
+    sleeper(&sandbox, &mut server, 0, 50);
+    let soon = (chrono::Utc::now() + chrono::Duration::seconds(3)).to_rfc3339();
+    let endpoint = Endpoint::new(vec![(200, usage_body(99.0, &soon))]);
+    assert!(text(&watch(&sandbox, &endpoint, &[]).stdout).starts_with("PAUSED "));
+    let started = std::time::Instant::now();
+    let done = run(
+        &sandbox,
+        &[
+            "watch-usage",
+            "--interval",
+            "300",
+            "--usage-url",
+            &endpoint.url,
+        ],
+    );
+    assert_eq!(text(&done.stdout), "RESET\n");
+    assert!(started.elapsed() < Duration::from_secs(30));
+}
+
+#[test]
 fn nothing_to_watch_and_no_login_end_at_once() {
     let sandbox = rendered("watch-idle", "");
     let endpoint = Endpoint::new(vec![(200, usage_body(99.0, FUTURE))]);

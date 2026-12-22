@@ -1,0 +1,40 @@
+# Where the program differs from the Python version on purpose
+
+The golden files were recorded from the Python version. `tests/golden.rs` compares byte for byte
+after replacing times, random IDs, process numbers and absolute paths. Everything else that differs is
+listed here. "Recorder" means the replacement was made while recording (`record.py`, removed with the
+Python code), so the golden file already holds the new text.
+
+## Because there is one program
+
+| Where | Python | Now | Handled by |
+| --- | --- | --- | --- |
+| `.mcp.json`, the hook command in `settings.json`, commands in the lead prompt | `uv run --quiet --project <plugin>/server featuresmith` | the path of `featuresmith` | recorder, test |
+| `.featuresmith/start`, `start.py` | rendered | gone; `featuresmith` does it. A render removes old ones | recorder |
+| `render` and `render --check` output | counts include the two start scripts; lead prompt is 10 words longer | two files and ten words less | recorder |
+| `.featuresmith/agents/version.json` | none | the version and program that rendered; not counted as an output | test leaves it out |
+| Messages that named `/featuresmith:init` | three of them | name `featuresmith setup` | recorder |
+| `doctor` | lines `python`, `uv`, `uvx` | a line `featuresmith` | test drops those lines and the problem count |
+| `--plugin-root` | an option | gone | not recorded |
+| `templates/config.example.yml`, first line | `/featuresmith:init does this for you` | `featuresmith setup does this for you` | - |
+
+## New behaviour
+
+- `featuresmith` without a command sets the project up, renders again after an update and starts the
+  lead agent. `setup` and `update` are new commands.
+- `wait` exits with 4 and a `STALLED` line when a running session shows no activity for
+  `lead.stall_minutes` (new key, default 30, 0 is off). The lead prompt says what to do then, and the
+  example config shows the key. The goldens were recorded with the new prompt text.
+- `doctor` also finds `claude` where the official installer puts it (`~/.local/bin` and the other
+  folders sessions already looked in), so it does not fail setup when PATH is short.
+- If rendering after an update fails, the old agent files are kept as long as the program they call
+  exists. A config that cannot be read stops the start.
+
+## From the libraries
+
+- MCP `initialize`: `serverInfo.version` and `capabilities` differ, and tools carry no `_meta`.
+- Validation errors have no `For further information visit https://errors.pydantic.dev/...` line.
+- The wording of command line usage errors (the exit code is still 2).
+- The reason after `usage endpoint unreachable:`.
+- The reason for hook input that starts like JSON but is not. Input that does not start like JSON
+  gives the same message as before.
