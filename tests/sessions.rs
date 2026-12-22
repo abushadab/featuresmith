@@ -1,0 +1,294 @@
+//! Sessions as processes, and several programs writing the same files at once.
+
+mod support;
+
+use std::path::PathBuf;
+
+use serde_json::{Value, json};
+use support::{Sandbox, Server, Sessions, answer, finish, text, wait_until, write};
+
+fn rendered(name: &str) -> Sandbox {
+    let sandbox = Sandbox::configured(name, "");
+    let done = finish(
+        sandbox
+            .command(support::PROGRAM)
+            .args(["render", "--project"])
+            .arg(&sandbox.project),
+        "",
+    );
+    assert!(done.status.success(), "{}", text(&done.stderr));
+    sandbox
+}
+
+fn start(server: &mut Server, prompt: &str) -> Value {
+    answer(&server.call(
+        "start_session",
+        json!({"agent": "spec", "prompt": prompt, "label": "x"}),
+    ))
+}
+
+fn record_path(sandbox: &Sandbox, id: &str) -> PathBuf {
+    sandbox
+        .project
+        .join(format!(".featuresmith/state/lead/sessions/{id}.json"))
+}
+
+fn record(sandbox: &Sandbox, id: &str) -> Value {
+    let text = std::fs::read_to_string(record_path(sandbox, id)).expect("record");
+    serde_json::from_str(&text).expect("record is JSON")
+}
+
+#[cfg(target_os = "linux")]
+fn session_and_group(pid: u64) -> (u64, u64) {
+    let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).expect("stat");
+    let fields: Vec<&str> = stat
+        .rsplit_once(')')
+        .expect("stat")
+        .1
+        .split_whitespace()
+        .collect();
+    (
+        fields[3].parse().expect("session"),
+        fields[2].parse().expect("group"),
+    )
+}
+
+#[test]
+fn a_session_is_its_own_detached_process_with_the_expected_arguments() {
+    let sandbox = rendered("sessions-detached");
+    write(&sandbox.root.join("fake/0.sleep"), "30\n");
+    let mut server = sandbox.server("lead");
+    let mut guard = Sessions {
+        server: &mut server,
+        ids: Vec::new(),
+    };
+    let started = start(guard.server, "-do the thing");
+    let id = started["session_id"].as_str().expect("id").to_string();
+    guard.ids.push(id.clone());
+    let pid = started["pid"].as_u64().expect("pid");
+    assert_eq!(started["status"], "running");
+
+    #[cfg(target_os = "linux")]
+    assert_eq!(session_and_group(pid), (pid, pid));
+
+    let invocation = sandbox.root.join("fake/invocation-0");
+    wait_until("the fake claude", || {
+        std::fs::read_to_string(&invocation).is_ok_and(|t| t.contains("stdin:"))
+    });
+    let seen = std::fs::read_to_string(invocation).expect("invocation");
+    for expected in [
+        "arg: -p\n",
+        "arg: \n-do the thing\n",
+        "arg: --output-format\n",
+        "arg: stream-json\n",
+        "arg: --verbose\n",
+        "arg: --permission-mode\n",
+        "arg: bypassPermissions\n",
+        "arg: --session-id\n",
+        &format!("arg: {id}\n"),
+        "/.featuresmith/agents/spec\n",
+        "bg_ceiling: 0\n",
+        "stdin: \n",
+    ] {
+        assert!(seen.contains(expected), "{expected:?} not in {seen:?}");
+    }
+    assert_eq!(record(&sandbox, &id)["pid"].as_u64(), Some(pid));
+
+    // Another process sees the session running.
+    let listed = answer(&sandbox.server("lead").call("list_sessions", json!({})));
+    assert_eq!(listed["sessions"][0]["status"], "running");
+
+    let refused = answer(&guard.server.call(
+        "resume_session",
+        json!({"session_id": id, "message": "more"}),
+    ));
+    assert!(
+        refused["error"]
+            .as_str()
+            .is_some_and(|e| e.contains("still running")),
+        "{refused}"
+    );
+}
+
+#[test]
+fn a_recycled_pid_is_never_signalled() {
+    let sandbox = rendered("sessions-recycled");
+    write(&sandbox.root.join("fake/0.sleep"), "30\n");
+    let mut server = sandbox.server("lead");
+    let started = start(&mut server, "go");
+    let id = started["session_id"].as_str().expect("id").to_string();
+    let pid = started["pid"].as_u64().expect("pid");
+
+    // The same PID with another start time is some other process.
+    let mut changed = record(&sandbox, &id);
+    let ticks = changed["pid_start_ticks"].as_u64().expect("ticks");
+    changed["pid_start_ticks"] = json!(1);
+    write(&record_path(&sandbox, &id), &changed.to_string());
+    let refused = answer(&server.call("pause_session", json!({"session_id": id})));
+    assert!(
+        refused["error"]
+            .as_str()
+            .is_some_and(|e| e.contains("not running")),
+        "{refused}"
+    );
+    let pid32 = u32::try_from(pid).expect("pid");
+    assert!(
+        featuresmith::process::alive(Some(pid32), Some(ticks)),
+        "it was signalled"
+    );
+
+    // With its real identity back it can be paused, and only then does it stop.
+    let mut restored = record(&sandbox, &id);
+    restored["status"] = json!("running");
+    restored["pid_start_ticks"] = json!(ticks);
+    write(&record_path(&sandbox, &id), &restored.to_string());
+    let paused = answer(&server.call("pause_session", json!({"session_id": id})));
+    assert_eq!(paused["status"], "paused", "{paused}");
+    wait_until("the process to stop", || {
+        !featuresmith::process::alive(Some(pid32), Some(ticks))
+    });
+}
+
+#[test]
+fn an_agent_folder_that_is_missing_names_render() {
+    let sandbox = Sandbox::configured("sessions-missing-root", "");
+    let mut server = sandbox.server("lead");
+    let refused = start(&mut server, "go");
+    assert!(
+        refused["error"]
+            .as_str()
+            .is_some_and(|e| e.contains("featuresmith render")),
+        "{refused}"
+    );
+    assert!(!sandbox.root.join("fake/invocation-0").exists());
+}
+
+/// Run `work` once in each of `count` threads, all starting together.
+fn together(count: usize, work: impl Fn(usize) + Sync) {
+    let barrier = std::sync::Barrier::new(count);
+    std::thread::scope(|scope| {
+        for n in 0..count {
+            let (barrier, work) = (&barrier, &work);
+            scope.spawn(move || {
+                barrier.wait();
+                work(n);
+            });
+        }
+    });
+}
+
+#[test]
+fn processes_appending_to_one_chat_lose_nothing() {
+    let sandbox = Sandbox::configured("concurrent-chat", "");
+    let created = answer(&sandbox.server("build").call(
+        "create_build_workitem",
+        json!({"workitem_id": "shared", "title": "Shared", "scope_body": "Scope"}),
+    ));
+    assert_eq!(created["ok"], true, "{created}");
+    together(4, |worker| {
+        let mut server = sandbox.server("build");
+        for n in 0..10 {
+            let done = answer(&server.call(
+                "append_build_chat",
+                json!({"workitem_id": "shared", "author": format!("w{worker}"),
+                       "message": format!("message {worker}-{n}")}),
+            ));
+            assert_eq!(done["ok"], true, "{done}");
+        }
+    });
+    let mut server = sandbox.server("build");
+    let count = answer(&server.call("count_build_chats", json!({"workitem_id": "shared"})));
+    assert_eq!(count["count"], 40);
+    let chat = std::fs::read_to_string(
+        sandbox
+            .project
+            .join(".featuresmith/state/build/workitems/shared/chat.md"),
+    )
+    .expect("chat");
+    for worker in 0..4 {
+        for n in 0..10 {
+            assert!(chat.contains(&format!("message {worker}-{n}\n")));
+        }
+    }
+}
+
+#[test]
+fn processes_registering_at_once_share_one_database() {
+    let sandbox = Sandbox::configured("concurrent-registry", "");
+    together(6, |worker| {
+        let mut server = sandbox.server("build");
+        for n in 0..5 {
+            let done = answer(&server.call(
+                "register_subagent",
+                json!({"orchestrator": "build", "workflow_id": "w", "task_id": format!("T{n}"),
+                       "role": "planner", "agent_id": format!("agent{worker}x{n}")}),
+            ));
+            assert_eq!(done["registered"], true, "{done}");
+        }
+    });
+    let db =
+        rusqlite::Connection::open(sandbox.project.join(".featuresmith/state/registry.sqlite3"))
+            .expect("open");
+    let count = |sql: &str| {
+        db.query_row(sql, [], |row| row.get::<_, i64>(0))
+            .expect("count")
+    };
+    assert_eq!(count("SELECT count(*) FROM subagent_slots"), 30);
+    // One owner per slot, however the writers interleaved.
+    assert_eq!(
+        count("SELECT count(*) FROM subagent_slots WHERE state = 'current'"),
+        5
+    );
+}
+
+#[test]
+fn processes_starting_sessions_at_once_each_get_a_record() {
+    let sandbox = rendered("concurrent-sessions");
+    together(4, |_| {
+        let mut server = sandbox.server("lead");
+        let started = start(&mut server, "go");
+        assert!(started["session_id"].is_string(), "{started}");
+    });
+    let listed = answer(&sandbox.server("lead").call("list_sessions", json!({})));
+    assert_eq!(
+        listed["sessions"].as_array().map(Vec::len),
+        Some(4),
+        "{listed}"
+    );
+}
+
+#[test]
+fn processes_trusting_different_folders_keep_each_others_entries() {
+    let sandbox = Sandbox::new("concurrent-trust");
+    let projects: Vec<PathBuf> = (0..4).map(|n| sandbox.root.join(format!("p{n}"))).collect();
+    for project in &projects {
+        std::fs::create_dir_all(project).expect("project");
+        sandbox.git_init(project);
+        write(
+            &project.join(".featuresmith/config.yml"),
+            "project_name: P\n",
+        );
+    }
+    write(
+        &sandbox.root.join("claude/.claude.json"),
+        "{\"theme\": \"dark\"}",
+    );
+    together(4, |n| {
+        let done = finish(
+            sandbox
+                .command(support::PROGRAM)
+                .args(["trust", "--project"])
+                .arg(&projects[n]),
+            "",
+        );
+        // A writer that keeps losing says so instead of pretending.
+        assert!(
+            done.status.success() || text(&done.stderr).contains("kept overwriting"),
+            "{}",
+            text(&done.stderr)
+        );
+    });
+    let after = std::fs::read_to_string(sandbox.root.join("claude/.claude.json")).expect("file");
+    let after: Value = serde_json::from_str(&after).expect("the file stays valid JSON");
+    assert_eq!(after["theme"], "dark");
+}

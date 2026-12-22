@@ -1,0 +1,1 @@
+Write plainly for {{config:project_name}}.

@@ -1,0 +1,24 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "additionalDirectories": [
+      "{{path:project_dir}}"
+    ],
+    "deny": [
+      "Bash(git push:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{path:featuresmith_cmd}} hook register-subagent --agent build --project {{path:project_dir}}"
+          }
+        ]
+      }
+    ]
+  }
+}

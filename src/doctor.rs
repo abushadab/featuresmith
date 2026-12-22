@@ -56,7 +56,8 @@ fn tool(name: &str, required: bool, why: &str) -> Check {
 }
 
 fn claude() -> Check {
-    let Some(found) = exec::which("claude") else {
+    // Also where the official installer puts it, as the sessions look for it.
+    let Some(found) = exec::which(&exec::resolve_executable("claude")) else {
         return check(
             Status::Fail,
             "claude",

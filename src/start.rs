@@ -8,7 +8,7 @@ use std::process::Command;
 use serde_json::Value;
 
 use crate::config::{self, Config};
-use crate::error::{Error, Result};
+use crate::error::Result;
 use crate::render::{self, Options, VERSION};
 use crate::sessions::Store;
 use crate::setup::{self, Outcome};
@@ -28,12 +28,22 @@ fn numbers(version: &str) -> Vec<u64> {
         .collect()
 }
 
-/// Why the rendered files must be rendered again, or `None`.
-fn outdated(config: &Config) -> Option<String> {
-    let stamp: Value = std::fs::read(config.paths().render_stamp())
+fn stamp(config: &Config) -> Value {
+    std::fs::read(config.paths().render_stamp())
         .ok()
         .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_default();
+        .unwrap_or_default()
+}
+
+fn recorded_program_exists(config: &Config) -> bool {
+    stamp(config)["program"]
+        .as_str()
+        .is_some_and(|program| Path::new(program).is_file())
+}
+
+/// Why the rendered files must be rendered again, or `None`.
+fn outdated(config: &Config) -> Option<String> {
+    let stamp = stamp(config);
     let Some(version) = stamp["version"].as_str() else {
         return Some("an earlier version".to_string());
     };
@@ -54,11 +64,16 @@ fn update_rendered(config: &Config) -> Result<()> {
         ));
         return Ok(());
     }
-    render::render_project(config, &Options::default())
-        .map_err(|e| Error::new(format!("could not update the agent files: {e}")))?;
-    say(&format!(
-        "updated the agent files from {from} to version {VERSION}."
-    ));
+    match render::render_project(config, &Options::default()) {
+        Ok(_) => say(&format!(
+            "updated the agent files from {from} to version {VERSION}."
+        )),
+        // The old files still work while the program they call exists.
+        Err(error) if recorded_program_exists(config) => say(&format!(
+            "could not update the agent files to version {VERSION}; starting with the old ones: {error}"
+        )),
+        Err(error) => bail!("could not update the agent files: {error}"),
+    }
     Ok(())
 }
 

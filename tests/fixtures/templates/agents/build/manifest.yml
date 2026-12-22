@@ -1,0 +1,35 @@
+agent: build
+main: build
+guidance_dir: guidance
+style_doc: prompt-src/STYLE.md
+
+roles:
+  - name: planner
+    parts: planner
+    frontmatter: planner/frontmatter.yml
+  - name: general_advisor
+    parts: advisor
+    frontmatter: advisor/frontmatter.general.yml
+
+required_shared:
+  build: [writing]
+  planner: [writing, lookups, serena]
+  advisor: [writing]
+
+pointers:
+  project_instructions: [build, planner]
+  runtime_guide: [build]
+  product_doc: [planner]
+
+shared_guidance:
+  - source: ../../shared/guide.md
+    dest: testing/guide.md
+  - source: ../../shared/browser.md
+    dest: testing/browser.md
+    flag: playwright
+
+conditional_guidance:
+  - path: guidance/design.md
+    flag: design_authority
+
+settings: ../../settings/build.json

@@ -1,0 +1,8 @@
+name: planner
+description: Plans work for {{config:project_name}}.
+model: opus
+tools: Read, Bash{{if:serena}}, mcp__serena__find_symbol{{if:playwright}}, mcp__playwright{{/if}}{{/if}}
+{{if:playwright}}
+mcpServers:
+  - playwright
+{{/if}}

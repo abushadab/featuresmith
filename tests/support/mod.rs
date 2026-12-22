@@ -126,6 +126,8 @@ impl Sandbox {
             .env("PATH", self.path_variable())
             .env("HOME", self.root.join("home"))
             .env("CLAUDE_CONFIG_DIR", self.root.join("claude"))
+            // The sandbox lies inside this repository; git must not find it.
+            .env("GIT_CEILING_DIRECTORIES", &self.root)
             .env("TZ", "UTC")
             .env("LANG", "C.UTF-8")
             .current_dir(&self.root);
@@ -268,4 +270,34 @@ impl Drop for Server {
         drop(self.input.take());
         let _ = self.child.wait();
     }
+}
+
+/// Kill the fake claude of a session this test started, even when an assertion fails.
+pub struct Sessions<'a> {
+    pub server: &'a mut Server,
+    pub ids: Vec<String>,
+}
+
+impl Drop for Sessions<'_> {
+    fn drop(&mut self) {
+        for id in &self.ids {
+            self.server.call("pause_session", json!({"session_id": id}));
+        }
+    }
+}
+
+/// The structured answer of a tool call.
+pub fn answer(result: &Value) -> Value {
+    result["structuredContent"].clone()
+}
+
+/// Poll until `done` answers true, for at most ten seconds.
+pub fn wait_until(what: &str, mut done: impl FnMut() -> bool) {
+    for _ in 0..500 {
+        if done() {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    panic!("timed out waiting for {what}");
 }

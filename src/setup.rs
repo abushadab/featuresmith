@@ -366,8 +366,7 @@ pub fn run(
     input: &mut impl BufRead,
     out: &mut impl Write,
 ) -> Result<Outcome> {
-    if exec::which("claude").is_none() && exec::which(&exec::resolve_executable("claude")).is_none()
-    {
+    if exec::which(&exec::resolve_executable("claude")).is_none() {
         bail!(
             "Claude Code (`claude`) is not on PATH. Install it first: https://code.claude.com/docs/en/setup"
         );
