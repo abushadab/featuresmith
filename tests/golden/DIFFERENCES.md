@@ -30,6 +30,22 @@ Python code), so the golden file already holds the new text.
 - If rendering after an update fails, the old agent files are kept as long as the program they call
   exists. A config that cannot be read stops the start.
 
+## Safety
+
+- "Set up" is per machine: the accepted settings are recorded under `~/.local/state/featuresmith`. A
+  config that runs a program, reaches outside the project or could break out of a command is listed and
+  not accepted by `--yes`. A project set up with 0.3 is asked once.
+- Committed agent files, state (other than specs and plans) and links under `.featuresmith/` are refused,
+  and render does not write through a link.
+- With `auto_trust: false`, `featuresmith` does not start the lead in an untrusted folder.
+- The hook command quotes the project folder for the shell. Ordinary paths look as before; the
+  `odd-names` golden file was changed.
+- setup leaves `git.commit_name` and `commit_email` null. setup and `doctor` warn when git has no identity
+  (the golden test drops that line).
+- `wait` starts the stall period anew after the machine slept.
+- A session that cannot be recorded is stopped.
+- Lone surrogates in JSON are accepted; `.claude.json` gets them back unchanged, and its numbers too.
+
 ## From the libraries
 
 - MCP `initialize`: `serverInfo.version` and `capabilities` differ, and tools carry no `_meta`.

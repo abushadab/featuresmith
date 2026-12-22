@@ -20,7 +20,7 @@ jobs:
         include:
           - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04 }
           - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm }
-          - { target: x86_64-apple-darwin, runner: macos-15 }
+          - { target: x86_64-apple-darwin, runner: macos-15-intel }
           - { target: aarch64-apple-darwin, runner: macos-15 }
     runs-on: ${{ matrix.runner }}
     steps:
@@ -42,6 +42,12 @@ jobs:
         run: |
           rustup toolchain install "$RUST_VERSION" --profile minimal --target ${{ matrix.target }}
           cargo "+$RUST_VERSION" build --release --locked --target ${{ matrix.target }}
+
+      - name: Test
+        run: cargo "+$RUST_VERSION" test --locked --target ${{ matrix.target }}
+
+      - name: Run the program
+        run: target/${{ matrix.target }}/release/featuresmith version
 
       - name: Name the program and write its checksum
         run: |
@@ -66,6 +72,9 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,6 +84,13 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+
+      - name: Attest where the programs were built
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/featuresmith-*-linux-musl
+            dist/featuresmith-*-apple-darwin
 
       - name: Publish
         env:

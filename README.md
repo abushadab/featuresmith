@@ -53,6 +53,15 @@ curl -fsSL https://raw.githubusercontent.com/abushadab/featuresmith/main/install
 
 This puts one program in `~/.local/bin`, checked against its SHA-256 file. It needs no `sudo`.
 
+The checksum protects against a damaged download, not against a taken-over account: whoever can change
+the release can change the checksum too. Release programs also carry a GitHub build attestation, which
+says which repository and workflow run built the file. To check it, with the
+[GitHub CLI](https://cli.github.com):
+
+```bash
+gh attestation verify ~/.local/bin/featuresmith --repo abushadab/featuresmith
+```
+
 ## Start
 
 In your project, a git repository:
@@ -64,12 +73,21 @@ featuresmith
 The first time, it detects your settings, shows them and asks one question: use these? `edit` lets you
 change the config first. Saying yes also marks the repository as a trusted folder in Claude Code's
 settings, which the background sessions need. Then it starts the agent. Later runs go straight to the
-agent. Ask for something, for example:
+agent.
+
+**The background sessions run with permission prompts switched off:** deny rules and a ban on pushing
+limit them, but this is no sandbox, so use Featuresmith only on code you trust.
+
+"Set up" is remembered per machine. A cloned project that already has a config is shown to you first.
+Settings that run a program, reach outside the project or could break out of a command (such as
+`claude_executable`, `tools.serena_url` or a `repo_root` elsewhere) are listed, need a `y`, and are
+asked again when they change. Ask for something, for example:
 
 > Add a `--json` flag to the `status` command. It prints the same fields as the table.
 
 Arguments after `--` go to `claude`, for example `featuresmith -- --continue`. For scripts,
-`featuresmith setup --yes` accepts the detected settings without a terminal.
+`featuresmith setup --yes` accepts the detected settings without a terminal, but not the listed ones.
+The agents commit with your git identity; if git has none, setup says how to set it.
 
 ## Commands
 
@@ -127,12 +145,14 @@ After editing the config, run `featuresmith render`.
 | `<project>/.featuresmith/.gitignore` | Written by Featuresmith |
 | `<project>/.featuresmith/agents/{lead,spec,build}/` | Rendered prompts, settings and `.mcp.json`; one working folder per agent |
 | `<project>/.featuresmith/state/` | Registry, handoff chat, intents, specflows (`specs/`), workitems (`plans/`), sessions |
+| `~/.local/state/featuresmith/` (or in `$XDG_STATE_HOME`) | What you accepted for each project on this machine |
 | `~/.claude.json` (or in `$CLAUDE_CONFIG_DIR`) | One trust entry per git root; the first change leaves `.claude.json.featuresmith-bak` |
 
 ## Committed and ignored
 
 Commit `.featuresmith/config.yml` and `.featuresmith/.gitignore`. Also committed are specs
-(`state/spec/specflows/*/specs/`) and plans (`state/build/workitems/*/plans/`). Everything else is ignored:
+(`state/spec/specflows/*/specs/`) and plans (`state/build/workitems/*/plans/`). Featuresmith refuses to start in a repository that commits its agent
+files, other state, or links under `.featuresmith/`. Everything else is ignored:
 `agents/` is rendered per machine (it holds absolute paths), and the rest of `state/` is runtime data.
 
 ## Usage watcher
@@ -150,6 +170,8 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
 
 ## Safety defaults
 
+- Spec and build sessions run with permission prompts switched off (`bypassPermissions`). The deny rules
+  below limit them; they are not a sandbox. Use Featuresmith on code you trust.
 - The spec and build sessions never push, pull, fetch, open pull requests or change remotes. The rendered
   settings deny these, along with `gh`, force pushes, `git reset --hard`, `git clean` and `git stash`.
 - Only the agent you talk to can reach a remote, and only when you ask. It asks before any push, pull
@@ -174,6 +196,7 @@ Config and state carry over.
 
 ```bash
 rm ~/.local/bin/featuresmith
+rm -r ~/.local/state/featuresmith
 ```
 
 In each project, remove `.featuresmith/`. That folder also holds your committed specs and plans, so keep

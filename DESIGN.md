@@ -28,8 +28,8 @@ install.sh            installs the latest release
 `featuresmith` has these commands. Exit codes: 0 done, 1 failed or (with `render --check`) stale, 2 usage
 or config error.
 
-- `featuresmith [--yes] [-- <claude args>]`: in the project found from the current folder: set up if there is no config or no rendered lead; render again if the program is newer than the rendered files (or the program they call is gone), unless a session runs; then replace itself with `claude` in `agents/lead`.
-- `setup [--yes] [--project <dir>]`: detect the settings, show them, explain the trust change, ask once, ask for `stage` only when it cannot be detected, then render, trust and run the doctor. Without a terminal it needs `--yes`.
+- `featuresmith [--yes] [-- <claude args>]`: in the project found from the current folder: set up unless this machine accepted the config, the lead is rendered and the roots are trusted; refuse committed agent files, state and links; with `auto_trust: false` stop while untrusted; render again if the program is newer than the rendered files (or the program they call is gone), unless a session runs; then replace itself with `claude` in `agents/lead`.
+- `setup [--yes] [--project <dir>]`: detect the settings, show them, explain the trust change, ask once, ask for `stage` only when it cannot be detected, then render, trust and run the doctor. Without a terminal it needs `--yes`. Values that run a program, reach outside the project or could break out of a command (`src/guard.rs`) are listed, default the answer to no and are not accepted by `--yes`; the accepted list is kept in `$XDG_STATE_HOME/featuresmith/projects/` (else `~/.local/state`). It leaves `git.commit_name` and `commit_email` null.
 - `serve --agent <agent> --project <dir>`: stdio MCP server for that agent's toolset (handoff and registry tools included in each).
 - `render --project <dir> [--check] [--agent <a>] [--templates <dir>] [--if-idle]`: renders into `<dir>/.featuresmith/agents/`. `--if-idle` writes nothing and exits 3 while a session runs.
 - `hook register-subagent --agent <agent> --project <dir>`: PostToolUse hook (stdin JSON); exit 2 when registration fails.
