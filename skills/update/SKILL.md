@@ -39,7 +39,7 @@ Re-render the Trellis agent folders for this project. Run it after the plugin is
    ```
 
 5. Report the result in a few lines. A running agent session keeps the old prompts until it is restarted
-   (`cd .trellis/agents/lead && claude`). The spec and build sessions pick up the new files the next time the agent starts or
+   (`.trellis/start` from the project root). The spec and build sessions pick up the new files the next time the agent starts or
    resumes them.
 
 Never read, edit or delete anything under `.trellis/state/`. Never push.

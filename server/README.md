@@ -112,6 +112,7 @@ directory and `repo_root` when different), `.mcp.json` (the `trellis` server wit
 `tools.serena` is on), `guidance/**` and `roles.json`. `roles.json` holds the manifest roles the hook does
 not already know, so the hook registers them under their normalized slug. Role slugs are lowercase with
 underscores: `spec-writer` and `spec_writer` are the same role. `render` also writes `.trellis/.gitignore`.
+`render` also writes the executable `.trellis/start`, which runs `claude` from the lead agent's folder.
 Files it no longer produces under `.claude/agents/` and `guidance/` are deleted; `settings.local.json` is never touched.
 
 ## MCP tools

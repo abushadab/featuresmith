@@ -50,6 +50,7 @@ Agents invoke it as `uv run --quiet --project <plugin_root>/server trellis ...`.
 <project>/.trellis/
   config.yml                        # committed
   .gitignore                        # written by init (see below)
+  start                             # rendered; gitignored; runs claude in agents/lead
   agents/{lead,spec,build}/          # rendered; gitignored; cwd for each agent session
     CLAUDE.md
     .claude/settings.json
@@ -65,7 +66,7 @@ Agents invoke it as `uv run --quiet --project <plugin_root>/server trellis ...`.
     build/workitems/<workitem-id>/...    # plans/ committed
 ```
 
-`.trellis/.gitignore` ignores `agents/` and `state/` except `state/spec/specflows/*/specs/**` and `state/build/workitems/*/plans/**`, plus `**/settings.local.json`.
+`.trellis/.gitignore` ignores `agents/`, `start` and `state/` except `state/spec/specflows/*/specs/**` and `state/build/workitems/*/plans/**`, plus `**/settings.local.json`.
 
 Every path the MCP server returns, and every path an agent writes into a chat, brief or packet, is **absolute**. Agent-root-relative paths are gone.
 
@@ -182,7 +183,7 @@ Defaults: `subagentPromptCacheTtl: "1h"`, `disableBundledSkills: true`, the irre
 
 ## 10. The lead agent: sessions and usage watcher (phase B)
 
-The lead agent is the interactive session (`cd .trellis/agents/lead && claude`). The lead agent drives the spec agent and the build agent through these `trellis` MCP tools (the lead agent toolset only):
+The lead agent is the interactive session, started with `.trellis/start` from the project root (it runs `claude` in `.trellis/agents/lead`, passing arguments on). The lead agent drives the spec agent and the build agent through these `trellis` MCP tools (the lead agent toolset only):
 
 | Tool | Does |
 | --- | --- |

@@ -105,8 +105,10 @@ the trust state.
 Summarize in a few lines: what was written, the doctor result, and how to start (re-run `trellis doctor` after the trust step so its report matches):
 
 ```bash
-cd .trellis/agents/lead && claude
+.trellis/start
 ```
+
+It is run from the project root, in a terminal.
 
 Tell the user:
 

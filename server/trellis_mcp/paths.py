@@ -29,6 +29,10 @@ class Paths:
         return self.trellis_dir / "config.yml"
 
     @property
+    def start_script(self) -> Path:
+        return self.trellis_dir / "start"
+
+    @property
     def agents_dir(self) -> Path:
         return self.trellis_dir / "agents"
 
@@ -102,6 +106,7 @@ GITIGNORE_TEXT = """\
 # Managed by `trellis render`. Rendered prompts and runtime state are
 # per-machine; specs and plans are the committed record of the workflow.
 agents/
+/start
 **/settings.local.json
 state/**
 !state/**/

@@ -632,6 +632,16 @@ def render_mcp_json(agent: str, ctx: RenderContext) -> bytes:
     return (json.dumps({"mcpServers": servers}, indent=2) + "\n").encode("utf-8")
 
 
+def render_start_script(ctx: RenderContext) -> bytes:
+    """``.trellis/start``: run claude from the lead agent's folder, where its settings and .mcp.json are."""
+    claude = shlex.quote(resolve_executable(ctx.config.claude_executable))
+    return (
+        "#!/bin/sh\n"
+        "# Written by `trellis render`. Starts the agent; arguments go to claude.\n"
+        f'cd "$(dirname "$0")/agents/lead" && exec {claude} "$@"\n'
+    ).encode("utf-8")
+
+
 # -- orchestration -----------------------------------------------------------
 
 
@@ -700,6 +710,9 @@ def plan_agent(agent: str, ctx: RenderContext) -> AgentPlan:
         if normalize_role(role.name) not in known
     }
     files[agent_root / "roles.json"] = (json.dumps(roles, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+    if agent == "lead":
+        files[paths.start_script] = render_start_script(ctx)
 
     owned = [agent_root / ".claude" / "agents", guidance_out]
     return AgentPlan(agent, files, owned, summary)
@@ -770,6 +783,9 @@ def render_project(
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
             report.written.append(path)
+    start = config.paths.start_script
+    if not check and start in all_files:
+        start.chmod(0o755)
     for plan in plans:
         for owned in plan.owned_dirs:
             if not owned.is_dir():

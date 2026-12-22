@@ -59,10 +59,11 @@ Requirements: `claude`, `git`, `uv`, and optionally `npx` for Playwright. Linux 
 ## Daily use
 
 ```bash
-cd .trellis/agents/lead && claude
+.trellis/start
 ```
 
-Describe what you want. `/trellis:init` marks the project's git root as a trusted workspace
+Run it from the project root, then describe what you want. It starts `claude` in the agent's folder, where its
+settings and `.mcp.json` are; extra arguments go to `claude`. `/trellis:init` marks the project's git root as a trusted workspace
 (`trellis trust`) so the headless sessions the agent starts keep the rendered permissions; there is no dialog to accept.
 
 ## Config
@@ -102,6 +103,7 @@ After editing the config, run `/trellis:update`.
 <project>/.trellis/
   config.yml                  your settings
   .gitignore                  written by Trellis
+  start                       starts the agent (rendered)
   agents/{lead,spec,build}/   rendered prompts, settings and .mcp.json; one working folder per agent
   state/                      registry, handoff chat, intents, specflows (specs/), workitems (plans/)
 ```
@@ -110,7 +112,7 @@ After editing the config, run `/trellis:update`.
 
 Commit `.trellis/config.yml` and `.trellis/.gitignore`. Also committed are specs
 (`state/spec/specflows/*/specs/`) and plans (`state/build/workitems/*/plans/`). Everything else is ignored:
-`agents/` is rendered per machine (it holds absolute paths), and the rest of `state/` is runtime data.
+`agents/` and `start` are rendered per machine (they hold absolute paths), and the rest of `state/` is runtime data.
 
 ## Usage watcher
 
