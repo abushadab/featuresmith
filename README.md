@@ -44,33 +44,45 @@ and `build`.
 
 ## Install
 
-Inside Claude Code:
+You need [Claude Code](https://code.claude.com/docs/en/overview), `git`, and
+[`uv`](https://docs.astral.sh/uv/getting-started/installation/), on Linux or macOS (Windows: use WSL).
+`npx` is optional, for Playwright.
 
-```text
-/plugin marketplace add abushadab/featuresmith
-/plugin install featuresmith@featuresmith
-```
+1. Inside Claude Code, add the plugin:
 
-Then, in the project you want to use it in (a git repository):
+   ```text
+   /plugin marketplace add abushadab/featuresmith
+   /plugin install featuresmith@featuresmith
+   ```
 
-```text
-/featuresmith:init
-```
+2. Start Claude Code in your project (a git repository) and set it up:
 
-Init checks your tools, asks a few questions with detected defaults, writes `.featuresmith/config.yml`,
-renders the agent folders and runs `featuresmith doctor`.
+   ```text
+   /featuresmith:init
+   ```
 
-Requirements: `claude`, `git`, `uv`, and optionally `npx` for Playwright. Linux and macOS.
+   It detects your settings, shows them, and asks you to confirm them once. That includes marking the
+   repository as a trusted folder, which the background sessions need. Run `/reload-plugins` first if the
+   command is not found.
+
+3. In a terminal, in the project root, start the agent:
+
+   ```bash
+   .featuresmith/start
+   ```
+
+4. Ask for something, for example:
+
+   > Add a `--json` flag to the `status` command. It prints the same fields as the table.
+
+After a plugin update, `.featuresmith/start` updates the project's agent files by itself. It leaves your
+config and work history alone, and does not update while a background session is running.
 
 ## Daily use
 
-```bash
-.featuresmith/start
-```
-
-Run it from the project root, then describe what you want. It starts `claude` in the agent's folder, where its
-settings and `.mcp.json` are; extra arguments go to `claude`. `/featuresmith:init` marks the project's git root as a trusted workspace
-(`featuresmith trust`) so the headless sessions the agent starts keep the rendered permissions; there is no dialog to accept.
+`.featuresmith/start` starts `claude` in the agent's folder, where its
+settings and `.mcp.json` are; extra arguments go to `claude`. Unless you say no, `/featuresmith:init` marks the project's git root as a trusted workspace
+(`featuresmith trust`) so the headless sessions the agent starts keep the rendered permissions; there is no dialog to accept. With `auto_trust: false` in the config, nothing touches `~/.claude.json` and you accept Claude Code's trust dialog yourself.
 
 ## Config
 
@@ -147,11 +159,11 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
 ```text
 /plugin marketplace update featuresmith
 /plugin update featuresmith@featuresmith
-/featuresmith:update
 ```
 
-`/featuresmith:update` re-renders the agent folders and runs the health check. It never touches `state/`.
-Restart the agent afterward.
+The next `.featuresmith/start` re-renders the project with the new version and says so in one line. Run
+`/featuresmith:update` after you edit the config; it re-renders and runs the health check. Neither touches
+`state/`.
 
 ## Known limitations
 

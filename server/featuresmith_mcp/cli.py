@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -32,6 +33,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     render.add_argument("--templates", help="templates directory (default: <plugin root>/templates)")
     render.add_argument("--plugin-root", help="plugin root holding server/ and templates/")
+    render.add_argument(
+        "--if-idle", action="store_true", help="exit 3 without writing while a spec or build session runs"
+    )
 
     hook = sub.add_parser("hook", help="hook entry points")
     hook_sub = hook.add_subparsers(dest="hook_name", required=True)
@@ -90,9 +94,26 @@ def _serve(args: argparse.Namespace) -> int:
     return 0
 
 
+def _session_running(project: Path) -> bool:
+    """Read-only: unlike SessionStore.all() this never rewrites a record under state/."""
+    from .claude_turn import process_alive
+    from .paths import Paths
+
+    for path in Paths(project).sessions_root.glob("*.json"):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if record["status"] == "running" and process_alive(record.get("pid"), record.get("pid_start_ticks")):
+                return True
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return False
+
+
 def _render(args: argparse.Namespace) -> int:
     from .render import RenderError, render_project
 
+    if args.if_idle and _session_running(args.project):
+        return 3
     try:
         report = render_project(
             args.project,
@@ -133,7 +154,7 @@ def _store(project: Path):
     from .sessions import SessionStore
 
     config = load_config(project)
-    return SessionStore(config.paths, config.claude_executable, config.repo_root), config
+    return SessionStore(config.paths, config.claude_executable, config.repo_root, config.auto_trust), config
 
 
 def _trust(args: argparse.Namespace) -> int:

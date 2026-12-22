@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import io
 import json
 import os
@@ -289,6 +290,20 @@ class SessionTrustTests(SessionTestCase):
             result = asyncio.run(session_tools.start_session("build", "Go.", "x"))
         self.assertFalse(result["ok"])
         self.assertIn("trust", result["error"])
+
+    def test_auto_trust_off_writes_nothing_and_refuses_an_untrusted_folder(self) -> None:
+        self.fake.set_responses([{"final": DONE}])
+        file = self.config_dir / ".claude.json"
+        store = dataclasses.replace(self.store, auto_trust=False)
+        with self.assertRaisesRegex(SessionError, "auto_trust is false.*accept the trust dialog"):
+            store.start("spec", "Go.", "x")
+        self.assertFalse(file.exists())
+        self.assertEqual(self.fake.invocations(), [])
+
+        file.write_text(json.dumps({"projects": {str(self.project): {"hasTrustDialogAccepted": True}}}))
+        before = file.read_text()
+        self.wait_finished(store.start("spec", "Go.", "x")["session_id"])
+        self.assertEqual(file.read_text(), before)
 
     def test_the_test_suite_never_touches_the_real_claude_json(self) -> None:
         real = Path.home() / ".claude.json"

@@ -63,7 +63,11 @@ def _trust_check(config: FeaturesmithConfig) -> Check:
         WARN,
         "workspace trust",
         f"not trusted in {claude_json_path()}: {', '.join(missing)}; "
-        f"run `featuresmith trust --project {config.project_dir}` (sessions the agent starts do it automatically)",
+        + (
+            f"run `featuresmith trust --project {config.project_dir}` (sessions the agent starts do it automatically)"
+            if config.auto_trust
+            else f"auto_trust is false: run `claude` once in {config.project_dir} and accept the trust dialog"
+        ),
     )
 
 

@@ -632,13 +632,40 @@ def render_mcp_json(agent: str, ctx: RenderContext) -> bytes:
     return (json.dumps({"mcpServers": servers}, indent=2) + "\n").encode("utf-8")
 
 
+def plugin_version(root: Path) -> str:
+    try:
+        return str(json.loads((root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return "unknown"
+
+
 def render_start_script(ctx: RenderContext) -> bytes:
-    """``.featuresmith/start``: run claude from the lead agent's folder, where its settings and .mcp.json are."""
+    """``.featuresmith/start``: run claude from the lead agent's folder, where its settings and .mcp.json are.
+
+    ``start.py`` first re-renders the project if the installed plugin has changed. The body is one
+    ``{ ...; exit; }`` block so that sh has read all of it before that render rewrites this file.
+    """
     claude = shlex.quote(resolve_executable(ctx.config.claude_executable))
+    uv = shlex.quote(resolve_executable("uv"))
+    check = " ".join(
+        [
+            f'{uv} run --quiet --no-project python "$dir/start.py"',
+            shlex.quote(str(ctx.plugin_root)),
+            shlex.quote(plugin_version(ctx.plugin_root)),
+            '"$dir/.."',
+            claude,
+            uv,
+        ]
+    )
     return (
         "#!/bin/sh\n"
         "# Written by `featuresmith render`. Starts the agent; arguments go to claude.\n"
-        f'cd "$(dirname "$0")/agents/lead" && exec {claude} "$@"\n'
+        "{\n"
+        'dir=$(cd "$(dirname "$0")" && pwd) || exit 1\n'
+        f"{check} || exit $?\n"
+        f'cd "$dir/agents/lead" && exec {claude} "$@"\n'
+        "exit 1\n"
+        "}\n"
     ).encode()
 
 
@@ -713,6 +740,7 @@ def plan_agent(agent: str, ctx: RenderContext) -> AgentPlan:
 
     if agent == "lead":
         files[paths.start_script] = render_start_script(ctx)
+        files[paths.start_script.with_name("start.py")] = Path(__file__).with_name("start_resolver.py").read_bytes()
 
     owned = [agent_root / ".claude" / "agents", guidance_out]
     return AgentPlan(agent, files, owned, summary)

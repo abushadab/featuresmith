@@ -27,6 +27,9 @@ git:
   commit_email: null              # Commit author email. Null = use git config.
                                   # Both must be set for the git_identity rules to apply.
 
+auto_trust: true                  # true = mark this git root as trusted in ~/.claude.json, so background sessions
+                                  # get their permissions. false = only you do that, in Claude Code's dialog.
+
 commit_specs: true                # true = the spec writer commits specs and the planner commits plans.
 
 tools:

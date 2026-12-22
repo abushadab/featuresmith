@@ -6,8 +6,8 @@ disable-model-invocation: true
 
 # /featuresmith:update
 
-Re-render the Featuresmith agent folders for this project. Run it after the plugin is updated or after
-`.featuresmith/config.yml` is edited. The plugin lives at `${CLAUDE_PLUGIN_ROOT}`.
+Re-render the Featuresmith agent folders for this project. Run it after `.featuresmith/config.yml` is
+edited. (After a plugin update `.featuresmith/start` does this by itself.) The plugin lives at `${CLAUDE_PLUGIN_ROOT}`.
 
 1. Find the project directory and keep it for every command below. The session may be running in
    `.featuresmith/agents/lead`, so never use `$PWD` directly:

@@ -27,6 +27,7 @@ class Settings:
     # None means "infer from the transcript's model" (200k unless a 1M model).
     context_window_tokens: int | None = None
     claude_executable: str = "claude"
+    auto_trust: bool = True
     usage_threshold: int = 75
     reuse_threshold_percent: int = 75
     slot_reuse_percent: int = 30
@@ -51,6 +52,7 @@ class Settings:
             claude_projects_root=config.claude_projects_root,
             context_window_tokens=config.context_window_tokens,
             claude_executable=config.claude_executable,
+            auto_trust=config.auto_trust,
             usage_threshold=config.lead.usage_threshold,
         )
 

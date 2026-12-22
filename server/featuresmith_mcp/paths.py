@@ -107,6 +107,7 @@ GITIGNORE_TEXT = """\
 # per-machine; specs and plans are the committed record of the workflow.
 agents/
 /start
+/start.py
 **/settings.local.json
 state/**
 !state/**/

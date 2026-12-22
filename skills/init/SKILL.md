@@ -1,15 +1,14 @@
 ---
 name: init
-description: Set up Featuresmith, one agent that takes a feature from idea to tested code, in the current git project. Interviews the user, writes .featuresmith/config.yml, renders the agent folders and runs the health check.
+description: Set up Featuresmith, one agent that takes a feature from idea to tested code, in the current git project. Detects the settings, asks one question, writes .featuresmith/config.yml, renders the agent folders and runs the health check.
 disable-model-invocation: true
 ---
 
 # /featuresmith:init
 
 Set up Featuresmith in the project that Claude Code is running in. Work through the steps in order.
-Keep the interview short: offer a detected default for every question and accept "ok" or "defaults".
-Use the AskUserQuestion tool when it is available, otherwise ask in plain text. Ask related
-questions together in one round.
+Detect the settings instead of asking for them, and ask the user one question (step 3).
+Use the AskUserQuestion tool when it is available, otherwise ask in plain text.
 
 The plugin lives at `${CLAUDE_PLUGIN_ROOT}`. Use that exact path wherever a command below needs it.
 
@@ -26,7 +25,13 @@ command -v npx
 
 - Not a git repository: stop and tell the user to run `git init` (or start Claude Code in the repo), then rerun.
 - `claude` missing: stop. Featuresmith runs its spec and build sessions with `claude -p`.
-- `uv` or `uvx` missing: stop and point to https://docs.astral.sh/uv/ for installation.
+- `uv` or `uvx` missing: show the official install command for the user's system and offer to continue
+  once it is installed. Do not run it unless the user asks you to.
+  - macOS or Linux (including WSL): `curl -LsSf https://astral.sh/uv/install.sh | sh`
+    (or `brew install uv` with Homebrew). Other ways: https://docs.astral.sh/uv/getting-started/installation/
+  - Native Windows is not supported; use WSL.
+
+  A new `uv` may not be on `PATH` yet; then use `~/.local/bin/uv` or ask the user to restart Claude Code.
 - `npx` missing: continue. Playwright stays off in `auto` mode; say so.
 
 Use the git top-level directory as the project directory. If `$PWD` is a subdirectory of it, ask whether
@@ -40,29 +45,33 @@ Never overwrite it without an explicit yes.
 - Keep: skip steps 3 and 4 and go to step 5. (If the user only wants to re-render, `/featuresmith:update` does that.)
 - Overwrite: copy the old file to `.featuresmith/config.yml.bak` first, then continue.
 
-## 3. Interview
+## 3. Detect, show, ask once
 
-Detect defaults first (project name from the directory or repo name, which of `AGENTS.md` and `CLAUDE.md`
-exist, likely docs such as `docs/`, `README.md`, a `Makefile` or `package.json` scripts). Then ask:
+Detect every setting; do not ask for them one by one:
 
-1. Project name (default: directory name).
-2. Repo root, relative to the project directory (default: `.`).
-3. Project instructions: which of `AGENTS.md` / `CLAUDE.md` exist (default: the ones that exist).
-4. Optional, each can be "none":
-   - Product doc: scope and product rules.
-   - Runtime guide: how to run, test and seed the app locally.
-   - Design authority: a UI spec or design lab path or URL. Setting it turns on the design review lens.
-5. Stage: `pre_production` (default; no backward-compatibility work) or `production`.
-6. Git: the finished branch prefix (default `build/`), working branch prefix (default `work/`), and the commit
-   identity for agent commits (default: use git config; show the current `git config user.name` and
-   `user.email`).
-7. `commit_specs` (default yes): whether the agents commit specs and plans.
-8. Serena MCP (default off). If on, ask for its URL.
-9. Playwright (default `auto`: on when `npx` exists).
-10. Autonomy (`lead.autonomy`, default `technical`: the agent decides technical and process questions, product, safety and
-    data go to the user; or `none`) and the usage threshold (default 75 percent of the 5-hour window).
-11. Mode (default `saver`: every Opus role runs at medium effort; or `deep` for high intelligence: high
-    effort on reviews, validation and advisors, at more cost). Show the table from the README if the user asks.
+- `project_name`: the repository or directory name. `repo_root`: `.`.
+- `project_instructions`: whichever of `AGENTS.md` and `CLAUDE.md` exist.
+- `product_doc`, `runtime_guide`, `design_authority`: a file in the repo that clearly is one, else none.
+- `stage`: `production` when the repo shows real use (release tags or a changelog of releases at 1.0 or
+  later, production deploy config); `pre_production` when it shows the opposite (a new or 0.x project, a
+  README that says it is not released). If neither is clear, this is the one thing to ask separately.
+- Git identity: what `git config user.name` and `user.email` show.
+- Everything else: the value in `${CLAUDE_PLUGIN_ROOT}/templates/config.example.yml`.
+
+Show a short list of what you detected (name, repo root, instruction files, docs, stage, commit identity,
+mode), then this line: "Everything else keeps its default; you can change any of it later in
+`.featuresmith/config.yml` and run `/featuresmith:update`." Then explain the trust step in plain words:
+
+> Setup will also mark this repository as a trusted folder in your Claude settings file
+> (`~/.claude.json`), as if you had accepted Claude Code's trust dialog. Without that, the background
+> sessions that write and build your feature get none of their permissions and cannot work.
+
+Ask one question: **"Use these settings?"** The user can say yes, say what to change (including "do not
+trust the folder": set `auto_trust: false`), or ask for the full interview. Only when `stage` could not be
+detected, ask for it in the same round.
+
+Full interview, only when the user asks for it: go through every key in `config.example.yml` with its
+comment, a few at a time, offering the detected value or default.
 
 Check that every doc path the user gives exists. A missing optional file is skipped by the renderer, but
 warn the user so a typo is caught now.
@@ -84,11 +93,13 @@ The first run downloads dependencies and can take a minute. On a render error (e
 and fix the config with the user; do not edit rendered files. Show the doctor output. Explain any
 warning in plain English (missing `npx` means no Playwright; a missing docs file means it is skipped).
 
-## 6. Trust the folders (automatic)
+## 6. Trust the folders
 
-Headless `claude -p` sessions never show the trust dialog, and until the project's git root is trusted they
-ignore `permissions.additionalDirectories` and the allow rules. Do not ask the user about this; run it
-straight after rendering:
+Do this only when the user said yes in step 3 (`auto_trust` is true). If you kept an existing config and
+skipped step 3, show the trust explanation from step 3 now and ask first, unless the folder is already
+trusted (the doctor output says so). On a "no", set `auto_trust: false` in the config, skip the command,
+and say: background sessions are blocked until you run `claude` once in the project folder and accept the
+trust dialog, or set `auto_trust: true`.
 
 ```bash
 uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" featuresmith trust --project "$PWD"
@@ -115,6 +126,7 @@ Tell the user:
 - They talk to one agent. It runs the spec and build work itself.
 - Suggest committing `.featuresmith/config.yml` and `.featuresmith/.gitignore`. Do not commit for them unless asked.
   Rendered agent folders and runtime state stay ignored, apart from specs and plans.
-- After a plugin update or a config edit, run `/featuresmith:update`.
+- After a config edit, run `/featuresmith:update`. After a plugin update, `.featuresmith/start` updates the
+  project by itself.
 
 Never push, and never touch `.featuresmith/state/`.

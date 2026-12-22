@@ -27,6 +27,7 @@ KNOWN_KEYS = {
     "stage",
     "git",
     "commit_specs",
+    "auto_trust",
     "tools",
     "models",
     "mode",
@@ -80,6 +81,7 @@ class FeaturesmithConfig:
     stage: str = "pre_production"
     git: GitConfig = field(default_factory=GitConfig)
     commit_specs: bool = True
+    auto_trust: bool = True
     tools: ToolsConfig = field(default_factory=ToolsConfig)
     models: dict[str, str] = field(default_factory=dict)
     mode: str = "saver"
@@ -289,6 +291,8 @@ def parse_config(data: Any, project_dir: Path) -> FeaturesmithConfig:
 
     commit_specs = data.get("commit_specs", True)
     _expect(isinstance(commit_specs, bool), "commit_specs must be true or false")
+    auto_trust = data.get("auto_trust", True)
+    _expect(isinstance(auto_trust, bool), "auto_trust must be true or false")
 
     window = data.get("context_window_tokens")
     _expect(
@@ -319,6 +323,7 @@ def parse_config(data: Any, project_dir: Path) -> FeaturesmithConfig:
         stage=stage,
         git=git,
         commit_specs=commit_specs,
+        auto_trust=auto_trust,
         tools=tools,
         models=dict(models_raw),
         mode=mode,
