@@ -12,7 +12,7 @@ use crate::error::Result;
 use crate::render::{self, Options, VERSION};
 use crate::sessions::Store;
 use crate::setup::{self, Outcome};
-use crate::{bail, exec, fsx};
+use crate::{bail, exec, fsx, guard};
 
 fn say(text: &str) {
     eprintln!("featuresmith: {text}");
@@ -94,9 +94,8 @@ fn launch(config: &Config, claude_args: &[String]) -> Result<i32> {
 pub fn run(cwd: &Path, yes: bool, claude_args: &[String]) -> Result<i32> {
     let project = setup::find_project(cwd)?;
     let paths = crate::paths::Paths::for_project(&project);
-    let set_up =
-        paths.config_path().is_file() && paths.agent_root("lead").join("CLAUDE.md").is_file();
-    if !set_up {
+    guard::refuse_committed_files(&paths.project_dir)?;
+    if !set_up(&project)? {
         match setup::interactive(&project, yes)? {
             Outcome::Done => {}
             Outcome::Stopped(code) => return Ok(code),
@@ -104,6 +103,23 @@ pub fn run(cwd: &Path, yes: bool, claude_args: &[String]) -> Result<i32> {
         println!("\nStarting the agent.");
     }
     let config = config::load(&project)?;
+    if !config.auto_trust && !guard::trusted(&config)? {
+        bail!("{}", guard::untrusted_message(&config.project_dir));
+    }
     update_rendered(&config)?;
     launch(&config, claude_args)
+}
+
+/// Set up on this machine: the user accepted these settings here, the agent files are there and the
+/// roots are trusted. A config and rendered files alone can come with a clone.
+fn set_up(project: &Path) -> Result<bool> {
+    let paths = crate::paths::Paths::for_project(project);
+    if !paths.config_path().is_file() || !paths.agent_root("lead").join("CLAUDE.md").is_file() {
+        return Ok(false);
+    }
+    let Some(accepted) = guard::approved(project) else {
+        return Ok(false);
+    };
+    let config = config::load(project)?;
+    Ok(accepted == guard::risks(&config) && (!config.auto_trust || guard::trusted(&config)?))
 }

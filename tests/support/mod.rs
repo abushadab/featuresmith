@@ -170,6 +170,30 @@ impl Sandbox {
         );
     }
 
+    /// Record that the user accepted this project's config on this machine, as an answer at the
+    /// question does.
+    pub fn approve(&self) {
+        let path = self.project.join(".featuresmith/config.yml");
+        let config = featuresmith::config::load(&self.project)
+            .unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        let record = json!({
+            "project": config.project_dir.display().to_string(),
+            "approved": featuresmith::guard::risks(&config),
+        });
+        let hash = ring::digest::digest(
+            &ring::digest::SHA256,
+            config.project_dir.as_os_str().as_encoded_bytes(),
+        );
+        let name: String = hash.as_ref().iter().map(|b| format!("{b:02x}")).collect();
+        write(
+            &self
+                .root
+                .join("home/.local/state/featuresmith/projects")
+                .join(format!("{name}.json")),
+            &record.to_string(),
+        );
+    }
+
     pub fn server(&self, agent: &str) -> Server {
         Server::start(self, agent)
     }

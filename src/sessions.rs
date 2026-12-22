@@ -17,7 +17,7 @@ use serde_json::{Map, Value, json};
 use crate::config::Config;
 use crate::error::{Error, Result};
 use crate::turn::{self, Decision, TurnStatus};
-use crate::{bail, exec, fsx, process, pyfmt, trust};
+use crate::{bail, exec, fsx, guard, process, pyfmt, trust};
 
 /// Linux limits one argument to 128 KiB.
 const MAX_PROMPT_BYTES: usize = 120_000;
@@ -109,6 +109,8 @@ pub struct Store {
     repo_root: PathBuf,
     claude_executable: String,
     auto_trust: bool,
+    /// The config asks for more than the user accepted on this machine.
+    unapproved: bool,
     agents_dir: PathBuf,
 }
 
@@ -140,6 +142,8 @@ impl Store {
             repo_root: config.repo_root.clone(),
             claude_executable: config.claude_executable.clone(),
             auto_trust: config.auto_trust,
+            unapproved: guard::approved(&config.project_dir)
+                .is_some_and(|accepted| accepted != guard::risks(config)),
         }
     }
 
@@ -287,12 +291,7 @@ impl Store {
         };
         match done {
             Ok(true) => Ok(()),
-            Ok(false) => bail!(
-                "This folder is not trusted and auto_trust is false, so the session would have no \
-                 permissions. Run `claude` once in {} and accept the trust dialog, \
-                 or set auto_trust: true.",
-                self.project_dir.display()
-            ),
+            Ok(false) => bail!("{}", guard::untrusted_message(&self.project_dir)),
             Err(error) => Err(Error::new(trust::explain_failure(
                 &error,
                 &self.project_dir,
@@ -327,6 +326,14 @@ impl Store {
     }
 
     fn launch(&self, record: &mut Record, prompt: &str, resume: bool) -> Outcome<()> {
+        guard::refuse_committed_files(&self.project_dir)?;
+        if self.unapproved {
+            return Err(Error::new(
+                "The config changed in a way you have not accepted on this machine. \
+                 Run `featuresmith` in the project first.",
+            )
+            .into());
+        }
         self.ensure_trust()?;
         let turn = record.int("turn") + 1;
         let directory = self.root.join(record.id());

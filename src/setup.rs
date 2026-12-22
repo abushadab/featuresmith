@@ -12,7 +12,7 @@ use crate::paths::Paths;
 use crate::render::{self, Options};
 use crate::templates::Templates;
 use crate::wait::say;
-use crate::{bail, exec, fsx, trust, yaml};
+use crate::{bail, exec, fsx, guard, trust, yaml};
 
 const NO_TERMINAL: &str = "Setup asks a question, and this is not a terminal. Run `featuresmith setup` in a \
 terminal, or pass `--yes` to accept the detected settings.";
@@ -122,6 +122,26 @@ fn summary(config: &Config) -> Vec<String> {
     ]
 }
 
+/// What the user must know before the first start.
+const NO_PROMPTS: &str = "The background sessions run with permission prompts switched off: deny rules \
+and a ban on pushing limit them, but this is no sandbox, so use it only on code you trust.";
+
+/// What the user has not yet accepted on this machine.
+fn unaccepted(config: &Config) -> Result<Vec<String>> {
+    let accepted = guard::approved(&config.project_dir);
+    let mut found = guard::risks(config);
+    found.retain(|line| accepted.as_ref().is_none_or(|a| !a.contains(line)));
+    if accepted.is_none() && config.paths().agents_dir().is_dir() {
+        let check = Options {
+            check: true,
+            ..Options::default()
+        };
+        let planned = render::render_project(config, &check)?.planned;
+        found.extend(guard::foreign_agent_files(config, &planned));
+    }
+    Ok(found)
+}
+
 fn trust_explanation(config: &Config) -> String {
     let file = trust::claude_json_path().display().to_string();
     if !config.auto_trust {
@@ -158,9 +178,12 @@ fn ask_line(input: &mut impl BufRead, out: &mut impl Write, question: &str) -> R
     Ok(line.trim().to_lowercase())
 }
 
-fn ask_use(input: &mut impl BufRead, out: &mut impl Write) -> Result<Answer> {
+/// With `careful`, Enter alone means no.
+fn ask_use(input: &mut impl BufRead, out: &mut impl Write, careful: bool) -> Result<Answer> {
+    let choices = if careful { "[y/N/edit]" } else { "[Y/n/edit]" };
     loop {
-        match ask_line(input, out, "Use these settings? [Y/n/edit]")?.as_str() {
+        match ask_line(input, out, &format!("Use these settings? {choices}"))?.as_str() {
+            "" if careful => return Ok(Answer::No),
             "" | "y" | "yes" => return Ok(Answer::Yes),
             "n" | "no" => return Ok(Answer::No),
             "e" | "edit" => return Ok(Answer::Edit),
@@ -246,6 +269,7 @@ pub fn agree(
     input: &mut impl BufRead,
     out: &mut impl Write,
 ) -> Result<std::result::Result<Config, i32>> {
+    guard::refuse_committed_files(project)?;
     let path = Paths::for_project(project).config_path();
     let existing = path.is_file();
     let mut text = None;
@@ -275,6 +299,7 @@ pub fn agree(
             None => Ok(()),
         }
     };
+    let mut wrote = false;
     loop {
         let kept = if existing {
             " (from the existing config)"
@@ -291,20 +316,47 @@ pub fn agree(
         );
         say(out, "");
         say(out, &trust_explanation(&config));
+        say(out, NO_PROMPTS);
+        let risky = unaccepted(&config)?;
+        if !risky.is_empty() {
+            say(
+                out,
+                "\nThese come with the files in this project. They can run programs or reach outside it:",
+            );
+            for line in &risky {
+                say(out, &format!("  {line}"));
+            }
+        }
         if yes {
+            if !risky.is_empty() {
+                bail!(
+                    "`--yes` does not accept the settings listed above. Run `featuresmith setup` in a \
+                     terminal, or change them in {}.",
+                    path.display()
+                );
+            }
             break;
         }
-        match ask_use(input, out)? {
+        match ask_use(input, out, !risky.is_empty())? {
             Answer::Yes => break,
             Answer::No => {
+                let done = if wrote {
+                    format!(
+                        "{} was written; nothing else was changed, rendered or trusted.",
+                        path.display()
+                    )
+                } else {
+                    "Nothing was changed.".to_string()
+                };
                 say(
                     out,
-                    "Nothing was changed. Run `featuresmith setup` when you are ready.",
+                    &format!("{done} Run `featuresmith setup` when you are ready."),
                 );
                 return Ok(Err(1));
             }
             Answer::Edit => {
                 write(&text)?;
+                wrote |= text.is_some();
                 text = None;
                 if !edit(&path)? {
                     say(
@@ -318,6 +370,7 @@ pub fn agree(
         }
     }
     write(&text)?;
+    guard::approve(&config)?;
     Ok(Ok(config))
 }
 

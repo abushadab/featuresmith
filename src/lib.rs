@@ -8,6 +8,7 @@ pub mod doctor;
 pub mod error;
 pub mod exec;
 pub mod fsx;
+pub mod guard;
 pub mod hook;
 pub mod http;
 pub mod mcp;

@@ -13,7 +13,7 @@ use crate::config::{self, Config};
 use crate::error::{Error, Result};
 use crate::paths::{AGENT_NAMES, GITIGNORE_TEXT};
 use crate::templates::{self, Templates};
-use crate::{bail, exec, fsx, hook, pyfmt, registry, yaml};
+use crate::{bail, exec, fsx, guard, hook, pyfmt, registry, yaml};
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 const TEXT_SUFFIXES: [&str; 5] = [".md", ".txt", ".yml", ".yaml", ".json"];
@@ -411,6 +411,8 @@ pub struct Report {
     pub stale: Vec<PathBuf>,
     pub removed: Vec<PathBuf>,
     pub summaries: Vec<String>,
+    /// Every file a render writes.
+    pub planned: Vec<PathBuf>,
 }
 
 impl Report {
@@ -472,6 +474,7 @@ pub fn render_project(config: &Config, options: &Options<'_>) -> Result<Report> 
     }
 
     let paths = config.paths();
+    guard::refuse_committed_files(&config.project_dir)?;
     let mut plan = Plan::default();
     plan.add(
         paths.featuresmith_dir().join(".gitignore"),
@@ -483,8 +486,19 @@ pub fn render_project(config: &Config, options: &Options<'_>) -> Result<Report> 
 
     let mut report = Report {
         summaries: std::mem::take(&mut plan.summaries),
+        planned: plan.files.iter().map(|(path, _)| path.clone()).collect(),
         ..Report::default()
     };
+    // All checked before the first write.
+    for path in plan
+        .files
+        .iter()
+        .map(|(path, _)| path)
+        .chain(&plan.owned_dirs)
+        .chain([&paths.render_stamp()])
+    {
+        guard::refuse_links(&config.project_dir, path)?;
+    }
     for (path, data) in &plan.files {
         let current = path.is_file().then(|| fs::read(path)).transpose();
         let current = current.map_err(|e| fsx::os_error(&e, path))?;
