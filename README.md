@@ -8,7 +8,7 @@ subagents to plan, build, review and test. You get a finished branch to look at.
 The agent that writes the code never approves it. The agents never push on their own: you decide what
 goes out.
 
-Featuresmith is a Claude Code plugin that adds this to any git repository.
+Featuresmith is one program that adds this to any git repository, on top of Claude Code.
 
 ## How it works
 
@@ -44,45 +44,47 @@ and `build`.
 
 ## Install
 
-You need [Claude Code](https://code.claude.com/docs/en/overview), `git`, and
-[`uv`](https://docs.astral.sh/uv/getting-started/installation/), on Linux or macOS (Windows: use WSL).
-`npx` is optional, for Playwright.
+You need [Claude Code](https://code.claude.com/docs/en/overview) and `git`, on Linux or macOS
+(x86_64 or arm64; on Windows use WSL). `npx` is optional, for Playwright.
 
-1. Inside Claude Code, add the plugin:
+```bash
+curl -fsSL https://raw.githubusercontent.com/abushadab/featuresmith/main/install.sh | sh
+```
 
-   ```text
-   /plugin marketplace add abushadab/featuresmith
-   /plugin install featuresmith@featuresmith
-   ```
+This puts one program in `~/.local/bin`, checked against its SHA-256 file. It needs no `sudo`.
 
-2. Start Claude Code in your project (a git repository) and set it up:
+## Start
 
-   ```text
-   /featuresmith:init
-   ```
+In your project, a git repository:
 
-   It detects your settings, shows them, and asks you to confirm them once. That includes marking the
-   repository as a trusted folder, which the background sessions need. Run `/reload-plugins` first if the
-   command is not found.
+```bash
+featuresmith
+```
 
-3. In a terminal, in the project root, start the agent:
+The first time, it detects your settings, shows them and asks one question: use these? `edit` lets you
+change the config first. Saying yes also marks the repository as a trusted folder in Claude Code's
+settings, which the background sessions need. Then it starts the agent. Later runs go straight to the
+agent. Ask for something, for example:
 
-   ```bash
-   .featuresmith/start
-   ```
+> Add a `--json` flag to the `status` command. It prints the same fields as the table.
 
-4. Ask for something, for example:
+Arguments after `--` go to `claude`, for example `featuresmith -- --continue`. For scripts,
+`featuresmith setup --yes` accepts the detected settings without a terminal.
 
-   > Add a `--json` flag to the `status` command. It prints the same fields as the table.
+## Commands
 
-After a plugin update, `.featuresmith/start` updates the project's agent files by itself. It leaves your
-config and work history alone, and does not update while a background session is running.
+| Command | What it does |
+| --- | --- |
+| `featuresmith` | Set up if needed, then start the agent |
+| `featuresmith setup [--yes]` | Set the project up, or set it up again from its config |
+| `featuresmith render [--check]` | Render the agent files again, after you edit the config |
+| `featuresmith doctor` | Check tools, config, trust and rendered files |
+| `featuresmith trust` | Mark the project's git roots as trusted |
+| `featuresmith usage` | Show your Claude usage windows |
+| `featuresmith update` | Install the latest release over this program |
+| `featuresmith version [--licenses]` | Version, or the licences of the libraries inside |
 
-## Daily use
-
-`.featuresmith/start` starts `claude` in the agent's folder, where its
-settings and `.mcp.json` are; extra arguments go to `claude`. Unless you say no, `/featuresmith:init` marks the project's git root as a trusted workspace
-(`featuresmith trust`) so the headless sessions the agent starts keep the rendered permissions; there is no dialog to accept. With `auto_trust: false` in the config, nothing touches `~/.claude.json` and you accept Claude Code's trust dialog yourself.
+The agents themselves run `serve`, `wait`, `watch-usage` and `hook`.
 
 ## Config
 
@@ -101,8 +103,9 @@ Settings live in `.featuresmith/config.yml`. Every key, with a comment, is in
 | `mode` | `saver` (default, cost saving) or `deep` (high intelligence), see below |
 | `models`, `efforts` | Per-role model and effort overrides on top of the mode |
 | `lead.autonomy`, `lead.usage_threshold` | What the agent may decide alone, and the usage pause level |
+| `lead.stall_minutes` | A background session with no activity this long wakes the agent (default 30, 0 is off) |
 
-After editing the config, run `/featuresmith:update`.
+After editing the config, run `featuresmith render`.
 
 ### Modes
 
@@ -113,24 +116,24 @@ After editing the config, run `/featuresmith:update`.
 | implementation_engineer, researcher | Sonnet high | Sonnet high |
 | scout | Sonnet medium | Sonnet medium |
 
-`saver` never runs Opus at high effort; `deep` is the original setup that the workflow was proven with. Switch by setting `mode` and running `/featuresmith:update`; running sessions keep their old setting until they are started again.
+`saver` never runs Opus at high effort; `deep` is the original setup that the workflow was proven with. Switch by setting `mode` and running `featuresmith render`; running sessions keep their old setting until they are started again.
 
-## Folder layout
+## Where files go
 
-```text
-<project>/.featuresmith/
-  config.yml                  your settings
-  .gitignore                  written by Featuresmith
-  start                       starts the agent (rendered)
-  agents/{lead,spec,build}/   rendered prompts, settings and .mcp.json; one working folder per agent
-  state/                      registry, handoff chat, intents, specflows (specs/), workitems (plans/)
-```
+| Place | What |
+| --- | --- |
+| `~/.local/bin/featuresmith` | The program, with its templates inside |
+| `<project>/.featuresmith/config.yml` | Your settings |
+| `<project>/.featuresmith/.gitignore` | Written by Featuresmith |
+| `<project>/.featuresmith/agents/{lead,spec,build}/` | Rendered prompts, settings and `.mcp.json`; one working folder per agent |
+| `<project>/.featuresmith/state/` | Registry, handoff chat, intents, specflows (`specs/`), workitems (`plans/`), sessions |
+| `~/.claude.json` (or in `$CLAUDE_CONFIG_DIR`) | One trust entry per git root; the first change leaves `.claude.json.featuresmith-bak` |
 
 ## Committed and ignored
 
 Commit `.featuresmith/config.yml` and `.featuresmith/.gitignore`. Also committed are specs
 (`state/spec/specflows/*/specs/`) and plans (`state/build/workitems/*/plans/`). Everything else is ignored:
-`agents/` and `start` are rendered per machine (they hold absolute paths), and the rest of `state/` is runtime data.
+`agents/` is rendered per machine (it holds absolute paths), and the rest of `state/` is runtime data.
 
 ## Usage watcher
 
@@ -151,36 +154,41 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
   settings deny these, along with `gh`, force pushes, `git reset --hard`, `git clean` and `git stash`.
 - Only the agent you talk to can reach a remote, and only when you ask. It asks before any push, pull
   request, or deletion of branches or data.
-- Featuresmith writes no plugin-level hooks or MCP servers. Everything is rendered per project and can be
+- Featuresmith adds no hooks or MCP servers to your own Claude Code settings. Everything is rendered per project and can be
   inspected under `.featuresmith/agents/`.
 
 ## Updating
 
-```text
-/plugin marketplace update featuresmith
-/plugin update featuresmith@featuresmith
+```bash
+featuresmith update
 ```
 
-The next `.featuresmith/start` re-renders the project with the new version and says so in one line. Run
-`/featuresmith:update` after you edit the config; it re-renders and runs the health check. Neither touches
-`state/`.
+The next `featuresmith` in a project renders its agent files with the new version and says so in one line.
+It leaves your config and work history alone, and does not render while a background session is running.
+
+**Coming from the plugin (0.3 and older):** remove it in Claude Code with
+`/plugin uninstall featuresmith@featuresmith`, install as above and run `featuresmith` in your project.
+Config and state carry over.
+
+## Uninstall
+
+```bash
+rm ~/.local/bin/featuresmith
+```
+
+In each project, remove `.featuresmith/`. That folder also holds your committed specs and plans, so keep
+`state/` if you want them. The trust entry in `~/.claude.json` can stay; it only records that you trust
+the folder.
 
 ## Known limitations
 
 - The git deny rules are a guardrail against accidental remote or destructive commands, not a sandbox. They cover the common spellings (including `git -C`, global options and an absolute path to `git`), but a determined agent could still find another route.
-- `featuresmith trust` rewrites `~/.claude.json`. If Claude Code writes that file at the same moment, the concurrent change can be lost. Trust is written once per project, so run `/featuresmith:init` while no other Claude sessions are busy.
+- `featuresmith trust` rewrites `~/.claude.json`. If Claude Code writes that file at the same moment, the concurrent change can be lost. Trust is written once per project, so run `featuresmith setup` while no other Claude sessions are busy.
 
 ## Development
 
-```bash
-cd server && uv run --extra test pytest -q                                  # tests
-uv run --quiet --project ./server featuresmith render --project <dir> --plugin-root "$PWD" --check   # is the render current?
-uv run --quiet --project ./server featuresmith doctor --project <dir>
-claude plugin validate .
-```
-
-See [`DESIGN.md`](DESIGN.md) for the contract and [`server/README.md`](server/README.md) for the
-template syntax and tools.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) to build and test, and [`DESIGN.md`](DESIGN.md) for the contract,
+the template syntax and the tools.
 
 ## License
 
