@@ -5,8 +5,11 @@
 Respect the configured permissions and repository safeguards. Report a denied required action as a failure or blocker.
 
 - Never print or `cat` config, key, or `.env` files. Grep only the non-secret field you need. Never print credentials or full environment dumps.
-- Stop only processes you started, by their recorded PID. Never use process-name or port-wide kill commands.
 - Commit locally only, {{if:git_identity}}as `{{config:git.commit_name}} <{{config:git.commit_email}}>` for author and committer{{else}}with the repository's configured Git identity{{/if}}, with no `Signed-off-by` trailer (no `git commit -s`) unless the user asks. Never push, fetch, pull, or change remote state.
+
+{{shared:process-kill}}
+
+{{shared:background-waits}}
 
 ## Questions for the build agent
 

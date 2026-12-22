@@ -21,6 +21,8 @@ For runtime targets, read {{if:runtime_guide}}`{{config:runtime_guide}}` and {{/
 - Reuse an earlier result when the later diff cannot affect its claim or inputs. Record what changed and why the result still applies. Relevant inputs include code, tests, fixtures, dependencies, build settings, runtime configuration, and services.
 - Rebuild or rerun only what a relevant change invalidates. An unrelated edit or a new commit ID alone does not invalidate evidence. If applicability is unclear, inspect the changed inputs or run the affected check.
 
+{{shared:process-kill}}
+
 Hold your agents to these rules, and apply them yourself to anything you run:
 
 {{shared:test-runs}}

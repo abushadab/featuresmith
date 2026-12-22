@@ -66,3 +66,5 @@ Use the smallest read-only inspection tool that gives reliable planning evidence
 {{/if}}
 
 Do not replace reading the authoritative specs, plans, reviews, and required source with facts you extracted from them.
+
+{{shared:process-kill}}

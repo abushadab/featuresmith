@@ -8,7 +8,7 @@
 4. For non-trivial work, you may keep a short internal checklist. Do not create another plan artifact or reopen approved decisions.
 5. Implement the production behavior and all required tests as one deliverable.
 6. Run the focused static, unit, integration, or database checks that apply.
-7. Build or prepare the affected runtime and run focused live checks only for runtime-dependent claims.
+7. Build or prepare the affected runtime and run focused live checks only for runtime-dependent claims. Run a changed install, upgrade, backup, or restore path once for real in a disposable environment, not only in unit tests; if that is impossible, put it under `Not checked`.
 8. Review the full diff yourself. Also review test credibility, runtime freshness, cleanup, and evidence.
 9. List the seams the diff creates or touches. A seam is a place where the change meets other code; the kinds are in `{{path:guidance:build}}/seam-kinds.md`. For each seam:
    - read both sides in the current source, including an unchanged side; and

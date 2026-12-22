@@ -54,7 +54,7 @@ Registering a new agent for the same workflow, task, role, and nickname replaces
 
 ### Wait
 
-Do not duplicate, take over, or stop a subagent's running work. Do not end your turn while a subagent you launched is still running; wait for its completion.
+Do not duplicate, take over, or stop a subagent's running work. Do not end your turn while a subagent you launched is still running; wait for its completion. A notice from a helper that still has a background command or monitor running is not its final result: check on it and resume it.
 
 ### Follow up
 

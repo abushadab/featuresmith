@@ -30,3 +30,5 @@ Choose the status:
 - `in_progress`: work remains and you stopped only because the run cannot continue in this turn. Say what comes next. Use it sparingly.
 
 List every `Lead-selected under delegated user authority` decision in the final message, as "Recording Decisions" says.
+
+{{shared:process-kill}}

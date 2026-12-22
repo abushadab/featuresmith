@@ -21,3 +21,5 @@ A spec keeps its fixed template shape. Its `Intent` (single) or `Direction` (mas
 ## Publishing The Spec
 
 Once source reconciliation, mode selection, the scope gate, and the blocking decision are done, and before you choose the final status or create or revise the spec, read `{{path:guidance:spec}}/spec-writer/packet-publication.md` completely.
+
+{{shared:process-kill}}

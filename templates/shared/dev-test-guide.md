@@ -21,7 +21,7 @@ Read the repository's own instructions before you change shared architecture, ge
 
 - Find the runtime target before you rely on it: check listeners, processes, and containers with the project's own commands, because ports and services are checkout-local facts.
 - A built or served artifact can lag the working tree. Check that a running build matches the commit you are validating before you use it as evidence.
-- Do not print, paste into artifacts, or commit environment files, tokens, cloud credentials, signing keys, or full environment dumps. Load only the specific credential an authorized integration test needs.
+- Do not print, paste into artifacts, or commit environment files, tokens, cloud credentials, signing keys, or full environment dumps. Never print a generated password or token; write it to a file only the owner can read. Load only the specific credential an authorized integration test needs.
 
 ## Validation Selection
 

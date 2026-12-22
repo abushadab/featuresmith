@@ -33,7 +33,7 @@ Name the commit once, in this form:
 **Final accepted implementation commit:** `<40-character commit SHA>`
 ```
 
-The summary names the authoritative source, the delivered outcome, important non-goals or deviations, one compact completion claim map, and, only when they exist, unresolved gaps, approved deferrals, and the next owner.
+The summary names the authoritative source, the delivered outcome, important non-goals or deviations, one compact completion claim map, a `Not checked` line naming what was not tested or only tested with a fake (`None.` is valid), and, only when they exist, unresolved gaps, approved deferrals, and the next owner.
 
 Build it directly from the repository and the accepted evidence. Do not create a reconciliation, verification, or summary-only packet.
 

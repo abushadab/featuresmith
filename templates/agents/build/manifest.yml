@@ -31,13 +31,13 @@ roles:
 # {{if:...}} block still counts as included. `serena` and `lookups` are an
 # {{if:serena}} / {{else}} pair, so both are listed and exactly one survives rendering.
 required_shared:
-  build: [design-authority, material-risk, slice-size, test-runs, writing]
-  planner: [featuresmith-chat, communication, design-authority, host-resources, lookups, material-risk, plan-slice-checks, plan-validation-rules, serena, slice-size, writing]
-  plan_reviewer: [featuresmith-chat, communication, host-resources, lookups, material-risk, plan-slice-checks, plan-validation-rules, serena, slice-size, writing]
-  implementation_engineer: [featuresmith-chat, communication, design-authority, lookups, serena, test-runs, writing]
-  implementation_reviewer: [featuresmith-chat, communication, lookups, material-risk, serena, writing]
-  independent_final_validator: [featuresmith-chat, communication, lookups, serena, writing]
-  investigator: [featuresmith-chat, communication, lookups, serena, writing]
+  build: [process-kill, design-authority, material-risk, slice-size, test-runs, writing]
+  planner: [process-kill, featuresmith-chat, communication, design-authority, host-resources, lookups, material-risk, plan-slice-checks, plan-validation-rules, serena, slice-size, writing]
+  plan_reviewer: [process-kill, featuresmith-chat, communication, host-resources, lookups, material-risk, plan-slice-checks, plan-validation-rules, serena, slice-size, writing]
+  implementation_engineer: [process-kill, background-waits, featuresmith-chat, communication, design-authority, lookups, serena, test-runs, writing]
+  implementation_reviewer: [process-kill, featuresmith-chat, communication, lookups, material-risk, serena, writing]
+  independent_final_validator: [process-kill, background-waits, featuresmith-chat, communication, lookups, serena, writing]
+  investigator: [process-kill, background-waits, featuresmith-chat, communication, lookups, serena, writing]
 
 # Pointer sections the renderer appends (DESIGN section 4). Roles not listed get none.
 # The main prompt carries its own product_doc block (prompt-src/build/01-...), so it

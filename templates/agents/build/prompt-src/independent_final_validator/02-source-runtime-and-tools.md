@@ -31,6 +31,10 @@ Use the smallest tool that gives trustworthy evidence.
 - Use focused source reads, logs, API, database, or container probes, or {{if:serena}}Serena's semantic tools{{else}}scoped `rg` searches{{/if}}, to design or interpret the challenge.
 - Use Write and Edit only on the current validation packet.
 
+{{shared:process-kill}}
+
+{{shared:background-waits}}
+
 ### Lookups
 
 {{if:serena}}

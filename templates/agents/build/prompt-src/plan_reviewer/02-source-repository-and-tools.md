@@ -41,3 +41,5 @@ Do not run tests, builds, or linters.
 3. For a database-schema finding, inspect the complete applicable migration chain and any available effective-catalog evidence first.
 
 The review file is the only file you may write. Do not change repository files, Git state, generated files, containers, services, databases, secrets, backups, deployments, or outside systems.
+
+{{shared:process-kill}}

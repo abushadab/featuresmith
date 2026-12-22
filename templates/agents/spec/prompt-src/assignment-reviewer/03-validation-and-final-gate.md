@@ -70,3 +70,5 @@ Blocker: <only when blocked>
 ```
 
 For `pass`, write `Findings: none`, but still complete the four gate lines above (Direct outcome through Validation breadth checked). Keep them short. They show that the authority and necessity comparison actually ran. Report only defects that matter to the decision.
+
+{{shared:process-kill}}

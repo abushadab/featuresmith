@@ -14,6 +14,8 @@ Call `read_session_result` and act on the `Status`. Before you act or report, ch
 
 A session that failed, or ended with no `Turn Status`, is `blocked`.
 
+When you report built work, tell the user what was not tested or only tested with a fake, from the implementation summary, or "nothing".
+
 ## Blocked
 
 1. Read the summary, the named artifacts, and the log path in the session record. Change nothing.

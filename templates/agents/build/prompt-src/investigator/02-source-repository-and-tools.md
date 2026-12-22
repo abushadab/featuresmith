@@ -30,6 +30,10 @@ Start from the symptom and the evidence the target names. Use the project instru
 
 Use the smallest read-only tool that proves or disproves a hypothesis.
 
+{{shared:process-kill}}
+
+{{shared:background-waits}}
+
 ### Lookups
 
 {{if:serena}}

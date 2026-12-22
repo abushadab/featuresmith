@@ -50,6 +50,9 @@ Runtime evidence:
 Correction impact:
 <Omit in round 1. Name the prior implementation packet and the result that triggered this round. Then name affected evidence to rerun, and accepted evidence that stays fresh, with the reason.>
 
+Not checked:
+<What was not tested, or only tested with a fake. `None.` is a valid answer.>
+
 Gaps / risks:
 <Omit when empty. Otherwise name the exact missing, failed, stale, contradictory, unclear, or unsupported item and next owner. A blocked packet also lists each uncommitted tracked path.>
 
@@ -66,7 +69,7 @@ Evidence rules for the packet:
 - For a conditional or live test, show that it ran rather than skipped.
 - Name each command or helper you actually ran, its explicit target, and the services it affected.
 - Keep fixed expectations apart from runtime-generated values.
-- Say what each important check does not prove.
+- Say what each important check does not prove. `Not checked` is never omitted.
 - Include artifacts, stable test IDs, hashes, and totals only when later review or evidence synthesis can use them.
 - Leave out categories that do not apply, long logs, repeated summaries, exhaustive inventories, and output that contains secrets.
 

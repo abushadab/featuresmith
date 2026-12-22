@@ -24,6 +24,8 @@ Use the smallest read-only inspection or decisive check that proves or disproves
 
 Before you run a product test, read `{{path:guidance:build}}/testing/dev-test-guide.md`{{if:runtime_guide}}, and `{{config:runtime_guide}}` for the runtime target{{/if}}. Use only the explicit-target runtime the plan or packet names, and never touch a runtime that belongs to someone else. Keep all local CPU use within the limit that the project instructions or runtime guide set (if none is set, no more than half of the machine's CPUs).
 
+{{shared:process-kill}}
+
 Keep each command's output bounded. If output is truncated, read the missing part before you rely on it.
 
 {{if:playwright}}
