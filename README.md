@@ -1,24 +1,40 @@
 # Trellis
 
-Trellis is a Claude Code plugin that adds a three-agent workflow to any git repository. You talk to one
-agent; it runs the other two for you.
+**One agent that takes a feature from idea to tested code.**
 
-- **Sunny** is the front agent. You chat with Sunny in a normal `claude` session. Sunny clarifies what you
-  want, starts and resumes the other two, answers their routine questions, and brings product, safety and
-  data decisions to you.
-- **Iris** writes the specs. She scouts the code, researches, consults advisors, and produces single
-  specs that Ben can build from, each reviewed before hand-off.
-- **Ben** builds. He plans, has the plan reviewed, investigates, implements, has the work reviewed, and
-  has an independent validator check the result.
+You tell it what you want. It asks what it needs to know, writes the spec, and runs its own team of
+subagents to plan, build, review and test. You get a finished branch to look at.
+
+The agent that writes the code never approves it. The agents never push on their own: you decide what
+goes out.
+
+Trellis is a Claude Code plugin that adds this to any git repository.
+
+## How it works
+
+You talk to one agent in a normal `claude` session. It is an orchestrator: it does not write specs or
+product code itself. It hands the work to two kinds of background sessions, and each of those hands the
+pieces to subagents:
+
+- **Spec**: scouts the code, researches, gets advice on hard choices, writes the spec and has it reviewed.
+- **Build**: plans, has the plan reviewed, investigates, implements and tests. Code review and an
+  independent runtime check are done by subagents that did not write the code, when the risk of the change
+  calls for them.
+
+Small, clear changes go straight to build without a spec.
 
 ```text
-you <-> Sunny --intent--> Iris --reviewed spec--> Ben --validated work--> branch for you to review
-          ^                  |                      |
-          +---- questions ---+----------------------+
+you <-> agent --intent--> spec --reviewed spec--> build --validated work--> branch for you to review
+          ^                 |                       |
+          +--- questions ---+-----------------------+
 ```
 
-Iris and Ben run as headless `claude -p` sessions started by Sunny. They never talk to you directly and
-never push.
+The agent answers routine questions from the background sessions and brings product, safety and data
+decisions to you. Those sessions are headless `claude -p` runs that it starts. They never talk to you
+directly and never push.
+
+In the config and the folders, the agent you talk to is `lead`, and the two kinds of session are `spec`
+and `build`.
 
 ## Install
 
@@ -46,8 +62,8 @@ Requirements: `claude`, `git`, `uv`, and optionally `npx` for Playwright. Linux 
 cd .trellis/agents/lead && claude
 ```
 
-Describe what you want to Sunny. `/trellis:init` marks the project's git root as a trusted workspace
-(`trellis trust`) so the headless sessions Sunny starts keep the rendered permissions; there is no dialog to accept.
+Describe what you want. `/trellis:init` marks the project's git root as a trusted workspace
+(`trellis trust`) so the headless sessions the agent starts keep the rendered permissions; there is no dialog to accept.
 
 ## Config
 
@@ -65,15 +81,15 @@ Settings live in `.trellis/config.yml`. Every key, with a comment, is in
 | `tools.serena`, `tools.playwright` | Optional MCP tools |
 | `mode` | `saver` (default, cost saving) or `deep` (high intelligence), see below |
 | `models`, `efforts` | Per-role model and effort overrides on top of the mode |
-| `lead.autonomy`, `lead.usage_threshold` | What Sunny may decide alone, and the usage pause level |
+| `lead.autonomy`, `lead.usage_threshold` | What the agent may decide alone, and the usage pause level |
 
 After editing the config, run `/trellis:update`.
 
 ### Modes
 
-| Agent | `saver` (default) | `deep` |
+| Role | `saver` (default) | `deep` |
 | --- | --- | --- |
-| Sunny, Iris, Ben, planner, assignment-engineer, assignment-reviewer, spec-writer | Opus medium | Opus medium |
+| lead, spec, build, planner, assignment-engineer, assignment-reviewer, spec-writer | Opus medium | Opus medium |
 | plan_reviewer, implementation_reviewer, independent_final_validator, investigator, spec-reviewer, general_advisor, reconciliation_advisor | Opus medium | Opus high |
 | implementation_engineer, researcher | Sonnet high | Sonnet high |
 | scout | Sonnet medium | Sonnet medium |
@@ -86,7 +102,7 @@ After editing the config, run `/trellis:update`.
 <project>/.trellis/
   config.yml                  your settings
   .gitignore                  written by Trellis
-  agents/{lead,spec,build}/    rendered prompts, settings and .mcp.json; one working folder per agent
+  agents/{lead,spec,build}/   rendered prompts, settings and .mcp.json; one working folder per agent
   state/                      registry, handoff chat, intents, specflows (specs/), workitems (plans/)
 ```
 
@@ -98,8 +114,8 @@ Commit `.trellis/config.yml` and `.trellis/.gitignore`. Also committed are specs
 
 ## Usage watcher
 
-Sunny can watch your 5-hour Claude usage window. When usage reaches `lead.usage_threshold` (default 75
-percent), the lowest-priority running session is paused; Sunny resumes it after the window resets. The
+The agent can watch your 5-hour Claude usage window. When usage reaches `lead.usage_threshold` (default 75
+percent), the lowest-priority running session is paused; the agent resumes it after the window resets. The
 watcher reads your Claude Code login token to ask Anthropic for usage numbers. If no readable token exists
 (for example a macOS keychain login), it reports `usage: unavailable` and stays off.
 
@@ -111,9 +127,10 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
 
 ## Safety defaults
 
-- Iris and Ben never push, pull, fetch, open pull requests or change remotes. The rendered settings deny
-  these, along with `gh`, force pushes, `git reset --hard`, `git clean` and `git stash`.
-- Only Sunny talks to you, and Sunny asks before any push, pull request, or deletion of branches or data.
+- The spec and build sessions never push, pull, fetch, open pull requests or change remotes. The rendered
+  settings deny these, along with `gh`, force pushes, `git reset --hard`, `git clean` and `git stash`.
+- Only the agent you talk to can reach a remote, and only when you ask. It asks before any push, pull
+  request, or deletion of branches or data.
 - Trellis writes no plugin-level hooks or MCP servers. Everything is rendered per project and can be
   inspected under `.trellis/agents/`.
 
@@ -126,7 +143,7 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
 ```
 
 `/trellis:update` re-renders the agent folders and runs the health check. It never touches `state/`.
-Restart Sunny afterward.
+Restart the agent afterward.
 
 ## Known limitations
 

@@ -1,6 +1,6 @@
 # Trellis design contract
 
-Trellis is a project-agnostic Claude Code plugin that installs a three-agent workflow into any repository:
+Trellis is a project-agnostic Claude Code plugin. It is presented as one agent: the user talks to the lead agent, which orchestrates the rest. Inside, it installs three agents into any repository:
 
 - **The lead agent**: the front agent. The user talks to the lead agent in an interactive `claude` session. The lead agent clarifies intent, launches and resumes the spec agent and the build agent as headless `claude -p` sessions, answers their routine questions, brings product, safety and data decisions to the user, and runs the usage watcher.
 - **The spec agent**: the specification orchestrator. Scouting, research, advisors, assignment engineer and reviewer, spec writer and reviewer. Produces build-ready single specs.

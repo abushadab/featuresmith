@@ -1,6 +1,6 @@
 {
   "name": "trellis",
-  "description": "Trellis: a three-agent workflow (Sunny, Iris, Ben) for Claude Code",
+  "description": "Trellis: one agent that takes a feature from idea to tested code",
   "owner": {
     "name": "Abu Shadab"
   },
@@ -8,7 +8,7 @@
     {
       "name": "trellis",
       "source": "./",
-      "description": "Installs a three-agent spec-and-build workflow into any git repository: Sunny talks to you, Iris writes specs, Ben builds and validates."
+      "description": "One agent that takes a feature from idea to tested code, in any git repository: it asks what it needs, writes the spec, and runs its own subagents to plan, build, review and test."
     }
   ]
 }

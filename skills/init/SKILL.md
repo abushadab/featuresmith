@@ -1,6 +1,6 @@
 ---
 name: init
-description: Set up Trellis (Sunny, Iris, Ben) in the current git project. Interviews the user, writes .trellis/config.yml, renders the agent folders and runs the health check.
+description: Set up Trellis, one agent that takes a feature from idea to tested code, in the current git project. Interviews the user, writes .trellis/config.yml, renders the agent folders and runs the health check.
 disable-model-invocation: true
 ---
 
@@ -25,7 +25,7 @@ command -v npx
 ```
 
 - Not a git repository: stop and tell the user to run `git init` (or start Claude Code in the repo), then rerun.
-- `claude` missing: stop. Trellis launches Iris and Ben with `claude -p`.
+- `claude` missing: stop. Trellis runs its spec and build sessions with `claude -p`.
 - `uv` or `uvx` missing: stop and point to https://docs.astral.sh/uv/ for installation.
 - `npx` missing: continue. Playwright stays off in `auto` mode; say so.
 
@@ -53,13 +53,13 @@ exist, likely docs such as `docs/`, `README.md`, a `Makefile` or `package.json` 
    - Runtime guide: how to run, test and seed the app locally.
    - Design authority: a UI spec or design lab path or URL. Setting it turns on the design review lens.
 5. Stage: `pre_production` (default; no backward-compatibility work) or `production`.
-6. Git: Ben's branch prefix (default `build/`), working branch prefix (default `work/`), and the commit
+6. Git: the finished branch prefix (default `build/`), working branch prefix (default `work/`), and the commit
    identity for agent commits (default: use git config; show the current `git config user.name` and
    `user.email`).
-7. `commit_specs` (default yes): whether Iris commits specs and Ben commits plans.
+7. `commit_specs` (default yes): whether the agents commit specs and plans.
 8. Serena MCP (default off). If on, ask for its URL.
 9. Playwright (default `auto`: on when `npx` exists).
-10. Sunny autonomy (default `technical`: Sunny decides technical and process questions, product, safety and
+10. Autonomy (`lead.autonomy`, default `technical`: the agent decides technical and process questions, product, safety and
     data go to the user; or `none`) and the usage threshold (default 75 percent of the 5-hour window).
 11. Mode (default `saver`: every Opus role runs at medium effort; or `deep` for high intelligence: high
     effort on reviews, validation and advisors, at more cost). Show the table from the README if the user asks.
@@ -97,7 +97,7 @@ uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" trellis trust --project 
 It records `hasTrustDialogAccepted` for the project's git root, and for `repo_root`'s git root when that is a
 different repository, in `~/.claude.json` (or `$CLAUDE_CONFIG_DIR/.claude.json`). It changes only that key,
 keeps a one-time backup next to the file, and is safe to repeat. Show its output in one line. If it fails
-(exit 1), show the message and continue: Sunny retries it before every session, and `trellis doctor` reports
+(exit 1), show the message and continue: the agent retries it before every session, and `trellis doctor` reports
 the trust state.
 
 ## 7. Finish
@@ -110,7 +110,7 @@ cd .trellis/agents/lead && claude
 
 Tell the user:
 
-- Sunny is the only agent they talk to. It starts Iris and Ben itself.
+- They talk to one agent. It runs the spec and build work itself.
 - Suggest committing `.trellis/config.yml` and `.trellis/.gitignore`. Do not commit for them unless asked.
   Rendered agent folders and runtime state stay ignored, apart from specs and plans.
 - After a plugin update or a config edit, run `/trellis:update`.

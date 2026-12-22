@@ -38,8 +38,8 @@ Re-render the Trellis agent folders for this project. Run it after the plugin is
    uv run --quiet --project "${CLAUDE_PLUGIN_ROOT}/server" trellis doctor --project "$PROJECT"
    ```
 
-5. Report the result in a few lines. A running Sunny session keeps the old prompts until it is restarted
-   (`cd .trellis/agents/lead && claude`). Iris and Ben pick up the new files the next time Sunny starts or
+5. Report the result in a few lines. A running agent session keeps the old prompts until it is restarted
+   (`cd .trellis/agents/lead && claude`). The spec and build sessions pick up the new files the next time the agent starts or
    resumes them.
 
 Never read, edit or delete anything under `.trellis/state/`. Never push.

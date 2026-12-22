@@ -1,7 +1,7 @@
 {
   "name": "trellis",
   "version": "0.2.0",
-  "description": "A three-agent workflow for Claude Code: Sunny talks to you, Iris writes specs, Ben plans, builds and validates. Rendered per project, nothing runs at plugin level.",
+  "description": "One agent that takes a feature from idea to tested code: it asks what it needs, writes the spec, and runs its own subagents to plan, build, review and test. Rendered per project, nothing runs at plugin level.",
   "author": {
     "name": "Abu Shadab"
   },

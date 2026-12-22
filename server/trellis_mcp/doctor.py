@@ -35,7 +35,7 @@ def _tool(name: str, *, required: bool, why: str) -> Check:
 def _claude_check() -> Check:
     found = shutil.which("claude")
     if not found:
-        return Check(FAIL, "claude", "not on PATH (the lead agent launches its subagent sessions through it)")
+        return Check(FAIL, "claude", "not on PATH (Trellis runs its spec and build sessions through it)")
     try:
         result = subprocess.run([found, "--version"], capture_output=True, text=True, timeout=20)
         version = (
@@ -63,7 +63,7 @@ def _trust_check(config: TrellisConfig) -> Check:
         WARN,
         "workspace trust",
         f"not trusted in {claude_json_path()}: {', '.join(missing)}; "
-        f"run `trellis trust --project {config.project_dir}` (sessions started by the lead agent do it automatically)",
+        f"run `trellis trust --project {config.project_dir}` (sessions the agent starts do it automatically)",
     )
 
 
@@ -158,7 +158,7 @@ def run_doctor(
     checks.append(_claude_check())
     checks.append(_tool("uv", required=True, why="runs the Trellis server"))
     checks.append(_tool("uvx", required=True, why="runs the Trellis server and hooks"))
-    checks.append(_tool("git", required=True, why="the spec and build agents commit through git"))
+    checks.append(_tool("git", required=True, why="the agents commit through git"))
     checks.append(_tool("npx", required=False, why="Playwright browser testing is skipped without it"))
 
     try:

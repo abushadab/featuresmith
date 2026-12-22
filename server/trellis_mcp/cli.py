@@ -16,7 +16,7 @@ def _project(value: str) -> Path:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="trellis", description="Trellis: the lead, spec and build agent workflow."
+        prog="trellis", description="Trellis: one agent that takes a feature from idea to tested code."
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
