@@ -7,6 +7,7 @@ use rmcp::model::{
     CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, Implementation,
     ListToolsResult, PaginatedRequestParams, ServerCapabilities, ServerConfig, Tool,
 };
+use rmcp::service::ServerInitializeError;
 use rmcp::service::{RequestContext, RoleServer};
 use rmcp::{ErrorData, ServiceExt};
 
@@ -94,13 +95,16 @@ pub fn serve(agent: &'static str, config: Config) -> Result<()> {
         project: Arc::new(Project::new(config)),
     };
     let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_time() // the library times out while it closes
         .build()
         .map_err(|e| Error::new(format!("Cannot start the server: {e}")))?;
     runtime.block_on(async {
-        let service = server
-            .serve(rmcp::transport::io::stdio())
-            .await
-            .map_err(|e| Error::new(format!("MCP handshake failed: {e}")))?;
+        let service = match server.serve(rmcp::transport::io::stdio()).await {
+            Ok(service) => service,
+            // The client left before it said anything.
+            Err(ServerInitializeError::ConnectionClosed(_)) => return Ok(()),
+            Err(e) => return Err(Error::new(format!("MCP handshake failed: {e}"))),
+        };
         service
             .waiting()
             .await

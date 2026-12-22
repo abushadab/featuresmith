@@ -292,3 +292,28 @@ fn processes_trusting_different_folders_keep_each_others_entries() {
     let after: Value = serde_json::from_str(&after).expect("the file stays valid JSON");
     assert_eq!(after["theme"], "dark");
 }
+
+#[test]
+fn a_server_ends_cleanly_when_its_client_goes_away() {
+    let sandbox = Sandbox::configured("serve-close", "");
+    let start = concat!(
+        r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","#,
+        r#""capabilities":{},"clientInfo":{"name":"t","version":"1"}}}"#,
+        "\n",
+        r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#,
+        "\n",
+        r#"{"jsonrpc":"2.0","id":2,"method":"tools/list"}"#,
+        "\n",
+    );
+    for input in [start, ""] {
+        let done = finish(
+            sandbox
+                .command(support::PROGRAM)
+                .args(["serve", "--agent", "lead", "--project"])
+                .arg(&sandbox.project),
+            input,
+        );
+        let error = text(&done.stderr);
+        assert_eq!((done.status.code(), error.as_str()), (Some(0), ""));
+    }
+}
