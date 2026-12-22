@@ -274,3 +274,30 @@ fn with_auto_trust_off_nothing_is_written_and_an_untrusted_folder_is_refused() {
         accepted
     );
 }
+
+#[test]
+fn a_backup_that_cannot_be_completed_is_not_left_behind() {
+    let sandbox = Sandbox::configured("trust-half-backup", "");
+    let big = format!("{{\"a\": \"{}\"}}", "x".repeat(20_000));
+    write(&settings(&sandbox), &big);
+    // No file may grow past a few blocks, so the copy stops part of the way, as on a full disk.
+    let done = finish(
+        sandbox
+            .command("sh")
+            .args(["-c", "trap '' XFSZ; ulimit -f 4; exec \"$0\" \"$@\""])
+            .arg(support::PROGRAM)
+            .args(["trust", "--project"])
+            .arg(&sandbox.project),
+        "",
+    );
+    assert!(!done.status.success());
+    let names: Vec<String> = std::fs::read_dir(sandbox.root.join("claude"))
+        .expect("folder")
+        .map(|e| e.expect("entry").file_name().to_string_lossy().into_owned())
+        .collect();
+    assert_eq!(names, [".claude.json"]);
+    assert_eq!(
+        std::fs::read_to_string(settings(&sandbox)).expect("settings"),
+        big
+    );
+}

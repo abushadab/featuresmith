@@ -181,31 +181,37 @@ fn write_atomically(path: &Path, data: &Map<String, Value>) -> Result<()> {
     })
 }
 
-/// Copy the original once, keeping its mode and time.
+/// Copy the original once, keeping its mode and time. A backup is there whole or not at all.
 fn back_up(real: &Path) -> Result<Option<PathBuf>> {
     let backup = real.with_file_name(format!("{}{BACKUP_SUFFIX}", fsx::file_name(real)));
     if !real.exists() || backup.exists() {
         return Ok(None);
     }
-    let copy = || -> std::io::Result<()> {
-        fs::copy(real, &backup)?;
-        let modified = fs::metadata(real)?.modified()?;
-        File::options()
-            .write(true)
-            .open(&backup)?
-            .set_modified(modified)
-    };
-    match copy() {
-        Ok(()) => Ok(Some(backup)),
-        // A read-only original gives a read-only copy, whose time cannot be set.
-        Err(_) if backup.exists() => Ok(Some(backup)),
-        Err(e) => bail!(
+    let failed = |e: std::io::Error| {
+        Error::new(format!(
             "Cannot back up {} to {}: {}",
             real.display(),
             backup.display(),
             fsx::os_error(&e, &backup)
-        ),
-    }
+        ))
+    };
+    let (temp, _) = fsx::temp_sibling(&backup).map_err(failed)?;
+    let copied = (|| -> std::io::Result<()> {
+        fs::copy(real, &temp)?;
+        // Reading is enough for both, and works when the copy is read-only like its original.
+        let file = File::open(&temp)?;
+        // The time is a nicety; some filesystems will not set it.
+        let _ = fs::metadata(real)?
+            .modified()
+            .and_then(|time| file.set_modified(time));
+        file.sync_all()?;
+        fs::rename(&temp, &backup)
+    })();
+    copied.map_err(|e| {
+        let _ = fs::remove_file(&temp);
+        failed(e)
+    })?;
+    Ok(Some(backup))
 }
 
 /// Mark every root trusted. Changes only `projects[<root>].hasTrustDialogAccepted`, keeps one
