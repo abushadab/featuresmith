@@ -11,7 +11,7 @@ use std::time::Duration;
 use serde_json::{Map, Value, json};
 
 use crate::error::{Error, Result};
-use crate::{bail, config, fsx};
+use crate::{bail, config, fsx, json};
 
 const KEY: &str = "hasTrustDialogAccepted";
 pub const BACKUP_SUFFIX: &str = ".featuresmith-bak";
@@ -84,7 +84,7 @@ fn read(path: &Path, retry: bool) -> Result<Map<String, Value>> {
         };
         let parsed = match &text {
             Ok(text) if text.trim().is_empty() => return Ok(Map::new()),
-            Ok(text) => serde_json::from_str::<Value>(text).ok(),
+            Ok(text) => json::parse_keeping(text).ok(),
             Err(_) => None,
         };
         match parsed {
@@ -169,7 +169,8 @@ fn write_atomically(path: &Path, data: &Map<String, Value>) -> Result<()> {
     let mode = fs::metadata(&real).map_or(0o600, |m| m.permissions().mode() & 0o7777);
     let (temp, mut file) = fsx::temp_sibling(&real).map_err(|e| fsx::os_error(&e, &real))?;
     let written = (|| -> std::io::Result<()> {
-        serde_json::to_writer_pretty(&mut file, data)?;
+        let text = serde_json::to_string_pretty(data)?;
+        file.write_all(json::restore(&text).as_bytes())?;
         file.write_all(b"\n")?;
         file.set_permissions(fs::Permissions::from_mode(mode))?;
         file.sync_all()?;

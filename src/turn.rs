@@ -6,7 +6,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 use serde_json::{Value, json};
 
-use crate::pyfmt;
+use crate::{json, pyfmt};
 
 pub const TURN_STATUSES: [&str; 5] = [
     "done",
@@ -214,7 +214,7 @@ pub fn summarize_stream(path: &Path, expected_session_id: &str) -> StreamSummary
     let mut init_session: Option<String> = None;
     let mut last_result: Option<Value> = None;
     for line in pyfmt::splitlines(&text) {
-        let Ok(event) = serde_json::from_str::<Value>(line) else {
+        let Ok(event) = json::parse(line) else {
             continue;
         };
         if event["type"] == "system" && event["subtype"] == "init" && init_session.is_none() {

@@ -18,7 +18,7 @@ rusqlite = { version = "0.44", features = ["bundled"] }
 rustix = { version = "1", features = ["process", "fs"] }
 saphyr-parser = "0.4"
 serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 tokio = { version = "1", features = ["rt", "macros", "io-std", "time"] }
 ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

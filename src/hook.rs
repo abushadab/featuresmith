@@ -12,6 +12,7 @@ use regex::Regex;
 use serde_json::Value;
 
 use crate::error::{Error, Result};
+use crate::json;
 use crate::paths::Paths;
 use crate::registry::{self, SlotRef, normalize_role};
 use crate::{bail, pyfmt};
@@ -153,7 +154,7 @@ pub fn run(agent: &str, project_dir: &Path, mut stdin: impl Read) -> (i32, Optio
         .map_err(|e| Error::new(format!("the hook input cannot be read ({e}).")))
         .and_then(|_| {
             let text = pyfmt::strip(&text);
-            serde_json::from_str::<Value>(text).map_err(|e| {
+            json::parse(text).map_err(|e| {
                 let why = json_error(text, &e);
                 Error::new(format!("the hook input is not valid JSON ({why})."))
             })

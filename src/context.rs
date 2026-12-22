@@ -11,7 +11,7 @@ use regex::Regex;
 use serde_json::Value;
 
 use crate::error::{Error, Result};
-use crate::{bail, fsx, pyfmt};
+use crate::{bail, fsx, json, pyfmt};
 
 pub const REUSE_THRESHOLD_PERCENT: u32 = 75;
 pub const DEFAULT_WINDOW: u64 = 200_000;
@@ -146,7 +146,7 @@ pub fn evaluate(agent_id: &str, settings: &Settings<'_>, now: DateTime<Utc>) -> 
     for line in BufReader::new(file).split(b'\n') {
         let line = line.map_err(|e| fsx::os_error(&e, &path))?;
         // An active transcript may end with half a record.
-        let Ok(mut record) = serde_json::from_slice::<Value>(&line) else {
+        let Ok(mut record) = json::parse(&String::from_utf8_lossy(&line)) else {
             continue;
         };
         if record["type"] == "system" && record["subtype"] == "compact_boundary" {

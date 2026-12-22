@@ -276,6 +276,32 @@ fn with_auto_trust_off_nothing_is_written_and_an_untrusted_folder_is_refused() {
 }
 
 #[test]
+fn what_was_not_changed_is_written_back_as_it_was() {
+    let sandbox = Sandbox::configured("trust-exact", "");
+    // Half a character, a whole one, an escaped backslash and floats that need every digit.
+    let kept = [
+        r#""cut": "a\ud83d""#,
+        r#""low": "\udc00b""#,
+        r#""text": "\\ud83d""#,
+        r#""cost": 122.41669999999999"#,
+        r#""rate": 2.2250738585072014e-308"#,
+        r#""sum": 0.9999999999999999"#,
+        r#""more": 965.8545270110527"#,
+    ];
+    write(
+        &settings(&sandbox),
+        &format!("{{{}, \"whole\": \"\\ud83d\\ude80\"}}", kept.join(", ")),
+    );
+    let done = trust(&sandbox, &sandbox.project);
+    assert!(done.status.success(), "{}", text(&done.stderr));
+    let written = std::fs::read_to_string(settings(&sandbox)).expect("settings");
+    for expected in kept {
+        assert!(written.contains(expected), "{expected} not in {written}");
+    }
+    assert!(written.contains('\u{1f680}') && !written.contains('\u{fffd}'));
+}
+
+#[test]
 fn a_backup_that_cannot_be_completed_is_not_left_behind() {
     let sandbox = Sandbox::configured("trust-half-backup", "");
     let big = format!("{{\"a\": \"{}\"}}", "x".repeat(20_000));

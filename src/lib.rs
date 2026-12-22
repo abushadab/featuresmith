@@ -11,6 +11,7 @@ pub mod fsx;
 pub mod guard;
 pub mod hook;
 pub mod http;
+pub mod json;
 pub mod mcp;
 pub mod paths;
 pub mod process;

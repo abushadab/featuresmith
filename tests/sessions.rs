@@ -367,3 +367,26 @@ fn a_session_that_cannot_be_recorded_is_stopped() {
         "{resumed}"
     );
 }
+
+#[test]
+fn a_result_with_half_a_character_is_still_a_result() {
+    let sandbox = rendered("sessions-surrogate");
+    write(
+        &sandbox.root.join("fake/0.jsonl"),
+        concat!(
+            r#"{"type":"result","subtype":"success","is_error":false,"#,
+            r###""result":"## Turn Status\nStatus: done\nSummary: cut \ud83d"}"###,
+            "\n"
+        ),
+    );
+    let mut server = sandbox.server("lead");
+    let started = start(&mut server, "go");
+    let id = started["session_id"].as_str().expect("id").to_string();
+    let mut result = Value::Null;
+    wait_until("the turn to end", || {
+        result = answer(&server.call("read_session_result", json!({"session_id": id})));
+        result["status"] != "running"
+    });
+    assert_eq!(result["status"], "idle", "{result}");
+    assert_eq!(result["turn_status"]["status"], "done", "{result}");
+}
