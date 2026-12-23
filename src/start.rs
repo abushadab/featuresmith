@@ -88,6 +88,8 @@ fn launch(config: &Config, claude_args: &[String]) -> Result<i32> {
         .arg("--mcp-config")
         .arg(folder.join(".mcp.json"))
         .arg("--strict-mcp-config")
+        // Without `local`: that is the repository's `.claude/settings.local.json`, hooks included.
+        .args(["--setting-sources", "user,project"])
         .args(claude_args)
         .current_dir(&folder)
         .exec();

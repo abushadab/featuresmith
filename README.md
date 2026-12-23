@@ -179,6 +179,9 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
   request, or deletion of branches or data.
 - The agents get only the MCP servers Featuresmith sets up. Servers in the repository's own `.mcp.json` are
   not started, and your own MCP servers and connectors are not there either.
+- The repository's `.claude/settings.local.json` is not read, so "always allow" choices are not remembered.
+- Agents, skills and commands in the repository's `.claude/` can be used by the agents. Those that carry a
+  command of their own (hooks, or a command in the text) are listed at setup and asked again when they change.
 - Featuresmith adds no hooks or MCP servers to your own Claude Code settings. Everything is rendered per project and can be
   inspected under `.featuresmith/agents/`.
 

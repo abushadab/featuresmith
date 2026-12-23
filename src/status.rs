@@ -34,12 +34,16 @@ impl State {
         }
     }
 
-    fn note(&self) -> Option<String> {
+    fn note(&self, now: SystemTime) -> Option<String> {
         match self {
             State::Stuck(reason) => Some(clean(reason, REASON_CHARS)),
             State::Paused(resume) => resume.as_deref().map(|text| {
-                let time = parse_timestamp(text)
-                    .map_or_else(|| text.to_string(), |time| usage::local_time(Some(time)));
+                let time = parse_timestamp(text);
+                if time.is_some_and(|time| SystemTime::from(time) <= now) {
+                    return "can be resumed now".to_string();
+                }
+                let time =
+                    time.map_or_else(|| text.to_string(), |time| usage::local_time(Some(time)));
                 format!("resumes {}", clean(&time, REASON_CHARS))
             }),
             _ => None,
@@ -155,7 +159,7 @@ pub fn lines(config: &Config, now: SystemTime) -> Vec<String> {
             ago(*activity, now),
             clean(record.text("label"), LABEL_CHARS),
         );
-        if let Some(note) = state.note() {
+        if let Some(note) = state.note(now) {
             line.push_str(&format!(" ({note})"));
         }
         match state {

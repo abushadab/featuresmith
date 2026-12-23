@@ -82,6 +82,8 @@ fn a_session_is_its_own_detached_process_with_the_expected_arguments() {
         // Without these, a `.mcp.json` in the repository starts its programs.
         "arg: --strict-mcp-config\n\narg: --mcp-config\n",
         "/.featuresmith/agents/spec/.mcp.json\n",
+        // Nor may its `.claude/settings.local.json` bring hooks.
+        "arg: --setting-sources\n\narg: user,project\n",
         "arg: --output-format\n",
         "arg: stream-json\n",
         "arg: --verbose\n",

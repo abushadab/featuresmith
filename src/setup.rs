@@ -107,7 +107,7 @@ fn summary(config: &Config) -> Vec<String> {
         format!(
             "  instruction files {}",
             if config.project_instructions.is_empty() {
-                "none (no AGENTS.md or CLAUDE.md; name others with `edit`)".to_string()
+                "none (`edit` can name some, such as CONTRIBUTING.md)".to_string()
             } else {
                 list(&config.project_instructions)
             }

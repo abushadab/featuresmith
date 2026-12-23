@@ -331,6 +331,9 @@ impl Store {
             // what it finds there without asking. Only our own servers may run.
             .args(["--strict-mcp-config", "--mcp-config"])
             .arg(mcp_config)
+            // It also obeys `.claude/settings.local.json` at the git root, hooks included. Our own
+            // settings are the `project` ones of the agent folder.
+            .args(["--setting-sources", "user,project"])
             .args(["--output-format", "stream-json", "--verbose"])
             .args(["--permission-mode", "bypassPermissions"])
             .arg(if resume { "--resume" } else { "--session-id" })

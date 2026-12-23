@@ -68,7 +68,7 @@ fn the_first_run_sets_up_and_starts_claude_in_the_lead_folder() {
     // Only our own MCP servers, whatever `.mcp.json` the repository has.
     assert!(seen.starts_with("arg: --mcp-config\n"), "{seen}");
     assert!(
-        seen.contains("/lead/.mcp.json\n\narg: --strict-mcp-config\n\narg: --model\n\narg: a b\n"),
+        seen.contains("/lead/.mcp.json\n\narg: --strict-mcp-config\n\narg: --setting-sources\n\narg: user,project\n\narg: --model\n\narg: a b\n"),
         "{seen}"
     );
     assert!(
@@ -352,10 +352,7 @@ fn a_worktree_names_its_main_checkout_before_trusting_it() {
     let (_, screen) = on_a_terminal(&sandbox, &["setup"], None, "n\n");
     let expected = format!("It trusts this folder too: {}", main.display());
     assert!(screen.contains(&expected), "{screen}");
-    assert!(
-        screen.contains("none (no AGENTS.md or CLAUDE.md"),
-        "{screen}"
-    );
+    assert!(screen.contains("none (`edit` can name some"), "{screen}");
 }
 
 #[test]

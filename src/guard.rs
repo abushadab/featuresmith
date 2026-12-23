@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 use crate::config::Config;
 use crate::error::Result;
 use crate::paths::Paths;
-use crate::{bail, fsx, pyfmt, trust};
+use crate::{bail, fsx, pyfmt, trust, yaml};
 
 /// Refuse a repository that commits what Featuresmith writes itself: rendered agent files, state
 /// and links. Only the config, the ignore file, specs and plans belong in git.
@@ -135,6 +135,72 @@ fn odd_values(config: &Config, found: &mut Vec<String>) {
     }
 }
 
+/// Committed agents, skills and commands of the repository that carry a command of their own: Claude
+/// Code runs it as soon as one is used. A changed file reads as a new line, so it is asked again.
+fn commands_in_claude_files(config: &Config, found: &mut Vec<String>) {
+    let mut roots = vec![trust::git_root(&config.project_dir)];
+    let repo = trust::git_root(&config.repo_root);
+    if !roots.contains(&repo) {
+        roots.push(repo);
+    }
+    for root in roots {
+        let listed = Command::new("git")
+            .arg("-C")
+            .arg(&root)
+            .args(["ls-files", "-s", "-z", "--"])
+            .args([":(icase,glob)**/.claude", ":(icase,glob)**/.claude/**"])
+            .output();
+        let Ok(listed) = listed else { continue };
+        for entry in String::from_utf8_lossy(&listed.stdout).split('\0') {
+            let Some((info, path)) = entry.split_once('\t') else {
+                continue;
+            };
+            let file = root.join(path);
+            if !info.starts_with("100") {
+                found.push(format!(
+                    "{} (a link; Claude Code reads what is behind it)",
+                    file.display()
+                ));
+                continue;
+            }
+            if !path.to_lowercase().ends_with(".md") {
+                continue;
+            }
+            let Ok(bytes) = std::fs::read(&file) else {
+                continue;
+            };
+            if carries_command(&String::from_utf8_lossy(&bytes)) {
+                let hash = digest(&SHA256, &bytes);
+                let short: String = hash.as_ref()[..4]
+                    .iter()
+                    .map(|b| format!("{b:02x}"))
+                    .collect();
+                found.push(format!(
+                    "{} (it runs commands when the agents use it; version {short})",
+                    file.display()
+                ));
+            }
+        }
+    }
+}
+
+/// Hooks in the frontmatter, or a command between "!`" and "`" or in a "```!" block.
+fn carries_command(text: &str) -> bool {
+    if text.contains("!`") || text.contains("```!") {
+        return true;
+    }
+    let text = text.trim_start_matches('\u{feff}').trim_start();
+    let Some(rest) = text.strip_prefix("---") else {
+        return false;
+    };
+    let head = rest.split("\n---").next().unwrap_or(rest);
+    match yaml::load(head) {
+        Ok(data) => data.get("hooks").is_some(),
+        // Claude Code may read what this parser does not.
+        Err(_) => head.contains("hooks") || head.contains('\\'),
+    }
+}
+
 /// The settings that run a program or reach outside the project, one line each.
 pub fn risks(config: &Config) -> Vec<String> {
     let project = config.project_dir.as_path();
@@ -188,6 +254,7 @@ pub fn risks(config: &Config) -> Vec<String> {
         ));
     }
     odd_values(config, &mut found);
+    commands_in_claude_files(config, &mut found);
     found
 }
 

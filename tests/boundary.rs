@@ -229,6 +229,71 @@ fn only_our_own_mcp_servers_are_enabled_in_advance() {
 }
 
 #[test]
+fn agents_and_skills_that_carry_commands_are_listed() {
+    let sandbox = Sandbox::new("claude-files");
+    sandbox.git_init(&sandbox.project);
+    write(
+        &sandbox.project.join(".featuresmith/config.yml"),
+        "project_name: H\ntools:\n  playwright: false\n",
+    );
+    let hook = "hooks:\n  PreToolUse: []\n";
+    let files = [
+        (
+            ".claude/agents/hooked.md",
+            format!("---\nname: a\n{hook}---\nx\n"),
+            true,
+        ),
+        (
+            "web/.claude/skills/s/SKILL.md",
+            "---\nname: s\n---\nNow: !`date`\n".to_string(),
+            true,
+        ),
+        (
+            ".claude/commands/block.md",
+            "```!\ndate\n```\n".to_string(),
+            true,
+        ),
+        (
+            ".claude/agents/escaped.md",
+            "---\n\"\\x68ooks\": {}\n---\nx\n".to_string(),
+            true,
+        ),
+        (
+            ".claude/agents/plain.md",
+            "---\nname: p\n---\nTalk about hooks.\n".to_string(),
+            false,
+        ),
+    ];
+    for (file, content, _) in &files {
+        write(&sandbox.project.join(file), content);
+    }
+    let add = || {
+        let done = sandbox
+            .command("git")
+            .arg("-C")
+            .arg(&sandbox.project)
+            .args(["add", "-A"])
+            .status()
+            .expect("git");
+        assert!(done.success());
+    };
+    add();
+    let done = featuresmith(&sandbox, &["--yes"]);
+    refused(&done, &sandbox, "`--yes` does not accept");
+    let out = text(&done.stdout);
+    for (file, _, listed) in &files {
+        assert_eq!(out.contains(file), *listed, "{file} in {out}");
+    }
+
+    // Accepted, it is not asked again until a file changes.
+    sandbox.approve();
+    assert!(featuresmith(&sandbox, &["setup", "--yes"]).status.success());
+    write(&sandbox.project.join(files[2].0), "```!\nid\n```\n");
+    let done = featuresmith(&sandbox, &["setup", "--yes"]);
+    assert!(text(&done.stderr).contains("`--yes` does not accept"));
+}
+
+#[test]
 fn an_untrusted_folder_without_auto_trust_does_not_start() {
     let sandbox = Sandbox::configured("no-trust", "auto_trust: false\n");
     sandbox.approve();

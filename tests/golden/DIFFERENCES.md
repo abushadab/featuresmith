@@ -40,6 +40,9 @@ Python code), so the golden file already holds the new text.
 - Only the `featuresmith` server (and `serena` when it is on) is enabled in advance, where the settings had
   `enableAllProjectMcpServers`, and the lead and the sessions get `--strict-mcp-config`. A `.mcp.json` of the
   repository started its programs before. The render goldens and the lead transcript were changed.
+- They also get `--setting-sources user,project`, which leaves out the repository's
+  `.claude/settings.local.json`; its hooks ran before. Committed agents, skills and commands that carry a
+  command are listed at setup.
 - `usage` and `watch-usage` read `five_hour: null` as 0 percent; it was an error.
 - With `auto_trust: false`, `featuresmith` does not start the lead in an untrusted folder.
 - The hook command quotes the project folder for the shell. Ordinary paths look as before; the
