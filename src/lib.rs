@@ -23,6 +23,7 @@ pub mod sessions;
 pub mod setup;
 pub mod stall;
 pub mod start;
+pub mod status;
 pub mod templates;
 pub mod tools;
 pub mod trust;

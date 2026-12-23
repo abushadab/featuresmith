@@ -223,6 +223,16 @@ impl Store {
         Ok(records)
     }
 
+    /// The records as they are on disk, for a reader that must change nothing: no lock, and a
+    /// session whose process has ended may still say `running`. Records are replaced by a rename,
+    /// so none is read half written.
+    pub fn snapshot(&self) -> Vec<Record> {
+        self.files()
+            .iter()
+            .filter_map(|path| Self::parse(path))
+            .collect()
+    }
+
     /// Whether a session's process is alive. Never rewrites a record.
     pub fn any_running(&self) -> bool {
         self.files()

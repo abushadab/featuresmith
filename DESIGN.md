@@ -33,6 +33,7 @@ or config error.
 - `serve --agent <agent> --project <dir>`: stdio MCP server for that agent's toolset (handoff and registry tools included in each).
 - `render --project <dir> [--check] [--agent <a>] [--templates <dir>] [--if-idle]`: renders into `<dir>/.featuresmith/agents/`. `--if-idle` writes nothing and exits 3 while a session runs.
 - `hook register-subagent --agent <agent> --project <dir>`: PostToolUse hook (stdin JSON); exit 2 when registration fails.
+- `status [--project <dir>]`: one line per spec and build session, for a person; read-only (section 10). Without `--project`, the project is found from the current folder.
 - `doctor`, `trust`, `wait`, `usage`, `watch-usage` (section 10), `update`, `version [--licenses]`.
 
 `render` writes the absolute path of the program into `.mcp.json`, the settings hook command and the lead prompt; rendered files are per machine and gitignored.
@@ -240,6 +241,18 @@ Work runs in a `light` or a `full` flow. `templates/shared/flows.md` is the one 
 | `read_session_result(session_id)` | The final result text of the latest turn plus the parsed `## Turn Status` and `## Decision needed` blocks. |
 | `set_session_priority(session_id, priority)` | Changes the priority. |
 | `pause_session(session_id)` | SIGINT to that exact PID (never a name pattern), status `paused`. Resuming later uses `resume_session`. |
+
+`featuresmith status` is for the user, in a second terminal. It prints a line per session with its state, agent, how long ago it last showed activity (the same signs of life as `wait`) and label:
+
+| State | When |
+| --- | --- |
+| `running` | the recorded process is alive and has not been quiet for `lead.stall_minutes` |
+| `waiting for an answer` | the turn ended with `needs_decision` |
+| `stuck (<reason>)` | alive but quiet for `lead.stall_minutes` or longer (0 turns this off; measured from the last activity, as `status` has not been watching); or the turn failed, or ended `blocked`, `in_progress` or without a readable Turn Status |
+| `paused` | the record says so; the resume time is shown when the record has one |
+| `done` | the turn ended with `done` or `handed_off` |
+
+Sessions that are not done come first, then at most 5 done ones, each group newest activity first, and a last line counts the done ones left out. It exits 0 whatever the states are, and 2 for a missing project or a config error. It changes nothing: no lock, no file, no rewritten record (a turn that ended is judged in memory), no signal. Text from records and agents is kept to one short line without control or text direction characters.
 
 CLI helpers that the lead agent runs through Bash in the background, so the harness wakes the lead agent when they exit:
 

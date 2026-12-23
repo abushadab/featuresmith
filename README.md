@@ -95,6 +95,7 @@ The agents commit with your git identity; if git has none, setup says how to set
 | --- | --- |
 | `featuresmith` | Set up if needed, then start the agent |
 | `featuresmith setup [--yes]` | Set the project up, or set it up again from its config |
+| `featuresmith status [--project <dir>]` | Show what each background session is doing: running, waiting for an answer, stuck (with the reason), paused or done. It only reads, so run it in a second terminal |
 | `featuresmith render [--check]` | Render the agent files again, after you edit the config |
 | `featuresmith doctor` | Check tools, config, trust and rendered files |
 | `featuresmith trust` | Mark the project's git roots as trusted |

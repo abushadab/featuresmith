@@ -2,7 +2,7 @@
 
 use std::io::Write;
 use std::path::PathBuf;
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 use clap::{Parser, Subcommand, ValueEnum};
 
@@ -14,7 +14,7 @@ use crate::sessions::Store;
 use crate::setup::{self, Outcome};
 use crate::usage::UsageError;
 use crate::wait::{self, WaitOptions, say};
-use crate::{doctor, hook, mcp, start, trust, update, usage};
+use crate::{doctor, hook, mcp, start, status, trust, update, usage};
 
 const NOTICES: &str = include_str!("../THIRD-PARTY-NOTICES.md");
 
@@ -98,6 +98,12 @@ enum Command {
     Trust {
         #[arg(long, default_value = ".")]
         project: PathBuf,
+    },
+    /// Show what each spec and build session is doing; changes nothing
+    Status {
+        /// Project directory (default: found from the current folder)
+        #[arg(long)]
+        project: Option<PathBuf>,
     },
     /// Exit when a session finishes its turn (exit 4: a session shows no activity)
     Wait {
@@ -261,6 +267,22 @@ fn trust_command(project: PathBuf) -> i32 {
     }
 }
 
+fn status_command(project: Option<PathBuf>) -> i32 {
+    let project = match project {
+        Some(project) => Ok(project),
+        None => current_dir().and_then(|cwd| setup::find_project(&cwd)),
+    };
+    match project.and_then(|project| load(&project)) {
+        Ok(config) => {
+            for line in status::lines(&config, SystemTime::now()) {
+                say(&mut std::io::stdout(), &line);
+            }
+            0
+        }
+        Err(error) => fail("status", &error, 2),
+    }
+}
+
 fn wait_command(
     project: PathBuf,
     sessions: Vec<String>,
@@ -401,6 +423,7 @@ fn dispatch(cli: Cli) -> i32 {
             code
         }
         Command::Trust { project } => trust_command(project),
+        Command::Status { project } => status_command(project),
         Command::Wait {
             project,
             sessions,
