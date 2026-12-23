@@ -1,13 +1,19 @@
 //! A throwaway world for running the program: its own HOME, Claude config folder, PATH and a fake
 //! `claude`. Nothing a test does can reach the real ones.
+//!
+//! The world lies in the system temp folder, not in the checkout: the program looks for its project
+//! in every parent folder, and must not find the `.featuresmith/` of the repository under test.
 
 #![allow(dead_code)] // each test binary uses its own part
 
-use std::io::{BufRead, BufReader, Write};
-use std::os::unix::fs::{PermissionsExt, symlink};
+use std::io::{BufRead, BufReader, ErrorKind, Write};
+use std::os::unix::fs::{DirBuilderExt, PermissionsExt, symlink};
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Output, Stdio};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{Duration, SystemTime};
 
+use featuresmith::paths::Paths;
 use serde_json::{Value, json};
 
 pub const PROGRAM: &str = env!("CARGO_BIN_EXE_featuresmith");
@@ -44,8 +50,8 @@ const FAKE_CLAUDE: &str = r#"#!/bin/sh
 # A scripted stand-in for `claude`: turn N prints <root>/fake/N.jsonl.
 root=$(cd "$(dirname "$0")/.." && pwd)
 if [ "$1" = "--version" ]; then echo "9.9.9 (Claude Code)"; exit 0; fi
+# The sandbox made this folder. Creating none means a late run cannot bring a removed one back.
 fake="$root/fake"
-mkdir -p "$fake"
 n=$(cat "$fake/counter" 2>/dev/null || echo 0)
 echo $((n + 1)) > "$fake/counter"
 sid=""
@@ -67,9 +73,72 @@ done
 exit 0
 "#;
 
+/// A new folder of one test's own, removed with everything in it when dropped.
+pub struct Folder(PathBuf);
+
+impl Folder {
+    /// Make it in `temp`. Panics, before creating anything, when the program would find a
+    /// Featuresmith project from there.
+    pub fn new_in(temp: &Path, name: &str) -> Self {
+        let temp = temp
+            .canonicalize()
+            .unwrap_or_else(|e| panic!("temp folder {}: {e}", temp.display()));
+        let project = temp
+            .ancestors()
+            .find(|dir| Paths::for_project(dir).config_path().is_file());
+        if let Some(project) = project {
+            panic!(
+                "the temp folder {} is inside the Featuresmith project {} (it has \
+                 .featuresmith/config.yml), which the tests would find and change. Set TMPDIR to a \
+                 folder outside every Featuresmith project.",
+                temp.display(),
+                project.display()
+            );
+        }
+        static COUNTER: AtomicU64 = AtomicU64::new(0);
+        let nanos = SystemTime::UNIX_EPOCH.elapsed().expect("clock").as_nanos();
+        loop {
+            let path = temp.join(format!(
+                "featuresmith-test-{name}-{}-{nanos:x}-{}",
+                std::process::id(),
+                COUNTER.fetch_add(1, Ordering::Relaxed)
+            ));
+            // Creating fails on an existing path, so two test runs never share a folder.
+            match std::fs::DirBuilder::new().mode(0o700).create(&path) {
+                Ok(()) => return Self(path),
+                Err(e) if e.kind() == ErrorKind::AlreadyExists => {}
+                Err(e) => panic!("create {}: {e}", path.display()),
+            }
+        }
+    }
+}
+
+impl Drop for Folder {
+    fn drop(&mut self) {
+        // A detached fake claude may still be writing its files, so try for a while.
+        let mut tries = 0;
+        while let Err(error) = std::fs::remove_dir_all(&self.0) {
+            if error.kind() == ErrorKind::NotFound {
+                return;
+            }
+            tries += 1;
+            if tries == 250 {
+                // A second panic while a test is failing would abort the whole test program.
+                let message = format!("cannot remove {}: {error}", self.0.display());
+                assert!(std::thread::panicking(), "{message}");
+                eprintln!("{message}");
+                return;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+    }
+}
+
+/// Keep it alive as long as its paths are used: dropping it removes them.
 pub struct Sandbox {
     pub root: PathBuf,
     pub project: PathBuf,
+    folder: Folder,
 }
 
 pub fn write(path: &Path, content: &str) {
@@ -90,16 +159,14 @@ fn system_tool(name: &str) -> Option<PathBuf> {
 }
 
 impl Sandbox {
-    /// A fresh world under the test build folder; `name` must be unique among all tests.
+    /// A fresh world in the system temp folder; `name` shows in its path.
     pub fn new(name: &str) -> Self {
         Self::with_project(name, "project")
     }
 
     pub fn with_project(name: &str, project: &str) -> Self {
-        let base = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
-        let _ = std::fs::remove_dir_all(&base);
-        std::fs::create_dir_all(&base).expect("create sandbox");
-        let root = base.canonicalize().expect("sandbox path").join("r");
+        let folder = Folder::new_in(&std::env::temp_dir(), name);
+        let root = folder.0.join("r");
         let project = root.join(project);
         for dir in ["bin", "sysbin", "home", "claude", "fake"] {
             std::fs::create_dir_all(root.join(dir)).expect("create sandbox");
@@ -111,7 +178,11 @@ impl Sandbox {
             }
         }
         executable(&root.join("bin/claude"), FAKE_CLAUDE);
-        Self { root, project }
+        Self {
+            root,
+            project,
+            folder,
+        }
     }
 
     pub fn path_variable(&self) -> String {
@@ -126,8 +197,9 @@ impl Sandbox {
             .env("PATH", self.path_variable())
             .env("HOME", self.root.join("home"))
             .env("CLAUDE_CONFIG_DIR", self.root.join("claude"))
-            // The sandbox lies inside this repository; git must not find it.
-            .env("GIT_CEILING_DIRECTORIES", &self.root)
+            // The temp folder may lie inside a git repository; git must not find it. The ceiling
+            // is above the root because git ignores one that is the current folder itself.
+            .env("GIT_CEILING_DIRECTORIES", &self.folder.0)
             .env("TZ", "UTC")
             .env("LANG", "C.UTF-8")
             .current_dir(&self.root);

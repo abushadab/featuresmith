@@ -58,6 +58,7 @@ fn transcript(root: &Path, agent: &str, records: &[Value], tail: &str) {
 struct World {
     projects: PathBuf,
     paths: Paths,
+    _sandbox: Sandbox,
 }
 
 fn world(name: &str) -> World {
@@ -65,6 +66,7 @@ fn world(name: &str) -> World {
     World {
         projects: sandbox.root.join("transcripts"),
         paths: Paths::for_project(&sandbox.project),
+        _sandbox: sandbox,
     }
 }
 

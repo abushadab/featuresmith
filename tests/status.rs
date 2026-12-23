@@ -352,25 +352,6 @@ fn text_from_records_and_agents_stays_on_one_short_safe_line() {
     );
 }
 
-/// A new folder of this test's own with no project above it; removed when the test ends.
-struct Outside(PathBuf);
-
-impl Outside {
-    fn new() -> Self {
-        let nanos = SystemTime::UNIX_EPOCH.elapsed().expect("clock").as_nanos();
-        let name = format!("featuresmith-status-{}-{nanos}", std::process::id());
-        let path = std::env::temp_dir().join(name);
-        fs::create_dir(&path).expect("folder");
-        Self(path.canonicalize().expect("path"))
-    }
-}
-
-impl Drop for Outside {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.0);
-    }
-}
-
 #[test]
 fn the_project_is_found_from_a_subfolder_and_problems_exit_2() {
     let sandbox = Sandbox::configured("status-find", "");
@@ -385,22 +366,14 @@ fn the_project_is_found_from_a_subfolder_and_problems_exit_2() {
         (Some(0), "no sessions\n")
     );
 
-    // Outside the build folder, which may lie inside a project of its own.
-    let outside = Outside::new();
-    let plain = outside.0.join("plain");
-    let bare = outside.0.join("bare");
+    // Beside the project, not below it.
+    let plain = sandbox.root.join("plain");
+    let bare = sandbox.root.join("bare");
     fs::create_dir_all(&plain).expect("folder");
     sandbox.git_init(&bare);
     let missing = sandbox.root.join("missing").display().to_string();
     let refused = |folder: &Path, args: &[&str], why: &str| {
-        let done = finish(
-            sandbox
-                .command(PROGRAM)
-                .args(args)
-                .current_dir(folder)
-                .env("GIT_CEILING_DIRECTORIES", &outside.0),
-            "",
-        );
+        let done = from(folder, args);
         let error = text(&done.stderr);
         assert_eq!(done.status.code(), Some(2), "{error}");
         assert_eq!(text(&done.stdout), "");

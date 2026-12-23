@@ -598,7 +598,7 @@ fn the_shipped_templates_render_cleanly_with_everything_on_and_off() {
         render::render_directory(&sandbox.project, &Options::default()).expect("render");
         let outputs = files(&sandbox.project.join(".featuresmith"));
         assert!(outputs.len() > 20);
-        // The sandbox and the test program lie in this checkout, whose path may hold a forbidden word.
+        // The paths of the test program and the temp folder may hold a forbidden word.
         let program = featuresmith::exec::current_program().display().to_string();
         let project = sandbox.project.display().to_string();
         for file in &outputs {

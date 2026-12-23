@@ -19,11 +19,12 @@ fn golden_dir() -> PathBuf {
 }
 
 struct Run {
-    sandbox: Sandbox,
     servers: HashMap<String, Server>,
     uuids: Vec<String>,
     log: Vec<Value>,
     trees: Vec<(String, String)>,
+    /// Last, so it is removed after the servers that use it have ended, also when a test fails.
+    sandbox: Sandbox,
 }
 
 fn regex(pattern: &str) -> Regex {
