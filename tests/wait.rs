@@ -243,6 +243,20 @@ fn usage_sends_the_token_once_and_prints_the_windows() {
 }
 
 #[test]
+fn no_open_window_is_nothing_used() {
+    let sandbox = Sandbox::configured("usage-none", "");
+    log_in(&sandbox);
+    let body = r#"{"five_hour": null, "seven_day": {"utilization": 87.0, "resets_at": null}}"#;
+    let endpoint = Endpoint::new(vec![(200, body.to_string())]);
+    let done = run(&sandbox, &["usage", "--usage-url", &endpoint.url]);
+    assert_eq!(done.status.code(), Some(0));
+    assert_eq!(
+        text(&done.stdout),
+        "5-hour: 0% used, no window open\n7-day: 87% used, resets unknown\n"
+    );
+}
+
+#[test]
 fn unusable_answers_and_rejected_tokens_are_reported() {
     let sandbox = Sandbox::configured("usage-errors", "");
     log_in(&sandbox);

@@ -93,7 +93,16 @@ pub fn fetch(url: Option<&str>) -> Result<Usage, UsageError> {
             "the usage endpoint did not return a JSON object".into(),
         ));
     }
-    let Some(five_hour) = window(&payload["five_hour"]) else {
+    // `null` means that no 5-hour window is open: nothing is used.
+    let unused = || Window {
+        utilization: 0.0,
+        resets_at: None,
+    };
+    let five_hour = match payload.get("five_hour") {
+        Some(Value::Null) => Some(unused()),
+        raw => raw.and_then(window),
+    };
+    let Some(five_hour) = five_hour else {
         return Err(failed(
             "the usage response has no five_hour utilization".into(),
         ));
@@ -116,11 +125,11 @@ pub fn local_time(moment: Option<DateTime<FixedOffset>>) -> String {
 
 pub fn describe(usage: &Usage) -> Vec<String> {
     let line = |name: &str, window: &Window| {
-        format!(
-            "{name}: {}% used, resets {}",
-            window.percent(),
-            local_time(window.resets_at)
-        )
+        let resets = match window.resets_at {
+            None if window.percent() == 0 => "no window open".to_string(),
+            moment => format!("resets {}", local_time(moment)),
+        };
+        format!("{name}: {}% used, {resets}", window.percent())
     };
     let mut lines = vec![line("5-hour", &usage.five_hour)];
     lines.extend(usage.seven_day.iter().map(|w| line("7-day", w)));
