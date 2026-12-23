@@ -347,7 +347,8 @@ impl Store {
         guard::refuse_committed_files(&self.project_dir)?;
         if self.unapproved {
             return Err(Error::new(
-                "The config changed in a way you have not accepted on this machine. \
+                "The config, or a file in the repository's `.claude/` that carries a command, changed in \
+                 a way you have not accepted on this machine. \
                  Run `featuresmith` in the project first.",
             )
             .into());
