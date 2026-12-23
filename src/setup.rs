@@ -104,7 +104,14 @@ fn summary(config: &Config) -> Vec<String> {
     vec![
         format!("  name              {}", config.project_name),
         format!("  repo root         {}", config.repo_root.display()),
-        format!("  instruction files {}", list(&config.project_instructions)),
+        format!(
+            "  instruction files {}",
+            if config.project_instructions.is_empty() {
+                "none (no AGENTS.md or CLAUDE.md; name others with `edit`)".to_string()
+            } else {
+                list(&config.project_instructions)
+            }
+        ),
         format!("  docs              {}", list(&docs)),
         format!("  stage             {}", config.stage),
         format!("  commit identity   {identity}"),
@@ -140,11 +147,17 @@ fn trust_explanation(config: &Config) -> String {
              `claude` once in this folder and accept the trust dialog."
         );
     }
+    // A worktree's main checkout is one of them, and nobody would guess it.
+    let others: String = trust::roots(&config.project_dir, Some(&config.repo_root))
+        .iter()
+        .filter(|root| **root != config.project_dir)
+        .map(|root| format!("\nIt trusts this folder too: {}", root.display()))
+        .collect();
     format!(
         "Setup also marks this repository as a trusted folder in your Claude settings file\n\
          ({file}), as if you had accepted Claude Code's trust dialog. Without that, the background\n\
          sessions that write and build your feature get none of their permissions and cannot work.\n\
-         To say no, answer `edit` and set `auto_trust: false`."
+         To say no, answer `edit` and set `auto_trust: false`.{others}"
     )
 }
 

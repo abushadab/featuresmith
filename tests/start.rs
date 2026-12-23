@@ -335,6 +335,30 @@ fn enter_accepts_the_settings_after_the_trust_change_is_explained() {
 }
 
 #[test]
+fn a_worktree_names_its_main_checkout_before_trusting_it() {
+    let mut sandbox = deployed("ask-worktree");
+    let main = sandbox.project.clone();
+    let linked = sandbox.root.join("linked");
+    let done = sandbox
+        .command("git")
+        .arg("-C")
+        .arg(&main)
+        .args(["worktree", "add", "-q", "--detach"])
+        .arg(&linked)
+        .status()
+        .expect("git");
+    assert!(done.success());
+    sandbox.project = linked;
+    let (_, screen) = on_a_terminal(&sandbox, &["setup"], None, "n\n");
+    let expected = format!("It trusts this folder too: {}", main.display());
+    assert!(screen.contains(&expected), "{screen}");
+    assert!(
+        screen.contains("none (no AGENTS.md or CLAUDE.md"),
+        "{screen}"
+    );
+}
+
+#[test]
 fn no_changes_nothing() {
     let sandbox = deployed("ask-no");
     let (code, screen) = on_a_terminal(&sandbox, &[], None, "n\n");
