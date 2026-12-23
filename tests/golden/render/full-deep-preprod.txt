@@ -2134,7 +2134,10 @@ Read `<ROOT>/project/code/AGENTS.md`, `<ROOT>/project/code/CLAUDE.md`, `<ROOT>/p
   "subagentPromptCacheTtl": "1h",
   "disableBundledSkills": true,
   "skillOverrides": {},
-  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "featuresmith",
+    "serena"
+  ],
   "permissions": {
     "additionalDirectories": [
       "<ROOT>/project",
@@ -4400,7 +4403,10 @@ The local development runtime and task-owned local fixtures have standing dispos
   "subagentPromptCacheTtl": "1h",
   "disableBundledSkills": true,
   "skillOverrides": {},
-  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "featuresmith",
+    "serena"
+  ],
   "permissions": {
     "additionalDirectories": [
       "<ROOT>/project",
@@ -6951,7 +6957,10 @@ Read `<ROOT>/project/code/docs/product.md` completely before scope, product or s
   "subagentPromptCacheTtl": "1h",
   "disableBundledSkills": true,
   "skillOverrides": {},
-  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "featuresmith",
+    "serena"
+  ],
   "permissions": {
     "additionalDirectories": [
       "<ROOT>/project",

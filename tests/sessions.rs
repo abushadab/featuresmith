@@ -79,6 +79,9 @@ fn a_session_is_its_own_detached_process_with_the_expected_arguments() {
     for expected in [
         "arg: -p\n",
         "arg: \n-do the thing\n",
+        // Without these, a `.mcp.json` in the repository starts its programs.
+        "arg: --strict-mcp-config\n\narg: --mcp-config\n",
+        "/.featuresmith/agents/spec/.mcp.json\n",
         "arg: --output-format\n",
         "arg: stream-json\n",
         "arg: --verbose\n",

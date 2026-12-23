@@ -5,6 +5,7 @@ mod support;
 use std::fs;
 use std::process::Output;
 
+use serde_json::{Value, json};
 use support::{PROGRAM, Sandbox, executable, finish, text, write};
 
 fn featuresmith(sandbox: &Sandbox, args: &[&str]) -> Output {
@@ -195,6 +196,36 @@ fn render_does_not_write_through_a_link() {
     assert!(!done.status.success());
     assert!(text(&done.stderr).contains("symbolic link"));
     assert_eq!(fs::read_to_string(victim).expect("victim"), "keep");
+}
+
+#[test]
+fn only_our_own_mcp_servers_are_enabled_in_advance() {
+    for (name, extra, expected) in [
+        ("mcp-ours", "", json!(["featuresmith"])),
+        (
+            "mcp-serena",
+            "  serena: true\n  serena_url: http://127.0.0.1:1/mcp\n",
+            json!(["featuresmith", "serena"]),
+        ),
+    ] {
+        let sandbox = Sandbox::new(name);
+        sandbox.git_init(&sandbox.project);
+        write(
+            &sandbox.project.join(".featuresmith/config.yml"),
+            &format!("project_name: M\ntools:\n  playwright: false\n{extra}"),
+        );
+        assert!(featuresmith(&sandbox, &["render"]).status.success());
+        for agent in ["lead", "spec", "build"] {
+            let path = format!(".featuresmith/agents/{agent}/.claude/settings.json");
+            let settings = fs::read_to_string(sandbox.project.join(path)).expect("settings");
+            let settings: Value = serde_json::from_str(&settings).expect("JSON");
+            assert_eq!(settings["enabledMcpjsonServers"], expected, "{agent}");
+            assert!(
+                settings.get("enableAllProjectMcpServers").is_none(),
+                "{agent}"
+            );
+        }
+    }
 }
 
 #[test]

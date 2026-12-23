@@ -313,9 +313,14 @@ impl Store {
         } else {
             prompt.to_string()
         };
+        let mcp_config = Path::new(record.text("cwd")).join(".mcp.json");
         command
             .arg("-p")
             .arg(prompt)
+            // Claude Code also reads `.mcp.json` in every folder above, and a headless session starts
+            // what it finds there without asking. Only our own servers may run.
+            .args(["--strict-mcp-config", "--mcp-config"])
+            .arg(mcp_config)
             .args(["--output-format", "stream-json", "--verbose"])
             .args(["--permission-mode", "bypassPermissions"])
             .arg(if resume { "--resume" } else { "--session-id" })

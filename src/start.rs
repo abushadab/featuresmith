@@ -82,6 +82,12 @@ fn launch(config: &Config, claude_args: &[String]) -> Result<i32> {
     let folder = config.paths().agent_root("lead");
     let claude = exec::resolve_executable(&config.claude_executable);
     let error = Command::new(&claude)
+        // As for the sessions: with permission prompts off in the user's own settings, Claude Code
+        // would start the servers of the repository's `.mcp.json` without asking. The flag comes last
+        // because `--mcp-config` takes every word up to the next option.
+        .arg("--mcp-config")
+        .arg(folder.join(".mcp.json"))
+        .arg("--strict-mcp-config")
         .args(claude_args)
         .current_dir(&folder)
         .exec();

@@ -1997,7 +1997,9 @@ After repository inspection, and before you create or revise the plan artifact, 
   "subagentPromptCacheTtl": "1h",
   "disableBundledSkills": true,
   "skillOverrides": {},
-  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "featuresmith"
+  ],
   "permissions": {
     "additionalDirectories": [
       "<ROOT>/project"
@@ -4169,7 +4171,9 @@ The local development runtime and task-owned local fixtures have standing dispos
   "subagentPromptCacheTtl": "1h",
   "disableBundledSkills": true,
   "skillOverrides": {},
-  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "featuresmith"
+  ],
   "permissions": {
     "additionalDirectories": [
       "<ROOT>/project"
@@ -6535,7 +6539,9 @@ Stop only processes you started, by their recorded PID. Never kill by process na
   "subagentPromptCacheTtl": "1h",
   "disableBundledSkills": true,
   "skillOverrides": {},
-  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "featuresmith"
+  ],
   "permissions": {
     "additionalDirectories": [
       "<ROOT>/project"

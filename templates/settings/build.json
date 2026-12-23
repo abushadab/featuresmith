@@ -2,7 +2,7 @@
   "subagentPromptCacheTtl": "1h",
   "disableBundledSkills": true,
   "skillOverrides": {},
-  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": ["featuresmith"{{if:serena}}, "serena"{{/if}}],
   "permissions": {
     "additionalDirectories": [
       "{{path:project_dir}}",

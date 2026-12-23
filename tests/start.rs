@@ -65,7 +65,12 @@ fn the_first_run_sets_up_and_starts_claude_in_the_lead_folder() {
         assert!(out.contains(expected), "{expected:?} not in {out}");
     }
     let seen = fs::read_to_string(sandbox.root.join("fake/invocation-0")).expect("claude ran");
-    assert!(seen.starts_with("arg: --model\n\narg: a b\n"), "{seen}");
+    // Only our own MCP servers, whatever `.mcp.json` the repository has.
+    assert!(seen.starts_with("arg: --mcp-config\n"), "{seen}");
+    assert!(
+        seen.contains("/lead/.mcp.json\n\narg: --strict-mcp-config\n\narg: --model\n\narg: a b\n"),
+        "{seen}"
+    );
     assert!(
         seen.contains("/my project/.featuresmith/agents/lead\n"),
         "{seen}"

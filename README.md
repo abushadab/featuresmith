@@ -176,6 +176,8 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
   settings deny these, along with `gh`, force pushes, `git reset --hard`, `git clean` and `git stash`.
 - Only the agent you talk to can reach a remote, and only when you ask. It asks before any push, pull
   request, or deletion of branches or data.
+- The agents get only the MCP servers Featuresmith sets up. Servers in the repository's own `.mcp.json` are
+  not started, and your own MCP servers and connectors are not there either.
 - Featuresmith adds no hooks or MCP servers to your own Claude Code settings. Everything is rendered per project and can be
   inspected under `.featuresmith/agents/`.
 
