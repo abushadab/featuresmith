@@ -26,6 +26,14 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 [dev-dependencies]
 rustix = { version = "1", features = ["pty"] }
 
+# Every test program holds the whole program, so full debug data makes target/ many gigabytes.
+# File and line numbers in a panic stay.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
 [profile.release]
 lto = true
 codegen-units = 1
