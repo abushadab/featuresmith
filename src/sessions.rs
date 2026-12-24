@@ -109,6 +109,7 @@ pub struct Store {
     repo_root: PathBuf,
     claude_executable: String,
     auto_trust: bool,
+    permission_mode: &'static str,
     /// The config asks for more than the user accepted on this machine.
     unapproved: bool,
     agents_dir: PathBuf,
@@ -142,6 +143,10 @@ impl Store {
             repo_root: config.repo_root.clone(),
             claude_executable: config.claude_executable.clone(),
             auto_trust: config.auto_trust,
+            permission_mode: match config.permissions.as_str() {
+                "bypass" => "bypassPermissions",
+                _ => "auto",
+            },
             unapproved: guard::approved(&config.project_dir)
                 .is_some_and(|accepted| accepted != guard::risks(config)),
         }
@@ -335,7 +340,7 @@ impl Store {
             // settings are the `project` ones of the agent folder.
             .args(["--setting-sources", "user,project"])
             .args(["--output-format", "stream-json", "--verbose"])
-            .args(["--permission-mode", "bypassPermissions"])
+            .args(["--permission-mode", self.permission_mode])
             .arg(if resume { "--resume" } else { "--session-id" })
             .arg(record.id())
             .current_dir(record.text("cwd"))

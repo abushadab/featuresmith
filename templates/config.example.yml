@@ -30,6 +30,9 @@ git:
 auto_trust: true                  # true = mark this git root as trusted in ~/.claude.json, so background sessions
                                   # get their permissions. false = only you do that, in Claude Code's dialog.
 
+permissions: auto                 # auto = Claude Code's auto mode checks what the background sessions do.
+                                  # bypass = no checks at all; only for a container or virtual machine.
+
 commit_specs: true                # true = the spec writer commits specs and the planner commits plans.
 
 tools:

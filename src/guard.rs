@@ -212,6 +212,12 @@ pub fn risks(config: &Config) -> Vec<String> {
             config.claude_executable
         ));
     }
+    if config.permissions == "bypass" {
+        found.push(
+            "permissions: bypass (the background sessions run without any safety check)"
+                .to_string(),
+        );
+    }
     if config.serena
         && let Some(url) = &config.serena_url
     {

@@ -120,8 +120,15 @@ fn summary(config: &Config) -> Vec<String> {
 }
 
 /// What the user must know before the first start.
-const NO_PROMPTS: &str = "The background sessions run with permission prompts switched off: deny rules \
-and a ban on pushing limit them, but this is no sandbox, so use it only on code you trust.";
+fn permissions_note(config: &Config) -> &'static str {
+    if config.permissions == "bypass" {
+        "The background sessions run with permission prompts switched off: deny rules \
+         and a ban on pushing limit them, but this is no sandbox, so use it only on code you trust."
+    } else {
+        "The background sessions work without asking you: Claude Code's auto mode checks what they do and \
+         blocks what looks dangerous, and they cannot push. This is no sandbox, so use it only on code you trust."
+    }
+}
 
 /// What the user has not yet accepted on this machine.
 fn unaccepted(config: &Config) -> Result<Vec<String>> {
@@ -319,7 +326,7 @@ pub fn agree(
         );
         say(out, "");
         say(out, &trust_explanation(&config));
-        say(out, NO_PROMPTS);
+        say(out, permissions_note(&config));
         let risky = unaccepted(&config)?;
         if !risky.is_empty() {
             say(

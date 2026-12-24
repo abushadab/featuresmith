@@ -213,12 +213,16 @@ pub fn summarize_stream(path: &Path, expected_session_id: &str) -> StreamSummary
     };
     let mut init_session: Option<String> = None;
     let mut last_result: Option<Value> = None;
+    let mut unchecked_mode = false;
     for line in pyfmt::splitlines(&text) {
         let Ok(event) = json::parse(line) else {
             continue;
         };
         if event["type"] == "system" && event["subtype"] == "init" && init_session.is_none() {
             init_session = event["session_id"].as_str().map(str::to_string);
+            // No session is started in this mode. Claude falls back to it when auto mode is not
+            // available, and then refuses whatever would need a click.
+            unchecked_mode = event["permissionMode"] == "default";
         } else if event["type"] == "result" {
             last_result = Some(event);
         }
@@ -228,6 +232,14 @@ pub fn summarize_stream(path: &Path, expected_session_id: &str) -> StreamSummary
     {
         return failed(
             format!("Claude used session {init}; expected {expected_session_id}"),
+            String::new(),
+        );
+    }
+    if unchecked_mode {
+        return failed(
+            "Claude Code did not allow auto mode, so it refused the work. Update Claude Code (`claude \
+             update`) and check that no settings file has `disableAutoMode`. Without auto mode, only \
+             `permissions: bypass` in .featuresmith/config.yml works, which switches the safety checks off",
             String::new(),
         );
     }

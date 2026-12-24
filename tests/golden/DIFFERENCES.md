@@ -46,6 +46,7 @@ Python code), so the golden file already holds the new text.
 - They also get `--setting-sources user,project`, which leaves out the repository's
   `.claude/settings.local.json`; its hooks ran before. Committed agents, skills and commands that carry a
   command are listed at setup.
+- Spec and build sessions run in auto mode instead of `bypassPermissions` (new key `permissions`).
 - Playwright is in the `.mcp.json` of spec and build, and the subagents name it. Strict mode ignores servers
   defined in frontmatter. They share one browser, so the browser guide says to close it before and after use.
 - `usage` and `watch-usage` read `five_hour: null` as 0 percent; it was an error.

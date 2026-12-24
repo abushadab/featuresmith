@@ -477,12 +477,12 @@ fn setup_does_not_write_the_identity_into_the_committed_config() {
 }
 
 #[test]
-fn the_question_says_that_sessions_run_without_permission_prompts() {
+fn the_question_says_how_sessions_are_checked() {
     let sandbox = deployed("ask-warning");
     let (_, screen) = on_a_terminal(&sandbox, &["setup"], None, "n\n");
     for expected in [
-        "permission prompts switched off",
-        "deny rules",
+        "without asking you",
+        "auto mode",
         "no sandbox",
         "code you trust",
     ] {

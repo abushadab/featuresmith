@@ -88,7 +88,7 @@ fn a_session_is_its_own_detached_process_with_the_expected_arguments() {
         "arg: stream-json\n",
         "arg: --verbose\n",
         "arg: --permission-mode\n",
-        "arg: bypassPermissions\n",
+        "arg: --permission-mode\n\narg: auto\n",
         "arg: --session-id\n",
         &format!("arg: {id}\n"),
         "/.featuresmith/agents/spec\n",
@@ -415,4 +415,52 @@ fn a_result_with_half_a_character_is_still_a_result() {
     });
     assert_eq!(result["status"], "idle", "{result}");
     assert_eq!(result["turn_status"]["status"], "done", "{result}");
+}
+
+#[test]
+fn a_session_that_did_not_get_auto_mode_says_what_to_do() {
+    let sandbox = rendered("sessions-no-auto");
+    write(
+        &sandbox.root.join("fake/0.jsonl"),
+        "{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"__SID__\",\"permissionMode\":\"default\"}\n\
+         {\"type\":\"result\",\"subtype\":\"success\",\"is_error\":false,\"result\":\"Denied.\"}\n",
+    );
+    let mut server = sandbox.server("lead");
+    let id = start(&mut server, "go")["session_id"].clone();
+    let mut listed = Value::Null;
+    wait_until("the turn to end", || {
+        listed = answer(&server.call("read_session_result", json!({"session_id": id})));
+        listed["status"] == "failed"
+    });
+    let text = listed.to_string();
+    assert!(text.contains("did not allow auto mode"), "{text}");
+}
+
+#[test]
+fn bypass_is_passed_on_and_is_a_risk_to_accept() {
+    let sandbox = Sandbox::configured("sessions-bypass", "permissions: bypass\n");
+    let config = featuresmith::config::load(&sandbox.project).expect("config");
+    let risks = featuresmith::guard::risks(&config);
+    assert!(
+        risks
+            .iter()
+            .any(|risk| risk.starts_with("permissions: bypass")),
+        "{risks:?}"
+    );
+    assert!(
+        sandbox
+            .run(&[
+                "render",
+                "--project",
+                &sandbox.project.display().to_string()
+            ])
+            .status
+            .success()
+    );
+    let mut server = sandbox.server("lead");
+    start(&mut server, "go");
+    let invocation = sandbox.root.join("fake/invocation-0");
+    wait_until("the fake claude", || {
+        std::fs::read_to_string(&invocation).is_ok_and(|t| t.contains("arg: bypassPermissions\n"))
+    });
 }

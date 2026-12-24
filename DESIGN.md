@@ -84,6 +84,7 @@ git:
   work_branch_prefix: work/       # engineer working branch
   commit_name: null               # null = use git config
   commit_email: null
+permissions: auto                 # auto | bypass; how spec and build sessions are checked
 commit_specs: true                # the spec writer commits specs; the planner commits plans
 tools:
   serena: false                   # true = Serena MCP at serena_url
@@ -237,7 +238,7 @@ Work runs in a `light` or a `full` flow. `templates/shared/flows.md` is the one 
 
 | Tool | Does |
 | --- | --- |
-| `start_session(agent, prompt, label, priority=50)` | `agent` is `spec` or `build`. Starts `claude -p <prompt> --session-id <uuid> --strict-mcp-config --mcp-config <agent root>/.mcp.json --setting-sources user,project --output-format stream-json --verbose --permission-mode bypassPermissions` in the background from `{{path:agent_root:<agent>}}`, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` and stdin `/dev/null`. Records `state/lead/sessions/<session_id>.json` (agent, label, priority, pid, status, log path, created). Returns `session_id`. Higher priority = more important. |
+| `start_session(agent, prompt, label, priority=50)` | `agent` is `spec` or `build`. Starts `claude -p <prompt> --session-id <uuid> --strict-mcp-config --mcp-config <agent root>/.mcp.json --setting-sources user,project --output-format stream-json --verbose --permission-mode auto` (`bypassPermissions` with `permissions: bypass`) in the background from `{{path:agent_root:<agent>}}`, with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` and stdin `/dev/null`. Records `state/lead/sessions/<session_id>.json` (agent, label, priority, pid, status, log path, created). Returns `session_id`. Higher priority = more important. |
 | `resume_session(session_id, message)` | `claude -p --resume <session_id> <message>`, same flags. Refuses if the session is still running. |
 | `list_sessions()` | Every session: agent, label, priority, status (`running`, `idle`, `paused`, `failed`), pid, last `Turn Status`. |
 | `read_session_result(session_id)` | The final result text of the latest turn plus the parsed `## Turn Status` and `## Decision needed` blocks. |

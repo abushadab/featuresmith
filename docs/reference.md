@@ -71,6 +71,7 @@ Every key, with a comment, is in [`templates/config.example.yml`](../templates/c
 | `git.work_branch_prefix` | Prefix of temporary working branches | `work/` |
 | `git.commit_name`, `git.commit_email` | Identity for agent commits. Set both, or leave both empty to use your git config | git config |
 | `auto_trust` | `true` marks the git root as trusted in `~/.claude.json`. With `false`, you do that yourself in Claude Code's dialog | `true` |
+| `permissions` | `auto`: Claude Code's auto mode checks what the background sessions do. `bypass`: no checks | `auto` |
 | `commit_specs` | Whether the agents commit specs and plans | `true` |
 | `tools.serena`, `tools.serena_url` | Add a Serena MCP server | off |
 | `tools.playwright` | `auto`, `true` or `false`. `auto` is on when `npx` exists | `auto` |
@@ -147,7 +148,8 @@ If no readable token exists, for example with a macOS keychain login, it reports
 
 ## Safety in detail
 
-- Spec and build sessions run with permission prompts switched off (`bypassPermissions`). Deny rules limit them. This is not a sandbox. Use Featuresmith only on code you trust.
+- Spec and build sessions run in Claude Code's [auto mode](https://code.claude.com/docs/en/permission-modes). Nobody is there to click "allow", so a check by Claude Code decides: normal work runs, and what looks dangerous is refused. Deny rules apply on top. This is not a sandbox. Use Featuresmith only on code you trust.
+- `permissions: bypass` switches these checks off. Use it only in a container or virtual machine. It is listed at setup and needs your yes.
 - The spec and build sessions never push, pull, fetch, open pull requests or change remotes. The rendered settings deny these. They also deny `gh`, force pushes, `git reset --hard`, `git clean` and `git stash`.
 - Only the agent you talk to can reach a remote, and only when you ask. It asks before any push, pull request, or deletion of branches or data.
 - The agents get only the MCP servers that Featuresmith sets up. Servers in the repository's own `.mcp.json` are not started. Your own MCP servers and connectors are not there either.

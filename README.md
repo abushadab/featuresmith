@@ -104,8 +104,9 @@ We have not measured the two against each other.
 
 ## Safety: read this first
 
-- **This is not a sandbox. Use it only on code you trust.** The background sessions work without asking
-  for permission, and they run your project's own code, such as its tests.
+- **This is not a sandbox. Use it only on code you trust.** The background sessions do not ask you
+  before each step. Claude Code's auto mode checks what they do and blocks what looks dangerous, but they do
+  run your project's own code, such as its tests.
 - **It does not push by itself.** Pushing is blocked in the background sessions. The agent you talk to
   asks you first.
 - **A cloned project cannot quietly start its own programs.** Settings, hooks and tools that would run

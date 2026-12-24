@@ -7,7 +7,7 @@ use crate::paths::Paths;
 use crate::yaml::Value;
 use crate::{bail, exec, fsx, pyfmt, yaml};
 
-const KNOWN_KEYS: [&str; 19] = [
+const KNOWN_KEYS: [&str; 20] = [
     "project_name",
     "repo_root",
     "project_instructions",
@@ -19,6 +19,7 @@ const KNOWN_KEYS: [&str; 19] = [
     "git",
     "commit_specs",
     "auto_trust",
+    "permissions",
     "tools",
     "models",
     "mode",
@@ -47,6 +48,8 @@ pub struct Config {
     pub commit_email: Option<String>,
     pub commit_specs: bool,
     pub auto_trust: bool,
+    /// How the spec and build sessions are checked: `auto` or `bypass`.
+    pub permissions: String,
     pub serena: bool,
     pub serena_url: Option<String>,
     /// `auto`, `true` or `false`.
@@ -275,6 +278,12 @@ pub fn parse(data: &Value, project_dir: &Path) -> Result<Config> {
     )?;
     let auto_trust = boolean(data, "auto_trust", true, "auto_trust must be true or false")?;
 
+    let permissions = match data.get("permissions") {
+        None | Some(Value::Null) => "auto".to_string(),
+        Some(Value::String(text)) if ["auto", "bypass"].contains(&text.as_str()) => text.clone(),
+        Some(_) => bail!("permissions must be auto or bypass"),
+    };
+
     let context_window_tokens = match data.get("context_window_tokens") {
         None | Some(Value::Null) => None,
         Some(Value::Int(n)) if *n >= 1000 => Some(*n as u64),
@@ -322,6 +331,7 @@ pub fn parse(data: &Value, project_dir: &Path) -> Result<Config> {
         commit_email,
         commit_specs,
         auto_trust,
+        permissions,
         serena,
         serena_url,
         playwright,

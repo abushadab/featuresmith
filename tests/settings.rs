@@ -58,6 +58,7 @@ fn invalid_values_are_rejected() {
     for (line, message) in [
         ("stage: beta", "stage"),
         ("tools: {playwright: sometimes}", "playwright"),
+        ("permissions: none", "permissions"),
         ("lead: {autonomy: full}", "autonomy"),
         ("lead: {usage_threshold: 0}", "usage_threshold"),
         ("lead: {stall_minutes: -1}", "stall_minutes"),
