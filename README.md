@@ -1,6 +1,13 @@
 # Featuresmith
 
-**Ask Claude Code for a feature. Get back a tested git branch, reviewed by an agent that did not write it.**
+**Stop babysitting Claude Code. No drift. No over-engineering. Just the feature.**
+
+You talk to one agent. It asks what is unclear, then runs the team in the background: spec, plan, code, test,
+review. You get a finished git branch, and you ship the pull request.
+
+![You talk to Featuresmith. It runs a spec team (research, write, review) and a build team (plan, code, test, review). You get a finished branch.](docs/featuresmith.png)
+
+It is spec-driven development with one rule: if it's not needed, it doesn't get built.
 
 ```text
 $ cd my-project
@@ -28,9 +35,10 @@ One AI coding agent can write a feature alone, but the same things tend to go wr
 
 | One agent alone | With Featuresmith |
 | --- | --- |
-| It writes the code and says its own work is good. | A different agent reviews the code. |
+| It builds more than you asked for. | Every new part of a spec needs a reason: who needs it now, and what breaks without it. |
 | It guesses when your request is unclear. | It asks you first, with a recommendation. |
-| It loses track on longer work. | The work is split into steps: spec, plan, build, review. |
+| It forgets decisions on longer work. | Spec and plan are saved in files, and each step has its own agent. |
+| It says "done" and its own work is good. | A different agent reviews the code. |
 | You have to check every step. | You answer a few questions and check one finished branch. |
 
 ## Install
@@ -69,6 +77,20 @@ each step. It picks one of two ways to work, and you can always choose the other
 
 Small technical questions it decides itself, and it tells you what it decided. Questions about the
 product, safety or your data come to you.
+
+## How is this different from Superpowers?
+
+[Superpowers](https://github.com/obra/superpowers) is a great project. It has spec, plan and review too, works
+in many more tools and has been used by many more people. Two things are different here:
+
+- **Where the work happens.** Superpowers teaches your session a process. Featuresmith runs the process
+  outside your session, so the agent you talk to stays free for you.
+- **What the agents are told.** In the full flow, a new table, API or service must show why it is needed
+  now, or it is left out. A code reviewer must try to prove its own findings wrong, and may not ask for "best
+  practice" without a real risk.
+
+The price: Featuresmith works only with Claude Code, and several agents use more of your plan than one session.
+We have not measured the two against each other.
 
 ## Commands
 

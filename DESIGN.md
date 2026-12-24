@@ -21,6 +21,7 @@ templates/
   settings/           settings.json template per agent
 tests/                tests; golden/ holds what version 0.3 (Python) did, compared byte for byte
 docs/reference.md     all settings, commands, files and limits; the README stays short
+docs/featuresmith.png  the picture in the README
 examples/notices.rs   writes THIRD-PARTY-NOTICES.md
 install.sh            installs the latest release
 .github/workflows/    builds the four release programs on a version tag
