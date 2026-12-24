@@ -78,5 +78,5 @@ For the runtime target, read {{if:runtime_guide}}`{{config:runtime_guide}}` and 
 If a useful diagnostic would change state, do not run it. Record the exact command or check, the evidence you expect, and who has the authority to run it: the Implementation Engineer, the Independent Final Validator, or an operator.
 
 {{if:playwright}}
-When the diagnostic question depends on what a user sees, you may inspect a running runtime with your private browser (`mcp__playwright__*`) after reading `{{path:guidance:build}}/testing/browser-guide.md`. Navigate, sign in and inspect only; submit no changes.
+When the diagnostic question depends on what a user sees, you may inspect a running runtime with the session browser (`mcp__playwright__*`) after reading `{{path:guidance:build}}/testing/browser-guide.md`. Navigate, sign in and inspect only; submit no changes.
 {{/if}}

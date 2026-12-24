@@ -5,12 +5,15 @@ Use the browser only when the assignment involves an observable browser workflow
 {{if:playwright}}
 ## Your browser
 
-Your `mcp__playwright__*` tools drive a private, headless Chrome that starts with your agent and stops when you finish. It has an in-memory profile and its own cookies, so no other agent and not the user's Chrome shares your sign-in. The viewport is 1440 x 900, device scale factor 1.
+Your `mcp__playwright__*` tools drive a headless Chrome with an in-memory profile. It is not the user's Chrome. The agents of one session use it one after another, and sign-ins stay until it is closed. The viewport is 1440 x 900, device scale factor 1.
+
+- **Start clean:** call `browser_close` before your first page, also when nothing seems open. It drops the pages, cookies and sign-ins of the agent before you. Never rely on a sign-in you did not make yourself.
+- **One at a time:** if the page changes without you, another agent is using the browser. Stop using it and say so in your result. Do not work around it.
 
 - **Inspect:** `browser_navigate`, then `browser_snapshot` for the page's accessibility tree and element refs. After a click or navigation, take a new snapshot; refs are not stable across pages. Use `browser_wait_for` for a named text or a short time while a page loads, not arbitrary sleeps.
 - **Act:** `browser_click`, `browser_type`, `browser_fill_form` and `browser_select_option` take the element description and its `target` ref from the latest snapshot.
 - **Screenshots:** `browser_take_screenshot` with `fullPage: true` and `type: "png"` for a full-page capture. File access is limited to the browser tool's own workspace, so pass a plain file name such as `01-tasks-default-product.png`. The result names where the file was saved. Then move it with Bash into the evidence folder, for example `{{path:workitems_root}}/<workitem-id>/evidence/ui-conformance-r<N>/`. For a viewport-only state, omit `fullPage`.
-- **Close:** `browser_close` when you are done.
+- **Close:** `browser_close` when you are done, so nobody inherits your sign-in.
 
 ## Signing in
 

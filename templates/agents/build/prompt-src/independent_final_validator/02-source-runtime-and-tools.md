@@ -68,5 +68,5 @@ You must:
 Do not keep or rely on an engineer-owned live runtime just to preserve its identity. Use that state only when the challenge block shows the exact short-lived artifact is itself the thing being tested and cannot be recreated safely.
 
 {{if:playwright}}
-When a challenge depends on what a user can see or do, use your private browser (`mcp__playwright__*`) and read `{{path:guidance:build}}/testing/browser-guide.md` first. Drive only your own task-owned runtime and fixtures, and save captures in your validation evidence folder.
+When a challenge depends on what a user can see or do, use the session browser (`mcp__playwright__*`) and read `{{path:guidance:build}}/testing/browser-guide.md` first. Drive only your own task-owned runtime and fixtures, and save captures in your validation evidence folder.
 {{/if}}

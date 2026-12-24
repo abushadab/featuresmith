@@ -27,7 +27,7 @@ Use the lightest tool that gives a reliable answer.
 {{shared:serena}}
 
 {{if:playwright}}
-When the area you are scouting includes a flow a user can see or use, inspect only the relevant live screens with your private browser (`mcp__playwright__*`){{if:runtime_guide}}, after reading `{{config:runtime_guide}}`{{/if}}. Map what the UI actually shows and where it leads. Do not turn the scout pass into a broad UX audit, and do not change any records.
+When the area you are scouting includes a flow a user can see or use, inspect only the relevant live screens with the session browser (`mcp__playwright__*`){{if:runtime_guide}}, after reading `{{config:runtime_guide}}`{{/if}}. Map what the UI actually shows and where it leads. Do not turn the scout pass into a broad UX audit, and do not change any records.
 {{/if}}
 
 ## Finding Your Way In The Repository

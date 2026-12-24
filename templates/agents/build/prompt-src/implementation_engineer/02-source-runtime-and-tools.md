@@ -41,7 +41,7 @@ Before local product or runtime testing, or permanent live-shell work, read `{{p
 ### UI Work
 
 {{if:playwright}}
-For UI work, use your private browser (`mcp__playwright__*` tools), and read `{{path:guidance:build}}/testing/browser-guide.md` when you implement a user-facing flow or make a claim about its behavior.{{if:design_authority}} Follow its "Design comparison" procedure exactly.{{/if}}
+For UI work, use the session browser (`mcp__playwright__*` tools), and read `{{path:guidance:build}}/testing/browser-guide.md` when you implement a user-facing flow or make a claim about its behavior.{{if:design_authority}} Follow its "Design comparison" procedure exactly.{{/if}}
 
 - Inspect the existing flow when needed. Then exercise the changed flow in the intended browser and check its visible result. Browser inspection complements focused tests. It must match the implementation and runtime you report.
 {{if:design_authority}}

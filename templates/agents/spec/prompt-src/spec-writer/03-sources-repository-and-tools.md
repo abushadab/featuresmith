@@ -30,7 +30,7 @@ Do not repeat the assigned packets' scouting or research, and do not do external
 For a later single in a sequence, check current behavior in the repository after the earlier slices are implemented. Do not use pre-implementation packets as the current baseline. The writing guide says how to present that context.
 
 {{if:playwright}}
-When the spec covers a design-authority screen or a current user-visible flow, you may inspect the running product with your private browser (`mcp__playwright__*`){{if:runtime_guide}} after reading `{{config:runtime_guide}}`{{/if}}. Inspect only; do not change records, and keep observed UI behavior separate from what the source shows.
+When the spec covers a design-authority screen or a current user-visible flow, you may inspect the running product with the session browser (`mcp__playwright__*`){{if:runtime_guide}} after reading `{{config:runtime_guide}}`{{/if}}. Inspect only; do not change records, and keep observed UI behavior separate from what the source shows.
 {{/if}}
 
 ## Checking The Repository

@@ -9,6 +9,10 @@ Start a subagent with the Agent tool: `subagent_type` set to the role, and `prom
 
 Do not duplicate, take over, or stop a subagent's running work. After a restart, session loss, or context compaction, find reusable roles through the slot registry, not a remembered ID.
 
+{{if:playwright}}
+The subagents of this session share one browser. Never run two at the same time that need it.
+{{/if}}
+
 ## Subagent Slot Registry
 
 A hook records every launch in the Featuresmith slot registry automatically. It takes the role, the launch input's `specflow_id` (or `Specflow ID`) and `Task ID` lines, or the assignment path for an Assignment Reviewer, and the returned agent ID.

@@ -47,7 +47,7 @@ Python code), so the golden file already holds the new text.
   `.claude/settings.local.json`; its hooks ran before. Committed agents, skills and commands that carry a
   command are listed at setup.
 - Playwright is in the `.mcp.json` of spec and build, and the subagents name it. Strict mode ignores servers
-  defined in frontmatter.
+  defined in frontmatter. They share one browser, so the browser guide says to close it before and after use.
 - `usage` and `watch-usage` read `five_hour: null` as 0 percent; it was an error.
 - With `auto_trust: false`, `featuresmith` does not start the lead in an untrusted folder.
 - The hook command quotes the project folder for the shell. Ordinary paths look as before; the

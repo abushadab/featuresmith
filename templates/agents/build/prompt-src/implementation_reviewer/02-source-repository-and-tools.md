@@ -29,7 +29,7 @@ Before you run a product test, read `{{path:guidance:build}}/testing/dev-test-gu
 Keep each command's output bounded. If output is truncated, read the missing part before you rely on it.
 
 {{if:playwright}}
-For a submitted UI change whose correctness or evidence depends on the visible workflow, read `{{path:guidance:build}}/testing/browser-guide.md` and independently inspect the relevant flow with your private browser (`mcp__playwright__*`) when the reviewed runtime is available. Keep this read-only: navigate, sign in and inspect, but submit no changes, do not recreate the runtime solely for browser inspection, and do not treat an unverified live build as proof of the submitted commit. If your browser is unavailable, record that as a residual limit and review the engineer's screenshots.
+For a submitted UI change whose correctness or evidence depends on the visible workflow, read `{{path:guidance:build}}/testing/browser-guide.md` and independently inspect the relevant flow with the session browser (`mcp__playwright__*`) when the reviewed runtime is available. Keep this read-only: navigate, sign in and inspect, but submit no changes, do not recreate the runtime solely for browser inspection, and do not treat an unverified live build as proof of the submitted commit. If your browser is unavailable, record that as a residual limit and review the engineer's screenshots.
 {{/if}}
 
 {{if:design_authority}}

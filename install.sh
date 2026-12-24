@@ -70,13 +70,19 @@ main() {
     # `feat` is the short name. Someone else's `feat` stays as it is.
     command=feat
     other=$(command -v feat || true)
-    if [ "$(readlink "$folder/feat" || true)" = featuresmith ]; then
-        :
-    elif [ -n "$other" ] || [ -e "$folder/feat" ] || [ -L "$folder/feat" ]; then
-        command=featuresmith
-        echo "The short name \`feat\` is already taken (${other:-$folder/feat}), so it was left alone."
+    if [ -n "$other" ] && [ "$other" != "$folder/feat" ]; then
+        taken=$other
+    elif [ "$(readlink "$folder/feat" || true)" = featuresmith ]; then
+        taken=
+    elif [ -e "$folder/feat" ] || [ -L "$folder/feat" ]; then
+        taken=$folder/feat
     else
+        taken=
         ln -s featuresmith "$folder/feat"
+    fi
+    if [ -n "$taken" ]; then
+        command=featuresmith
+        echo "The short name \`feat\` is already taken ($taken), so it was left alone."
     fi
 
     case :${PATH:-}: in

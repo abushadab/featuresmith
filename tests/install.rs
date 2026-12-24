@@ -79,7 +79,9 @@ fn it_installs_the_checked_program_and_says_when_path_lacks_the_folder() {
     // Started by its short name, an update replaces the program and keeps the link.
     let newer = b"#!/bin/sh\necho featuresmith 9.9.9\n";
     release(&sandbox, newer, newer);
-    let mut update = sandbox.command(&short);
+    let chained = sandbox.root.join("chained");
+    std::os::unix::fs::symlink(&short, &chained).expect("link");
+    let mut update = sandbox.command(&chained);
     let update = update
         .arg("update")
         .env("FEATURESMITH_INSTALL_FROM", sandbox.root.join("release"));
@@ -96,6 +98,14 @@ fn it_installs_the_checked_program_and_says_when_path_lacks_the_folder() {
     );
     let again = install(&sandbox, &with);
     assert!(text(&again.stdout).ends_with("Now run `feat` in your project.\n"));
+    // Another `feat` that comes first is what the user would start.
+    support::executable(&sandbox.root.join("bin/feat"), "#!/bin/sh\necho other\n");
+    let again = install(&sandbox, &with);
+    let out = text(&again.stdout);
+    assert!(
+        out.ends_with("Now run `featuresmith` in your project.\n"),
+        "{out}"
+    );
     // No temporary folder is left behind.
     let left = fs::read_dir(&sandbox.root)
         .expect("root")

@@ -134,7 +134,7 @@ Before local product or runtime testing, or permanent live-shell work, read `<RO
 
 ### UI Work
 
-For UI work, use your private browser (`mcp__playwright__*` tools), and read `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md` when you implement a user-facing flow or make a claim about its behavior. Follow its "Design comparison" procedure exactly.
+For UI work, use the session browser (`mcp__playwright__*` tools), and read `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md` when you implement a user-facing flow or make a claim about its behavior. Follow its "Design comparison" procedure exactly.
 
 - Inspect the existing flow when needed. Then exercise the changed flow in the intended browser and check its visible result. Browser inspection complements focused tests. It must match the implementation and runtime you report.
 The design authority is `https://design.example.com/lab`. It is the UI spec, and it is read-only. Never edit it.
@@ -545,7 +545,7 @@ Stop only processes you started, by their recorded PID. Never kill by process na
 
 Keep each command's output bounded. If output is truncated, read the missing part before you rely on it.
 
-For a submitted UI change whose correctness or evidence depends on the visible workflow, read `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md` and independently inspect the relevant flow with your private browser (`mcp__playwright__*`) when the reviewed runtime is available. Keep this read-only: navigate, sign in and inspect, but submit no changes, do not recreate the runtime solely for browser inspection, and do not treat an unverified live build as proof of the submitted commit. If your browser is unavailable, record that as a residual limit and review the engineer's screenshots.
+For a submitted UI change whose correctness or evidence depends on the visible workflow, read `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md` and independently inspect the relevant flow with the session browser (`mcp__playwright__*`) when the reviewed runtime is available. Keep this read-only: navigate, sign in and inspect, but submit no changes, do not recreate the runtime solely for browser inspection, and do not treat an unverified live build as proof of the submitted commit. If your browser is unavailable, record that as a residual limit and review the engineer's screenshots.
 
 For a UI change on a design-defined screen, the design authority (`https://design.example.com/lab`, pinned ref from the spec) is the expected-result source; for how a screen looks it overrides older project UI guidance. Redesigned screens use the authority's components and tokens ported from the pinned ref. Compare the engineer's side-by-side design and product screenshots for every listed state, and check the design image yourself when a pair is missing or doubtful. The expected image is the committed reference image the authority holds for the pinned ref; confirm the engineer's design image matches it. Do not run the authority's dev server for this. Recapture only when the pinned ref lacks the image, from a task-owned copy of that ref (never edit the authority) using its own capture script, and only for the states in doubt. The product side uses the same viewer, state, and size (full page). Missing pairs, a missing state, or a visible difference in layout, states, copy, or visual tokens that the packet does not justify is `needs_changes`, even when the functionality works. Differences in names, dates, or amounts that only come from fixture data are not findings. Wrong counts, roles, deadlines, or lifecycle states are never excused as fixture variance. Check that each product image shows the state's viewer, signed in, and not a login or error page.
 
@@ -906,7 +906,7 @@ You must:
 
 Do not keep or rely on an engineer-owned live runtime just to preserve its identity. Use that state only when the challenge block shows the exact short-lived artifact is itself the thing being tested and cannot be recreated safely.
 
-When a challenge depends on what a user can see or do, use your private browser (`mcp__playwright__*`) and read `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md` first. Drive only your own task-owned runtime and fixtures, and save captures in your validation evidence folder.
+When a challenge depends on what a user can see or do, use the session browser (`mcp__playwright__*`) and read `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md` first. Drive only your own task-owned runtime and fixtures, and save captures in your validation evidence folder.
 
 ## Adversarial Validation Workflow and Evidence
 
@@ -1136,7 +1136,7 @@ For the runtime target, read `<ROOT>/project/code/docs/runtime.md` and `<ROOT>/p
 
 If a useful diagnostic would change state, do not run it. Record the exact command or check, the evidence you expect, and who has the authority to run it: the Implementation Engineer, the Independent Final Validator, or an operator.
 
-When the diagnostic question depends on what a user sees, you may inspect a running runtime with your private browser (`mcp__playwright__*`) after reading `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md`. Navigate, sign in and inspect only; submit no changes.
+When the diagnostic question depends on what a user sees, you may inspect a running runtime with the session browser (`mcp__playwright__*`) after reading `<ROOT>/project/.featuresmith/agents/build/guidance/testing/browser-guide.md`. Navigate, sign in and inspect only; submit no changes.
 
 ## Investigation Workflow
 
@@ -2380,6 +2380,8 @@ When you run more than one agent of the same role on the same task at once, add 
 Registering a new agent for the same workflow, task, role, and nickname replaces the earlier owner. If the hook reports that registration failed, call `register_subagent` yourself with `orchestrator: build`, the slot above, and the agent ID. If that fails too, retry it within the attempt limit in `Routing Stop`, or report the exact coordination failure. Do not start another agent.
 
 ### Wait
+
+The subagents of this session share one browser. Never run two at the same time that need it.
 
 Do not duplicate, take over, or stop a subagent's running work. Do not end your turn while a subagent you launched is still running; wait for its completion. A notice from a helper that still has a background command or monitor running is not its final result: check on it and resume it.
 
@@ -4308,12 +4310,15 @@ Use the browser only when the assignment involves an observable browser workflow
 
 ## Your browser
 
-Your `mcp__playwright__*` tools drive a private, headless Chrome that starts with your agent and stops when you finish. It has an in-memory profile and its own cookies, so no other agent and not the user's Chrome shares your sign-in. The viewport is 1440 x 900, device scale factor 1.
+Your `mcp__playwright__*` tools drive a headless Chrome with an in-memory profile. It is not the user's Chrome. The agents of one session use it one after another, and sign-ins stay until it is closed. The viewport is 1440 x 900, device scale factor 1.
+
+- **Start clean:** call `browser_close` before your first page, also when nothing seems open. It drops the pages, cookies and sign-ins of the agent before you. Never rely on a sign-in you did not make yourself.
+- **One at a time:** if the page changes without you, another agent is using the browser. Stop using it and say so in your result. Do not work around it.
 
 - **Inspect:** `browser_navigate`, then `browser_snapshot` for the page's accessibility tree and element refs. After a click or navigation, take a new snapshot; refs are not stable across pages. Use `browser_wait_for` for a named text or a short time while a page loads, not arbitrary sleeps.
 - **Act:** `browser_click`, `browser_type`, `browser_fill_form` and `browser_select_option` take the element description and its `target` ref from the latest snapshot.
 - **Screenshots:** `browser_take_screenshot` with `fullPage: true` and `type: "png"` for a full-page capture. File access is limited to the browser tool's own workspace, so pass a plain file name such as `01-tasks-default-product.png`. The result names where the file was saved. Then move it with Bash into the evidence folder, for example `<ROOT>/project/.featuresmith/state/build/workitems/<workitem-id>/evidence/ui-conformance-r<N>/`. For a viewport-only state, omit `fullPage`.
-- **Close:** `browser_close` when you are done.
+- **Close:** `browser_close` when you are done, so nobody inherits your sign-in.
 
 ## Signing in
 
@@ -5883,7 +5888,7 @@ Use `rg` through Bash, or a targeted Read, for exact strings and non-code artifa
 
 Run focused tests that change nothing only when the assignment explicitly allows them.
 
-When a bounded research question depends on what a user can see or do in the live UI, use your private browser (`mcp__playwright__*`) to answer it after reading `<ROOT>/project/code/docs/runtime.md`. Keep what you observed in the UI separate from what you infer from the source. Do not do a general UX audit, and do not change any records.
+When a bounded research question depends on what a user can see or do in the live UI, use the session browser (`mcp__playwright__*`) to answer it after reading `<ROOT>/project/code/docs/runtime.md`. Keep what you observed in the UI separate from what you infer from the source. Do not do a general UX audit, and do not change any records.
 
 ## Finding Your Way In The Repository
 
@@ -6096,7 +6101,7 @@ Use Serena's MCP tools for code semantics in `<ROOT>/project/code`. One shared S
 
 Use `rg` through Bash, or a targeted Read, for exact strings and non-code artifacts: routes, environment or config keys, migrations, SQL, scripts, tests, docs, and copy. Use shell only for short, predictable, non-mutating checks and small inventories.
 
-When the area you are scouting includes a flow a user can see or use, inspect only the relevant live screens with your private browser (`mcp__playwright__*`), after reading `<ROOT>/project/code/docs/runtime.md`. Map what the UI actually shows and where it leads. Do not turn the scout pass into a broad UX audit, and do not change any records.
+When the area you are scouting includes a flow a user can see or use, inspect only the relevant live screens with the session browser (`mcp__playwright__*`), after reading `<ROOT>/project/code/docs/runtime.md`. Map what the UI actually shows and where it leads. Do not turn the scout pass into a broad UX audit, and do not change any records.
 
 ## Finding Your Way In The Repository
 
@@ -6632,7 +6637,7 @@ Use Serena's MCP tools for code semantics in `<ROOT>/project/code`. One shared S
 
 Use `rg` through Bash, or a targeted Read, for exact strings and non-code artifacts: routes, environment or config keys, migrations, SQL, scripts, tests, docs, and copy. Use shell only for short, predictable, non-mutating checks and small inventories.
 
-For the `design_conformance` lens or a finding about current user-visible behavior, you may inspect the running product with your private browser (`mcp__playwright__*`) after reading `<ROOT>/project/code/docs/runtime.md`. Inspect only and submit no changes.
+For the `design_conformance` lens or a finding about current user-visible behavior, you may inspect the running product with the session browser (`mcp__playwright__*`) after reading `<ROOT>/project/code/docs/runtime.md`. Inspect only and submit no changes.
 
 ## Writing
 
@@ -6752,7 +6757,7 @@ Do not repeat the assigned packets' scouting or research, and do not do external
 
 For a later single in a sequence, check current behavior in the repository after the earlier slices are implemented. Do not use pre-implementation packets as the current baseline. The writing guide says how to present that context.
 
-When the spec covers a design-authority screen or a current user-visible flow, you may inspect the running product with your private browser (`mcp__playwright__*`) after reading `<ROOT>/project/code/docs/runtime.md`. Inspect only; do not change records, and keep observed UI behavior separate from what the source shows.
+When the spec covers a design-authority screen or a current user-visible flow, you may inspect the running product with the session browser (`mcp__playwright__*`) after reading `<ROOT>/project/code/docs/runtime.md`. Inspect only; do not change records, and keep observed UI behavior separate from what the source shows.
 
 ## Checking The Repository
 
@@ -7156,6 +7161,8 @@ Start a subagent with the Agent tool: `subagent_type` set to the role, and `prom
 - **Overload.** When a helper stops with a capacity, overload, or server error (for example "overloaded", 529, or 503), do not launch a fresh one: that loses its work. Resume the same helper, one-shot roles included, with SendMessage and a very small prompt, such as "continue". Wait 1–2 minutes between tries. After 3 failed resumes over about 10 minutes, relaunch only that step and say so in your final message.
 
 Do not duplicate, take over, or stop a subagent's running work. After a restart, session loss, or context compaction, find reusable roles through the slot registry, not a remembered ID.
+
+The subagents of this session share one browser. Never run two at the same time that need it.
 
 ## Subagent Slot Registry
 

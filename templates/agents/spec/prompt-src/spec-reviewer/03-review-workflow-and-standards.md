@@ -148,5 +148,5 @@ Check only the evidence that matters for the assigned lens or a possible finding
 {{shared:serena}}
 
 {{if:playwright}}
-For {{if:design_authority}}the `design_conformance` lens or {{/if}}a finding about current user-visible behavior, you may inspect the running product with your private browser (`mcp__playwright__*`){{if:runtime_guide}} after reading `{{config:runtime_guide}}`{{/if}}. Inspect only and submit no changes.
+For {{if:design_authority}}the `design_conformance` lens or {{/if}}a finding about current user-visible behavior, you may inspect the running product with the session browser (`mcp__playwright__*`){{if:runtime_guide}} after reading `{{config:runtime_guide}}`{{/if}}. Inspect only and submit no changes.
 {{/if}}

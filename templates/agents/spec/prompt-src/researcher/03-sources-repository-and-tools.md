@@ -19,7 +19,7 @@ Use the lightest tool that gives a reliable answer.
 Run focused tests that change nothing only when the assignment explicitly allows them.
 
 {{if:playwright}}
-When a bounded research question depends on what a user can see or do in the live UI, use your private browser (`mcp__playwright__*`) to answer it{{if:runtime_guide}} after reading `{{config:runtime_guide}}`{{/if}}. Keep what you observed in the UI separate from what you infer from the source. Do not do a general UX audit, and do not change any records.
+When a bounded research question depends on what a user can see or do in the live UI, use the session browser (`mcp__playwright__*`) to answer it{{if:runtime_guide}} after reading `{{config:runtime_guide}}`{{/if}}. Keep what you observed in the UI separate from what you infer from the source. Do not do a general UX audit, and do not change any records.
 {{/if}}
 
 ## Finding Your Way In The Repository
