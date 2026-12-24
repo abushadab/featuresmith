@@ -90,9 +90,9 @@ pub fn wait(store: &Store, options: &WaitOptions, out: &mut impl Write) -> Resul
             checked = Instant::now();
             for record in &records {
                 let activity = stall::last_activity(record, &options.projects_root);
-                if let Some(quiet) =
-                    stall::quiet_for(activity, since, SystemTime::now(), options.stall)
-                {
+                // `now` of this turn, not a new one: the machine can fall asleep in the middle of a
+                // turn, and only the next one notices that.
+                if let Some(quiet) = stall::quiet_for(activity, since, now, options.stall) {
                     say(
                         out,
                         &format!(
