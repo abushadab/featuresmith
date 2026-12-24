@@ -1,6 +1,6 @@
 [package]
 name = "featuresmith"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 rust-version = "1.89"
 description = "One agent that takes a feature from idea to tested code, built on Claude Code"
