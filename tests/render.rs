@@ -665,3 +665,48 @@ fn a_folder_name_cannot_run_anything_through_the_hook() {
         assert!(!sandbox.root.join(file).exists(), "{command}");
     }
 }
+
+/// Strict mode ignores servers defined in frontmatter, so every server a subagent names must be in
+/// the `.mcp.json` of its session. Browser testing was silently off without this.
+#[test]
+fn every_server_a_subagent_names_is_in_the_mcp_config() {
+    let sandbox = Sandbox::configured("render-servers", "");
+    write(
+        &sandbox.project.join(".featuresmith/config.yml"),
+        "project_name: P\ntools: {serena: true, serena_url: 'http://127.0.0.1:1/mcp', playwright: true}\n",
+    );
+    assert!(
+        sandbox
+            .run(&[
+                "render",
+                "--project",
+                &sandbox.project.display().to_string()
+            ])
+            .status
+            .success()
+    );
+    let mut browsers = 0;
+    for agent in ["spec", "build"] {
+        let root = sandbox.project.join(".featuresmith/agents").join(agent);
+        let mcp = std::fs::read_to_string(root.join(".mcp.json")).expect("mcp");
+        let mcp: serde_json::Value = serde_json::from_str(&mcp).expect("JSON");
+        for file in std::fs::read_dir(root.join(".claude/agents")).expect("agents") {
+            let text = std::fs::read_to_string(file.expect("file").path()).expect("agent");
+            let head = text.split("\n---").next().expect("frontmatter");
+            let Some((_, servers)) = head.split_once("\nmcpServers:\n") else {
+                continue;
+            };
+            for line in servers.lines().take_while(|line| line.starts_with(' ')) {
+                let name = line
+                    .strip_prefix("  - ")
+                    .unwrap_or_else(|| panic!("defined inline: {line}"));
+                assert!(
+                    mcp["mcpServers"].get(name).is_some(),
+                    "{agent} lacks {name}"
+                );
+                browsers += usize::from(name == "playwright");
+            }
+        }
+    }
+    assert!(browsers > 0);
+}

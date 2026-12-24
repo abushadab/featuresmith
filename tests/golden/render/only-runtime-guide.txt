@@ -18,10 +18,7 @@ effort: high
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Implementation Engineer
@@ -435,10 +432,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Implementation Reviewer
@@ -760,10 +754,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Independent Final Validator
@@ -1003,10 +994,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Investigator
@@ -2138,6 +2126,20 @@ After repository inspection, and before you create or revise the plan artifact, 
         "build",
         "--project",
         "<ROOT>/project"
+      ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.83",
+        "--browser",
+        "chrome",
+        "--headless",
+        "--isolated",
+        "--viewport-size",
+        "1440x900"
       ]
     }
   }
@@ -5582,10 +5584,7 @@ effort: high
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_research_assignment, mcp__featuresmith__append_chat, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Researcher
@@ -5794,10 +5793,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_scout_assignment, mcp__featuresmith__append_chat, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Scout
@@ -6046,10 +6042,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_spec_reviewer_assignment, mcp__featuresmith__append_chat, mcp__featuresmith__read_chats, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Spec Reviewer
@@ -6406,10 +6399,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, mcp__featuresmith__get_spec_writer_assignment, mcp__featuresmith__append_chat, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Spec Writer
@@ -6757,6 +6747,20 @@ Stop only processes you started, by their recorded PID. Never kill by process na
         "spec",
         "--project",
         "<ROOT>/project"
+      ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.83",
+        "--browser",
+        "chrome",
+        "--headless",
+        "--isolated",
+        "--viewport-size",
+        "1440x900"
       ]
     }
   }

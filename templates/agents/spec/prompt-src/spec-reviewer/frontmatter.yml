@@ -5,8 +5,5 @@ effort: high
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_spec_reviewer_assignment, mcp__featuresmith__append_chat, mcp__featuresmith__read_chats{{if:serena}}, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations{{/if}}{{if:playwright}}, mcp__playwright__*{{/if}}
 {{if:playwright}}mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 {{/if}}

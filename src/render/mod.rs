@@ -220,6 +220,16 @@ fn mcp_json(context: &Context<'_>, agent: &str) -> Result<Vec<u8>> {
         };
         servers["serena"] = json!({"type": "http", "url": url});
     }
+    // Here and not in the subagents' frontmatter: the sessions run with `--strict-mcp-config`, which
+    // ignores servers defined there. The subagents name this one. The lead has no use for it.
+    if context.flag("playwright") && agent != "lead" {
+        servers["playwright"] = json!({
+            "type": "stdio",
+            "command": "npx",
+            "args": ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated",
+                     "--viewport-size", "1440x900"],
+        });
+    }
     Ok(pyfmt::json_file(&json!({"mcpServers": servers})).into_bytes())
 }
 

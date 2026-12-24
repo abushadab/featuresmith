@@ -18,10 +18,7 @@ effort: high
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__get_diagnostics_for_file, mcp__serena__replace_symbol_body, mcp__serena__insert_before_symbol, mcp__serena__insert_after_symbol, mcp__serena__rename_symbol, mcp__serena__safe_delete_symbol, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Implementation Engineer
@@ -450,10 +447,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__get_diagnostics_for_file, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Implementation Reviewer
@@ -780,10 +774,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__get_diagnostics_for_file, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Independent Final Validator
@@ -1030,10 +1021,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, Monitor, TaskStop, mcp__featuresmith__read_build_chats, mcp__featuresmith__append_build_chat, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__get_diagnostics_for_file, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Investigator
@@ -2208,6 +2196,20 @@ Read `<ROOT>/project/code/AGENTS.md`, `<ROOT>/project/code/CLAUDE.md`, `<ROOT>/p
     "serena": {
       "type": "http",
       "url": "http://127.0.0.1:9121/mcp"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.83",
+        "--browser",
+        "chrome",
+        "--headless",
+        "--isolated",
+        "--viewport-size",
+        "1440x900"
+      ]
     }
   }
 }
@@ -5761,10 +5763,7 @@ effort: high
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_research_assignment, mcp__featuresmith__append_chat, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Researcher
@@ -5984,10 +5983,7 @@ effort: low
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_scout_assignment, mcp__featuresmith__append_chat, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Scout
@@ -6247,10 +6243,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, WebSearch, WebFetch, mcp__featuresmith__get_spec_reviewer_assignment, mcp__featuresmith__append_chat, mcp__featuresmith__read_chats, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Spec Reviewer
@@ -6633,10 +6626,7 @@ effort: medium
 omitClaudeMd: true
 tools: Read, Bash, Write, Edit, mcp__featuresmith__get_spec_writer_assignment, mcp__featuresmith__append_chat, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_referencing_symbols, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__playwright__*
 mcpServers:
-  - playwright:
-      type: stdio
-      command: npx
-      args: ["-y", "@playwright/mcp@0.0.83", "--browser", "chrome", "--headless", "--isolated", "--viewport-size", "1440x900"]
+  - playwright
 ---
 
 # Spec Writer
@@ -7016,6 +7006,20 @@ Read `<ROOT>/project/code/docs/product.md` completely before scope, product or s
     "serena": {
       "type": "http",
       "url": "http://127.0.0.1:9121/mcp"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.83",
+        "--browser",
+        "chrome",
+        "--headless",
+        "--isolated",
+        "--viewport-size",
+        "1440x900"
+      ]
     }
   }
 }

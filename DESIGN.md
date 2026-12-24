@@ -108,7 +108,7 @@ Numbered parts `NN-*.md` concatenate, `{{shared:name}}` expands `_shared/name.md
 - `{{config:key}}` / `{{config:git.branch_prefix}}`: value from config (paths rendered absolute). Unknown key = render error.
 - `{{path:name}}`: computed absolute paths: `project_dir`, `repo_root`, `featuresmith_dir`, `state_dir`, `agent_root:<agent>`, `specflows_root`, `workitems_root`, `intents_root`, `handoff_chat`, `guidance:<agent>`, plus `featuresmith_cmd` (the path of the program, quoted for a shell, for hook commands and the commands the lead agent runs).
 - `{{if:flag}} ... {{/if}}` (may span lines or sit inline in one line, nesting allowed, `{{else}}` allowed, `{{if:!flag}}` negates; a tag alone on its line removes the whole line, and runs of blank lines in rendered Markdown collapse to one outside code fences). Flags: `serena`, `playwright`, `product_doc`, `runtime_guide`, `design_authority`, `reference_products`, `pre_production`, `commit_specs`, `git_identity` (true only when both `git.commit_name` and `git.commit_email` are set). A document flag is true only when the document is configured and exists.
-- Frontmatter may use flags too (e.g. `mcpServers` Playwright only `{{if:playwright}}`).
+- Frontmatter may use flags too (e.g. `mcpServers` names Playwright only `{{if:playwright}}`; the server itself is in `.mcp.json`, as strict mode ignores servers defined in frontmatter).
 - Pointer sections ("Read X completely before ...") are emitted from config: `project_instructions` (all roles), `runtime_guide` (the build agent, engineer, reviewer, validator, investigator), `product_doc` (orchestrators and spec roles). Missing optional files are skipped, not errors.
 
 Subagents keep `omitClaudeMd: true`; the project-instructions pointer replaces it.
