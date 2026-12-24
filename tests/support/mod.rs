@@ -274,12 +274,22 @@ impl Sandbox {
 }
 
 pub fn finish(command: &mut Command, stdin: &str) -> Output {
-    let mut child = command
+    command
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .expect("start program");
+        .stderr(Stdio::piped());
+    // A test that copies a program holds it open for writing, and a process another test starts at
+    // that moment inherits the handle until its own exec. Linux then calls the copy busy.
+    let mut tries = 0;
+    let mut child = loop {
+        match command.spawn() {
+            Err(e) if e.kind() == std::io::ErrorKind::ExecutableFileBusy && tries < 100 => {
+                tries += 1;
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+            started => break started.expect("start program"),
+        }
+    };
     // A program that exits before reading closes the pipe; that is its own business.
     let _ = child
         .stdin
