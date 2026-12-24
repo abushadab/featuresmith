@@ -67,8 +67,20 @@ main() {
     mv -f "$staged" "$folder/featuresmith"
     echo "Installed $version to $folder/featuresmith"
 
+    # `feat` is the short name. Someone else's `feat` stays as it is.
+    command=feat
+    other=$(command -v feat || true)
+    if [ "$(readlink "$folder/feat" || true)" = featuresmith ]; then
+        :
+    elif [ -n "$other" ] || [ -e "$folder/feat" ] || [ -L "$folder/feat" ]; then
+        command=featuresmith
+        echo "The short name \`feat\` is already taken (${other:-$folder/feat}), so it was left alone."
+    else
+        ln -s featuresmith "$folder/feat"
+    fi
+
     case :${PATH:-}: in
-        *:"$folder":*) echo "Now run \`featuresmith\` in your project." ;;
+        *:"$folder":*) echo "Now run \`$command\` in your project." ;;
         *)
             echo "$folder is not on your PATH. Add this line to your shell's startup file"
             echo "(~/.profile, ~/.bashrc or ~/.zshrc), then open a new terminal:"
@@ -76,7 +88,7 @@ main() {
             # shellcheck disable=SC2016 # printed as typed
             echo '    export PATH="$HOME/.local/bin:$PATH"'
             echo
-            echo "Then run \`featuresmith\` in your project."
+            echo "Then run \`$command\` in your project."
             ;;
     esac
 }

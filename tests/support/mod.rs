@@ -20,7 +20,7 @@ pub const PROGRAM: &str = env!("CARGO_BIN_EXE_featuresmith");
 
 /// The system tools the program, the fake claude and install.sh may use. `npx` is left out, so
 /// results do not depend on the machine having it.
-const TOOLS: [&str; 23] = [
+const TOOLS: [&str; 25] = [
     "awk",
     "cat",
     "chmod",
@@ -31,10 +31,12 @@ const TOOLS: [&str; 23] = [
     "git",
     "grep",
     "head",
+    "ln",
     "mkdir",
     "mktemp",
     "mv",
     "ps",
+    "readlink",
     "rm",
     "sed",
     "sh",

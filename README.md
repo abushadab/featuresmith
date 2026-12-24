@@ -51,7 +51,8 @@ You need [Claude Code](https://code.claude.com/docs/en/overview) and `git`, on L
 curl -fsSL https://raw.githubusercontent.com/abushadab/featuresmith/main/install.sh | sh
 ```
 
-This puts one program in `~/.local/bin`, checked against its SHA-256 file. It needs no `sudo`.
+This puts one program in `~/.local/bin`, checked against its SHA-256 file, and a link to it called `feat`. If you
+already have another `feat`, that one stays and you type `featuresmith`. It needs no `sudo`.
 
 The checksum protects against a damaged download, not against a taken-over account: whoever can change
 the release can change the checksum too. Release programs also carry a GitHub build attestation, which
@@ -67,8 +68,10 @@ gh attestation verify ~/.local/bin/featuresmith --repo abushadab/featuresmith
 In your project, a git repository:
 
 ```bash
-featuresmith
+feat
 ```
+
+`feat` is the short name of `featuresmith`; both do the same.
 
 The first time, it detects your settings, shows them and asks one question: use these? `edit` lets you
 change the config first. Saying yes also marks the repository as a trusted folder in Claude Code's
@@ -85,23 +88,23 @@ asked again when they change. Ask for something, for example:
 
 > Add a `--json` flag to the `status` command. It prints the same fields as the table.
 
-Arguments after `--` go to `claude`, for example `featuresmith -- --continue`. For scripts,
-`featuresmith setup --yes` accepts the detected settings without a terminal, but not the listed ones.
+Arguments after `--` go to `claude`, for example `feat -- --continue`. For scripts,
+`feat setup --yes` accepts the detected settings without a terminal, but not the listed ones.
 The agents commit with your git identity; if git has none, setup says how to set it.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `featuresmith` | Set up if needed, then start the agent |
-| `featuresmith setup [--yes]` | Set the project up, or set it up again from its config |
-| `featuresmith status [--project <dir>]` | Show what each background session is doing: running, waiting for an answer, stuck (with the reason), paused or done. It only reads, so run it in a second terminal |
-| `featuresmith render [--check]` | Render the agent files again, after you edit the config |
-| `featuresmith doctor` | Check tools, config, trust and rendered files |
-| `featuresmith trust` | Mark the project's git roots as trusted |
-| `featuresmith usage` | Show your Claude usage windows |
-| `featuresmith update` | Install the latest release over this program |
-| `featuresmith version [--licenses]` | Version, or the licences of the libraries inside |
+| `feat` | Set up if needed, then start the agent |
+| `feat setup [--yes]` | Set the project up, or set it up again from its config |
+| `feat status [--project <dir>]` | Show what each background session is doing: running, waiting for an answer, stuck (with the reason), paused or done. It only reads, so run it in a second terminal |
+| `feat render [--check]` | Render the agent files again, after you edit the config |
+| `feat doctor` | Check tools, config, trust and rendered files |
+| `feat trust` | Mark the project's git roots as trusted |
+| `feat usage` | Show your Claude usage windows |
+| `feat update` | Install the latest release over this program |
+| `feat version [--licenses]` | Version, or the licences of the libraries inside |
 
 The agents themselves run `serve`, `wait`, `watch-usage` and `hook`.
 
@@ -124,7 +127,7 @@ Settings live in `.featuresmith/config.yml`. Every key, with a comment, is in
 | `lead.autonomy`, `lead.usage_threshold` | What the agent may decide alone, and the usage pause level |
 | `lead.stall_minutes` | A background session with no activity this long wakes the agent (default 30, 0 is off) |
 
-After editing the config, run `featuresmith render`.
+After editing the config, run `feat render`.
 
 ### Modes
 
@@ -135,7 +138,7 @@ After editing the config, run `featuresmith render`.
 | implementation_engineer, researcher | Sonnet high | Sonnet high |
 | scout | Sonnet medium | Sonnet medium |
 
-`saver` never runs Opus at high effort; `deep` is the original setup that the workflow was proven with. Switch by setting `mode` and running `featuresmith render`; running sessions keep their old setting until they are started again.
+`saver` never runs Opus at high effort; `deep` is the original setup that the workflow was proven with. Switch by setting `mode` and running `feat render`; running sessions keep their old setting until they are started again.
 
 ## Where files go
 
@@ -179,6 +182,8 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
   request, or deletion of branches or data.
 - The agents get only the MCP servers Featuresmith sets up. Servers in the repository's own `.mcp.json` are
   not started, and your own MCP servers and connectors are not there either.
+- Because of the flags for this, Claude Code cannot switch its display (`/tui`) here. Do it once in a normal
+  `claude` session.
 - The repository's `.claude/settings.local.json` is not read, so "always allow" choices are not remembered.
 - Agents, skills and commands in the repository's `.claude/` can be used by the agents. Those that carry a
   command of their own (hooks, or a command in the text) are listed at setup and asked again when they change.
@@ -188,7 +193,7 @@ watcher reads your Claude Code login token to ask Anthropic for usage numbers. I
 ## Updating
 
 ```bash
-featuresmith update
+feat update
 ```
 
 The next `featuresmith` in a project renders its agent files with the new version and says so in one line.
@@ -201,7 +206,7 @@ Config and state carry over.
 ## Uninstall
 
 ```bash
-rm ~/.local/bin/featuresmith
+rm ~/.local/bin/featuresmith ~/.local/bin/feat   # leave out feat if it is not ours
 rm -r ~/.local/state/featuresmith
 ```
 

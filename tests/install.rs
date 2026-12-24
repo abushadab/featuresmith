@@ -67,8 +67,27 @@ fn it_installs_the_checked_program_and_says_when_path_lacks_the_folder() {
         fs::read_dir(installed.parent().expect("parent"))
             .expect("folder")
             .count(),
-        1
+        2,
+        "the program and `feat`"
     );
+    let short = installed.with_file_name("feat");
+    assert_eq!(
+        fs::read_link(&short).expect("link").as_os_str(),
+        "featuresmith"
+    );
+
+    // Started by its short name, an update replaces the program and keeps the link.
+    let newer = b"#!/bin/sh\necho featuresmith 9.9.9\n";
+    release(&sandbox, newer, newer);
+    let mut update = sandbox.command(&short);
+    let update = update
+        .arg("update")
+        .env("FEATURESMITH_INSTALL_FROM", sandbox.root.join("release"));
+    let done = finish(update, "");
+    assert!(done.status.success(), "{}", text(&done.stderr));
+    assert!(fs::read_link(&short).is_ok(), "the link was replaced");
+    assert_eq!(fs::read(&installed).expect("read"), newer);
+    release(&sandbox, &program, &program);
 
     let with = format!(
         "{}:{}/home/.local/bin",
@@ -76,7 +95,7 @@ fn it_installs_the_checked_program_and_says_when_path_lacks_the_folder() {
         sandbox.root.display()
     );
     let again = install(&sandbox, &with);
-    assert!(text(&again.stdout).ends_with("Now run `featuresmith` in your project.\n"));
+    assert!(text(&again.stdout).ends_with("Now run `feat` in your project.\n"));
     // No temporary folder is left behind.
     let left = fs::read_dir(&sandbox.root)
         .expect("root")
@@ -86,6 +105,27 @@ fn it_installs_the_checked_program_and_says_when_path_lacks_the_folder() {
         })
         .count();
     assert_eq!(left, 0);
+}
+
+#[test]
+fn a_feat_of_someone_else_is_left_alone() {
+    let program = fs::read(PROGRAM).expect("read");
+    for (name, place) in [
+        ("install-feat-here", "home/.local/bin/feat"),
+        ("install-feat-path", "bin/feat"),
+    ] {
+        let sandbox = Sandbox::new(name);
+        release(&sandbox, &program, &program);
+        support::executable(&sandbox.root.join(place), "#!/bin/sh\necho other\n");
+        let done = install(&sandbox, &sandbox.path_variable());
+        assert!(done.status.success(), "{}", text(&done.stderr));
+        let out = text(&done.stdout);
+        assert!(out.contains("`feat` is already taken"), "{out}");
+        assert!(out.contains("run `featuresmith` in your project"), "{out}");
+        let kept = fs::read_to_string(sandbox.root.join(place)).expect("feat");
+        assert!(kept.contains("echo other"), "{kept}");
+        assert!(sandbox.root.join("home/.local/bin/featuresmith").is_file());
+    }
 }
 
 #[test]

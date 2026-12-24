@@ -38,7 +38,7 @@ or config error.
 
 `render` writes the absolute path of the program into `.mcp.json`, the settings hook command and the lead prompt; rendered files are per machine and gitignored.
 
-`update` and `install.sh` take `featuresmith-<arch>-<system>` and its `.sha256` from the latest GitHub release (or from the folder in `FEATURESMITH_INSTALL_FROM`), check it, and put it in place by rename.
+`update` and `install.sh` take `featuresmith-<arch>-<system>` and its `.sha256` from the latest GitHub release (or from the folder in `FEATURESMITH_INSTALL_FROM`), check it, and put it in place by rename. `install.sh` also links `feat` to it, unless a `feat` exists. Messages of the program say `featuresmith`, which always works.
 
 ## 2. Target project layout
 

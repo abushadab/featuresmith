@@ -48,8 +48,13 @@ pub fn resolve_executable(name: &str) -> String {
 pub fn current_program() -> PathBuf {
     let path = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("featuresmith"));
     // Linux appends this when the file was replaced while the program runs (an update).
-    match path.to_str().and_then(|p| p.strip_suffix(" (deleted)")) {
+    let path = match path.to_str().and_then(|p| p.strip_suffix(" (deleted)")) {
         Some(original) => PathBuf::from(original),
         None => path,
+    };
+    // macOS gives the name that was typed. `feat` is a link, and an update must not replace it.
+    match (std::fs::read_link(&path), path.parent()) {
+        (Ok(target), Some(folder)) => folder.join(target),
+        _ => path,
     }
 }

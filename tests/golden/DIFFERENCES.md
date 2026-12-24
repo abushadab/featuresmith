@@ -30,6 +30,9 @@ Python code), so the golden file already holds the new text.
 - If rendering after an update fails, the old agent files are kept as long as the program they call
   exists. A config that cannot be read stops the start.
 
+- The lead speaks as one agent, Featuresmith. The render goldens were changed.
+- `install.sh` adds `feat`, a link with a short name.
+
 ## Safety
 
 - "Set up" is per machine: the accepted settings are recorded under `~/.local/state/featuresmith`. A
