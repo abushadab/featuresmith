@@ -260,7 +260,7 @@
   },
   {
    "symlink": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/plans/link.md",
-   "target": "/etc/hostname"
+   "target": "/etc/hosts"
   },
   {
    "call": "build",
@@ -848,7 +848,7 @@
   },
   {
    "symlink": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/summaries/implementation-summary.md",
-   "target": "/etc/hostname"
+   "target": "/etc/hosts"
   },
   {
    "call": "build",
@@ -901,7 +901,7 @@
   },
   {
    "symlink": "<PROJECT>/.featuresmith/state/build/workitems/auth-review/chat.md",
-   "target": "/etc/hostname"
+   "target": "/etc/hosts"
   },
   {
    "call": "build",

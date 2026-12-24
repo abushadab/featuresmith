@@ -5,7 +5,7 @@ mod support;
 use std::path::PathBuf;
 
 use serde_json::{Value, json};
-use support::{Sandbox, Server, Sessions, answer, finish, text, wait_until, write};
+use support::{PROGRAM, Sandbox, Server, Sessions, answer, finish, text, wait_until, write};
 
 fn rendered(name: &str) -> Sandbox {
     let sandbox = Sandbox::configured(name, "");
@@ -113,6 +113,27 @@ fn a_session_is_its_own_detached_process_with_the_expected_arguments() {
             .is_some_and(|e| e.contains("still running")),
         "{refused}"
     );
+}
+
+#[test]
+fn a_terminal_with_another_language_and_time_zone_sees_the_session_running() {
+    let sandbox = rendered("sessions-elsewhere");
+    write(&sandbox.root.join("fake/0.sleep"), "30\n");
+    let mut server = sandbox.server("lead");
+    let mut guard = Sessions {
+        server: &mut server,
+        ids: Vec::new(),
+    };
+    let id = start(guard.server, "go")["session_id"].clone();
+    guard.ids.push(id.as_str().expect("id").to_string());
+    let mut status = sandbox.command(PROGRAM);
+    status
+        .args(["status", "--project"])
+        .arg(&sandbox.project)
+        .env("TZ", "Asia/Dhaka")
+        .env("LC_ALL", "de_DE.UTF-8");
+    let seen = text(&finish(&mut status, "").stdout);
+    assert!(seen.starts_with("running "), "{seen}");
 }
 
 #[test]

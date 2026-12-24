@@ -1366,15 +1366,15 @@
         "text": "Plan Output Path: a.md\nPlan Output Path: b.md\n"
       },
       "build/workitems/auth-review/chat.md": {
-        "link": "/etc/hostname"
+        "link": "/etc/hosts"
       },
       "build/workitems/auth-review/plans/": {},
       "build/workitems/auth-review/plans/link.md": {
-        "link": "/etc/hostname"
+        "link": "/etc/hosts"
       },
       "build/workitems/auth-review/summaries/": {},
       "build/workitems/auth-review/summaries/implementation-summary.md": {
-        "link": "/etc/hostname"
+        "link": "/etc/hosts"
       },
       "build/workitems/nosecret/": {},
       "build/workitems/nosecret/chat.md": {

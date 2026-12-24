@@ -39,6 +39,10 @@ pub fn start_ticks(pid: u32) -> Option<u64> {
 fn ps_start_ticks(pid: u32) -> Option<u64> {
     let output = Command::new("ps")
         .args(["-o", "lstart=", "-p", &pid.to_string()])
+        // The text is the identity, so it must not depend on who asks: another terminal can have
+        // another language, and a laptop travels between time zones.
+        .env("LC_ALL", "C")
+        .env("TZ", "UTC")
         .output()
         .ok()?;
     let started = String::from_utf8_lossy(&output.stdout);
